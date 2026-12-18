@@ -4,7 +4,7 @@
 
 Tienda web de artesanía peruana: ropa, accesorios, textiles para el hogar, cerámica y joyería. El cliente elige sus piezas, las agrega a su bolsa y envía el pedido por WhatsApp.
 
-Es un proyecto de portafolio. Los productos, precios y condiciones de venta son de ejemplo, y las fotos se generaron con IA.
+Es un proyecto de portafolio. Los productos, precios y condiciones de venta son de ejemplo.
 
 ## Qué se puede hacer
 
