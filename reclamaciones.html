@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libro de reclamaciones | Peru Handmade</title>
+  <meta name="description" content="Completa tu hoja de reclamación, guárdala y envíanosla por WhatsApp.">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="img/marca/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/reclamaciones.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera"></header>
+  <main id="contenido" class="contenedor pagina">
+    <div class="encabezado">
+      <h1>Libro de reclamaciones</h1>
+      <p>Completa la hoja, guárdala en PDF y envíanosla por WhatsApp. Te respondemos en un máximo de 15 días hábiles.</p>
+      <p class="aviso"><strong>Esta página no registra tu reclamo por sí sola.</strong> Lo recibimos cuando nos envías la hoja.</p>
+    </div>
+
+    <form class="formulario hoja-formulario">
+      <fieldset>
+        <legend>Tus datos</legend>
+        <label class="ancho">Nombre completo <input name="nombre" autocomplete="name" maxlength="120" required></label>
+        <label>Documento
+          <select name="documento"><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option></select></label>
+        <label>Número de documento <input name="numero" maxlength="20" required></label>
+        <label>Teléfono <input name="telefono" type="tel" autocomplete="tel" maxlength="20" required></label>
+        <label>Correo electrónico <input name="correo" type="email" autocomplete="email" maxlength="120" required></label>
+        <label class="ancho">Domicilio <input name="domicilio" autocomplete="street-address" maxlength="200" required></label>
+        <label class="ancho"><b>Madre, padre o apoderado <span>(solo si eres menor de edad)</span></b> <input name="apoderado" maxlength="120"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Lo que compraste</legend>
+        <label>Es un
+          <select name="bien"><option>Producto</option><option>Servicio</option></select></label>
+        <label><b>Monto en soles <span>(opcional)</span></b> <input name="monto" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        <label class="ancho">Descripción <input name="descripcion" maxlength="200" placeholder="Ejemplo: manta andina azul, mediana" required></label>
+      </fieldset>
+      <fieldset>
+        <legend>Tu reclamación</legend>
+        <div class="ancho alternativas">
+          <label><input type="radio" name="tipo" value="Reclamo" required> <b>Reclamo <span>No estás conforme con el producto o servicio.</span></b></label>
+          <label><input type="radio" name="tipo" value="Queja"> <b>Queja <span>Tu malestar es por la atención que recibiste.</span></b></label>
+        </div>
+        <label class="ancho">Qué pasó <textarea name="detalle" rows="5" maxlength="2000" required></textarea></label>
+        <label class="ancho">Qué solución pides <textarea name="pedido" rows="3" maxlength="1000" required></textarea></label>
+      </fieldset>
+      <button class="boton">Preparar mi hoja</button>
+      <p class="nota">Tus datos no salen de este navegador hasta que nos envíes la hoja. <a class="enlace" href="privacidad.html">Privacidad</a></p>
+    </form>
+
+    <section class="resultado" hidden>
+      <h2 tabindex="-1">Tu hoja está lista</h2>
+      <ol class="lista-pasos">
+        <li>Guárdala: en la ventana de impresión, elige «Guardar como PDF».</li>
+        <li>Abre WhatsApp y adjunta el PDF al mensaje.</li>
+      </ol>
+      <div class="acciones">
+        <button class="boton" type="button" data-imprimir>Guardar o imprimir</button>
+        <a class="boton boton--claro" data-enviar target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <button class="quitar" type="button" data-corregir>Corregir datos</button>
+      </div>
+      <article class="hoja"></article>
+    </section>
+  </main>
+  <footer class="pie"></footer>
+</body>
+</html>

@@ -1,0 +1,753 @@
+{
+  "config": {
+    "id": "principal",
+    "whatsapp": "51987654321",
+    "aviso_superior": "",
+    "titulo_portada": "Piezas del Perú, hechas a mano",
+    "texto_portada": "Ropa, textiles, cerámica y joyería de Cusco, Puno, Ayacucho y otras regiones. Elige lo que te guste y haz tu pedido por WhatsApp."
+  },
+  "categorias": [
+    {
+      "slug": "ropa",
+      "nombre": "Ropa",
+      "descripcion": "Prendas de abrigo con motivos andinos.",
+      "orden": 1
+    },
+    {
+      "slug": "accesorios",
+      "nombre": "Accesorios",
+      "descripcion": "Complementos tejidos para el día a día.",
+      "orden": 2
+    },
+    {
+      "slug": "hogar",
+      "nombre": "Hogar",
+      "descripcion": "Textiles andinos para la casa.",
+      "orden": 3
+    },
+    {
+      "slug": "ceramica-y-decoracion",
+      "nombre": "Cerámica y decoración",
+      "descripcion": "Piezas tradicionales para decorar o regalar.",
+      "orden": 4
+    },
+    {
+      "slug": "joyeria",
+      "nombre": "Joyería",
+      "descripcion": "Piezas pequeñas con símbolos y colores andinos.",
+      "orden": 5
+    }
+  ],
+  "productos": [
+    {
+      "codigo": "ROP-CHO-001",
+      "slug": "chompa-de-llamas",
+      "categoria": "ropa",
+      "nombre": "Chompa de llamas",
+      "descripcion": "Chompa de cuello redondo con una franja de llamas en el pecho. Abriga sin pesar y combina con jean o falda.",
+      "publico": "Unisex",
+      "material": "Mezcla de alpaca y acrílico",
+      "origen": "Puno",
+      "destacado": true,
+      "variantes": [
+        {
+          "sku": "ROP-CHO-001-S-CRE",
+          "talla": "S",
+          "color": "Crema",
+          "precio": 130,
+          "disponible": true,
+          "imagen": "img/productos/chompa-de-llamas/crema-s",
+          "alt": "Chompa de llamas en color crema, talla S",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHO-001-S-GRI",
+          "talla": "S",
+          "color": "Gris",
+          "precio": 130,
+          "disponible": true,
+          "imagen": "img/productos/chompa-de-llamas/gris-s",
+          "alt": "Chompa de llamas en color gris, talla S",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHO-001-M-CRE",
+          "talla": "M",
+          "color": "Crema",
+          "precio": 130,
+          "disponible": true,
+          "imagen": "img/productos/chompa-de-llamas/crema-m",
+          "alt": "Chompa de llamas en color crema, talla M",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHO-001-M-GRI",
+          "talla": "M",
+          "color": "Gris",
+          "precio": 130,
+          "disponible": true,
+          "imagen": "img/productos/chompa-de-llamas/gris-m",
+          "alt": "Chompa de llamas en color gris, talla M",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHO-001-L-CRE",
+          "talla": "L",
+          "color": "Crema",
+          "precio": 130,
+          "disponible": true,
+          "imagen": "img/productos/chompa-de-llamas/crema-l",
+          "alt": "Chompa de llamas en color crema, talla L",
+          "portada": true
+        },
+        {
+          "sku": "ROP-CHO-001-L-GRI",
+          "talla": "L",
+          "color": "Gris",
+          "precio": 130,
+          "disponible": true,
+          "imagen": "img/productos/chompa-de-llamas/gris-l",
+          "alt": "Chompa de llamas en color gris, talla L",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "ROP-PON-001",
+      "slug": "poncho-andino",
+      "categoria": "ropa",
+      "nombre": "Poncho andino",
+      "descripcion": "Poncho amplio tejido en telar, con guardas geométricas y flecos en los bordes. Pensado para el frío de la sierra.",
+      "publico": "Unisex",
+      "material": "Lana de oveja",
+      "origen": "Cusco",
+      "destacado": true,
+      "variantes": [
+        {
+          "sku": "ROP-PON-001-UNI-NEG",
+          "talla": "Única",
+          "color": "Negro",
+          "precio": 280,
+          "disponible": true,
+          "imagen": "img/productos/poncho-andino/negro",
+          "alt": "Poncho andino en color negro",
+          "portada": true
+        },
+        {
+          "sku": "ROP-PON-001-UNI-VER",
+          "talla": "Única",
+          "color": "Verde",
+          "precio": 280,
+          "disponible": true,
+          "imagen": "img/productos/poncho-andino/verde",
+          "alt": "Poncho andino en color verde",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "ROP-RUA-001",
+      "slug": "ruana-tejida",
+      "categoria": "ropa",
+      "nombre": "Ruana tejida",
+      "descripcion": "Ruana abierta por delante, fácil de poner sobre cualquier prenda. Cae suelta y cubre los brazos.",
+      "publico": "Unisex",
+      "material": "Mezcla de alpaca y lana de oveja",
+      "origen": "Arequipa",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "ROP-RUA-001-UNI-BEI",
+          "talla": "Única",
+          "color": "Beige",
+          "precio": 220,
+          "disponible": true,
+          "imagen": "img/productos/ruana-tejida/beige",
+          "alt": "Ruana tejida en color beige",
+          "portada": true
+        },
+        {
+          "sku": "ROP-RUA-001-UNI-TER",
+          "talla": "Única",
+          "color": "Terracota",
+          "precio": 220,
+          "disponible": true,
+          "imagen": "img/productos/ruana-tejida/terracota",
+          "alt": "Ruana tejida en color terracota",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "ROP-CHA-001",
+      "slug": "chaleco-bordado",
+      "categoria": "ropa",
+      "nombre": "Chaleco bordado",
+      "descripcion": "Chaleco sin mangas con flores de colores bordadas en el frente. Una pieza alegre para usar sobre blusa o camisa.",
+      "publico": "Mujer",
+      "material": "Lana de oveja con bordado de hilo",
+      "origen": "Ayacucho",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "ROP-CHA-001-S-NEG",
+          "talla": "S",
+          "color": "Negro",
+          "precio": 140,
+          "disponible": true,
+          "imagen": "img/productos/chaleco-bordado/negro-s",
+          "alt": "Chaleco bordado en color negro, talla S",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHA-001-S-ROJ",
+          "talla": "S",
+          "color": "Rojo",
+          "precio": 140,
+          "disponible": true,
+          "imagen": "img/productos/chaleco-bordado/rojo-s",
+          "alt": "Chaleco bordado en color rojo, talla S",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHA-001-M-NEG",
+          "talla": "M",
+          "color": "Negro",
+          "precio": 140,
+          "disponible": true,
+          "imagen": "img/productos/chaleco-bordado/negro-m",
+          "alt": "Chaleco bordado en color negro, talla M",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHA-001-M-ROJ",
+          "talla": "M",
+          "color": "Rojo",
+          "precio": 140,
+          "disponible": true,
+          "imagen": "img/productos/chaleco-bordado/rojo-m",
+          "alt": "Chaleco bordado en color rojo, talla M",
+          "portada": false
+        },
+        {
+          "sku": "ROP-CHA-001-L-NEG",
+          "talla": "L",
+          "color": "Negro",
+          "precio": 140,
+          "disponible": true,
+          "imagen": "img/productos/chaleco-bordado/negro-l",
+          "alt": "Chaleco bordado en color negro, talla L",
+          "portada": true
+        },
+        {
+          "sku": "ROP-CHA-001-L-ROJ",
+          "talla": "L",
+          "color": "Rojo",
+          "precio": 140,
+          "disponible": true,
+          "imagen": "img/productos/chaleco-bordado/rojo-l",
+          "alt": "Chaleco bordado en color rojo, talla L",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "ACC-CHU-001",
+      "slug": "chullo-con-orejeras",
+      "categoria": "accesorios",
+      "nombre": "Chullo con orejeras",
+      "descripcion": "Gorro andino tejido a punto, con orejeras, trenzas y borlas. Lleva figuras geométricas alrededor.",
+      "publico": "Unisex",
+      "material": "Mezcla de alpaca y acrílico",
+      "origen": "Puno",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "ACC-CHU-001-UNI-ROJ",
+          "talla": "Única",
+          "color": "Rojo",
+          "precio": 45,
+          "disponible": true,
+          "imagen": "img/productos/chullo-con-orejeras/rojo",
+          "alt": "Chullo con orejeras en color rojo",
+          "portada": true
+        },
+        {
+          "sku": "ACC-CHU-001-UNI-AZU",
+          "talla": "Única",
+          "color": "Azul",
+          "precio": 45,
+          "disponible": true,
+          "imagen": "img/productos/chullo-con-orejeras/azul",
+          "alt": "Chullo con orejeras en color azul",
+          "portada": false
+        },
+        {
+          "sku": "ACC-CHU-001-UNI-GRI",
+          "talla": "Única",
+          "color": "Gris",
+          "precio": 45,
+          "disponible": true,
+          "imagen": "img/productos/chullo-con-orejeras/gris",
+          "alt": "Chullo con orejeras en color gris",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "ACC-CHA-001",
+      "slug": "chalina-de-llamas",
+      "categoria": "accesorios",
+      "nombre": "Chalina de llamas",
+      "descripcion": "Chalina suave con una franja central de llamas y flecos en los extremos.",
+      "publico": "Unisex",
+      "material": "Mezcla de alpaca y acrílico",
+      "origen": "Cusco",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "ACC-CHA-001-UNI-ROS",
+          "talla": "Única",
+          "color": "Rosado",
+          "precio": 60,
+          "disponible": true,
+          "imagen": "img/productos/chalina-de-llamas/rosado",
+          "alt": "Chalina de llamas en color rosado",
+          "portada": true
+        },
+        {
+          "sku": "ACC-CHA-001-UNI-OCR",
+          "talla": "Única",
+          "color": "Ocre",
+          "precio": 60,
+          "disponible": true,
+          "imagen": "img/productos/chalina-de-llamas/ocre",
+          "alt": "Chalina de llamas en color ocre",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "ACC-BOL-001",
+      "slug": "bolso-de-manta-andina",
+      "categoria": "accesorios",
+      "nombre": "Bolso de manta andina",
+      "descripcion": "Bolso de hombro hecho con tela de manta andina. Tiene forro interior y cierre. Las franjas cambian un poco en cada pieza.",
+      "publico": "Unisex",
+      "material": "Lana de oveja con forro de algodón",
+      "origen": "Cusco",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "ACC-BOL-001-UNI-MUL",
+          "talla": "Única",
+          "color": "Multicolor",
+          "precio": 95,
+          "disponible": true,
+          "imagen": "img/productos/bolso-de-manta-andina/multicolor",
+          "alt": "Bolso de manta andina con franjas de varios colores",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "ACC-VIN-001",
+      "slug": "vincha-tejida",
+      "categoria": "accesorios",
+      "nombre": "Vincha tejida",
+      "descripcion": "Vincha ancha que cubre las orejas, con motivos geométricos. Ligera y fácil de guardar en el bolsillo.",
+      "publico": "Unisex",
+      "material": "Mezcla de alpaca y acrílico",
+      "origen": "Cusco",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "ACC-VIN-001-UNI-MAR",
+          "talla": "Única",
+          "color": "Marrón",
+          "precio": 25,
+          "disponible": true,
+          "imagen": "img/productos/vincha-tejida/marron",
+          "alt": "Vincha tejida en color marrón",
+          "portada": true
+        },
+        {
+          "sku": "ACC-VIN-001-UNI-NEG",
+          "talla": "Única",
+          "color": "Negro",
+          "precio": 25,
+          "disponible": true,
+          "imagen": "img/productos/vincha-tejida/negro",
+          "alt": "Vincha tejida en color negro",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "HOG-MAN-001",
+      "slug": "manta-andina",
+      "categoria": "hogar",
+      "nombre": "Manta andina",
+      "descripcion": "Manta tejida en telar con franjas y figuras geométricas. Sirve para la cama, el sofá o la pared.",
+      "publico": "",
+      "material": "Lana de oveja",
+      "origen": "Cusco",
+      "destacado": true,
+      "variantes": [
+        {
+          "sku": "HOG-MAN-001-MED-ROJ",
+          "talla": "Mediana",
+          "color": "Rojo",
+          "precio": 180,
+          "disponible": true,
+          "imagen": "img/productos/manta-andina/rojo-mediana",
+          "alt": "Manta andina en color rojo, tamaño mediana",
+          "portada": false
+        },
+        {
+          "sku": "HOG-MAN-001-MED-AZU",
+          "talla": "Mediana",
+          "color": "Azul",
+          "precio": 180,
+          "disponible": true,
+          "imagen": "img/productos/manta-andina/azul-mediana",
+          "alt": "Manta andina en color azul, tamaño mediana",
+          "portada": false
+        },
+        {
+          "sku": "HOG-MAN-001-GRA-ROJ",
+          "talla": "Grande",
+          "color": "Rojo",
+          "precio": 260,
+          "disponible": true,
+          "imagen": "img/productos/manta-andina/rojo-grande",
+          "alt": "Manta andina en color rojo, tamaño grande",
+          "portada": true
+        },
+        {
+          "sku": "HOG-MAN-001-GRA-AZU",
+          "talla": "Grande",
+          "color": "Azul",
+          "precio": 260,
+          "disponible": true,
+          "imagen": "img/productos/manta-andina/azul-grande",
+          "alt": "Manta andina en color azul, tamaño grande",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "HOG-COJ-001",
+      "slug": "funda-de-cojin",
+      "categoria": "hogar",
+      "nombre": "Funda de cojín",
+      "descripcion": "Funda tejida con rombos andinos y cierre en la parte posterior. No incluye el relleno.",
+      "publico": "",
+      "material": "Lana de oveja",
+      "origen": "Ayacucho",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "HOG-COJ-001-4545-TER",
+          "talla": "45 × 45 cm",
+          "color": "Terracota",
+          "precio": 60,
+          "disponible": true,
+          "imagen": "img/productos/funda-de-cojin/terracota",
+          "alt": "Funda de cojín en color terracota",
+          "portada": true
+        },
+        {
+          "sku": "HOG-COJ-001-4545-CRE",
+          "talla": "45 × 45 cm",
+          "color": "Crema",
+          "precio": 60,
+          "disponible": true,
+          "imagen": "img/productos/funda-de-cojin/crema",
+          "alt": "Funda de cojín en color crema",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "HOG-CAM-001",
+      "slug": "camino-de-mesa",
+      "categoria": "hogar",
+      "nombre": "Camino de mesa",
+      "descripcion": "Tejido largo y angosto con franjas de colores y flecos en los extremos, para vestir la mesa o un aparador.",
+      "publico": "",
+      "material": "Lana de oveja",
+      "origen": "Cusco",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "HOG-CAM-001-150-ROJ",
+          "talla": "150 cm",
+          "color": "Rojo",
+          "precio": 85,
+          "disponible": true,
+          "imagen": "img/productos/camino-de-mesa/rojo",
+          "alt": "Camino de mesa en color rojo",
+          "portada": true
+        },
+        {
+          "sku": "HOG-CAM-001-150-OCR",
+          "talla": "150 cm",
+          "color": "Ocre",
+          "precio": 85,
+          "disponible": true,
+          "imagen": "img/productos/camino-de-mesa/ocre",
+          "alt": "Camino de mesa en color ocre",
+          "portada": false
+        }
+      ]
+    },
+    {
+      "codigo": "HOG-TAP-001",
+      "slug": "tapiz-de-pared",
+      "categoria": "hogar",
+      "nombre": "Tapiz de pared",
+      "descripcion": "Tapiz tejido en telar con diseño geométrico andino, listo para colgar.",
+      "publico": "",
+      "material": "Lana de oveja",
+      "origen": "Ayacucho",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "HOG-TAP-001-6090-MUL",
+          "talla": "60 × 90 cm",
+          "color": "Multicolor",
+          "precio": 280,
+          "disponible": true,
+          "imagen": "img/productos/tapiz-de-pared/multicolor",
+          "alt": "Tapiz de pared con figuras escalonadas en tonos tierra",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "DEC-TOR-001",
+      "slug": "torito-de-pucara",
+      "categoria": "ceramica-y-decoracion",
+      "nombre": "Torito de Pucará",
+      "descripcion": "Torito de cerámica pintado a mano. En el sur andino se coloca en los techos como símbolo de protección y prosperidad.",
+      "publico": "",
+      "material": "Cerámica",
+      "origen": "Puno",
+      "destacado": true,
+      "variantes": [
+        {
+          "sku": "DEC-TOR-001-PEQ",
+          "talla": "Pequeño",
+          "color": "",
+          "precio": 45,
+          "disponible": true,
+          "imagen": "img/productos/torito-de-pucara/pequeno",
+          "alt": "Torito de Pucará de cerámica crema con flores y espirales pintadas, tamaño pequeño",
+          "portada": false
+        },
+        {
+          "sku": "DEC-TOR-001-MED",
+          "talla": "Mediano",
+          "color": "",
+          "precio": 80,
+          "disponible": true,
+          "imagen": "img/productos/torito-de-pucara/mediano",
+          "alt": "Torito de Pucará de cerámica crema con flores y espirales pintadas, tamaño mediano",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "DEC-RET-001",
+      "slug": "retablo-ayacuchano",
+      "categoria": "ceramica-y-decoracion",
+      "nombre": "Retablo ayacuchano",
+      "descripcion": "Caja de madera con puertas pintadas de flores y una escena costumbrista de figuras modeladas en su interior.",
+      "publico": "",
+      "material": "Madera y figuras de pasta de papa y yeso",
+      "origen": "Ayacucho",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "DEC-RET-001-PEQ",
+          "talla": "Pequeño",
+          "color": "",
+          "precio": 120,
+          "disponible": true,
+          "imagen": "img/productos/retablo-ayacuchano/pequeno",
+          "alt": "Retablo ayacuchano abierto, con figuras de músicos y campesinos, tamaño pequeño",
+          "portada": false
+        },
+        {
+          "sku": "DEC-RET-001-MED",
+          "talla": "Mediano",
+          "color": "",
+          "precio": 220,
+          "disponible": true,
+          "imagen": "img/productos/retablo-ayacuchano/mediano",
+          "alt": "Retablo ayacuchano abierto, con figuras de músicos y campesinos, tamaño mediano",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "DEC-MAT-001",
+      "slug": "mate-burilado",
+      "categoria": "ceramica-y-decoracion",
+      "nombre": "Mate burilado",
+      "descripcion": "Calabaza seca grabada a mano con escenas de la vida en el campo. Cada pieza tiene su propia forma y dibujo.",
+      "publico": "",
+      "material": "Calabaza (mate)",
+      "origen": "Junín",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "DEC-MAT-001-UNI",
+          "talla": "Única",
+          "color": "",
+          "precio": 70,
+          "disponible": true,
+          "imagen": "img/productos/mate-burilado/principal",
+          "alt": "Mate burilado con escenas del campo grabadas",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "DEC-PLA-001",
+      "slug": "plato-de-chulucanas",
+      "categoria": "ceramica-y-decoracion",
+      "nombre": "Plato de Chulucanas",
+      "descripcion": "Plato decorativo de cerámica con dibujos en tonos tierra y negro, al estilo de Chulucanas. No apto para servir alimentos.",
+      "publico": "",
+      "material": "Cerámica",
+      "origen": "Piura",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "DEC-PLA-001-25",
+          "talla": "25 cm",
+          "color": "",
+          "precio": 95,
+          "disponible": true,
+          "imagen": "img/productos/plato-de-chulucanas/principal",
+          "alt": "Plato de Chulucanas con diseño geométrico terracota y negro",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "JOY-ARE-001",
+      "slug": "aretes-de-sol",
+      "categoria": "joyeria",
+      "nombre": "Aretes de sol",
+      "descripcion": "Aretes colgantes con forma de sol andino, ligeros para usar todos los días.",
+      "publico": "Unisex",
+      "material": "Plata 950",
+      "origen": "Cusco",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "JOY-ARE-001-UNI",
+          "talla": "Única",
+          "color": "",
+          "precio": 85,
+          "disponible": true,
+          "imagen": "img/productos/aretes-de-sol/principal",
+          "alt": "Aretes de sol de plata, con rayos alrededor",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "JOY-PUL-001",
+      "slug": "pulsera-tejida",
+      "categoria": "joyeria",
+      "nombre": "Pulsera tejida",
+      "descripcion": "Pulsera con motivos geométricos y cierre de nudo corredizo, ajustable a cualquier muñeca.",
+      "publico": "Unisex",
+      "material": "Hilo de algodón",
+      "origen": "Cusco",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "JOY-PUL-001-AJU-MUL",
+          "talla": "Ajustable",
+          "color": "Multicolor",
+          "precio": 15,
+          "disponible": true,
+          "imagen": "img/productos/pulsera-tejida/multicolor",
+          "alt": "Pulsera tejida de varios colores",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "JOY-COL-001",
+      "slug": "collar-de-semillas",
+      "categoria": "joyeria",
+      "nombre": "Collar de semillas",
+      "descripcion": "Collar de huayruro, semilla amazónica roja y negra que se lleva como amuleto de buena suerte. Solo de adorno: las semillas son tóxicas si se ingieren.",
+      "publico": "Unisex",
+      "material": "Semillas de huayruro",
+      "origen": "Ucayali",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "JOY-COL-001-UNI-ROJ",
+          "talla": "Única",
+          "color": "Rojo y negro",
+          "precio": 30,
+          "disponible": true,
+          "imagen": "img/productos/collar-de-semillas/rojo-y-negro",
+          "alt": "Collar de semillas de huayruro, rojas y negras",
+          "portada": true
+        }
+      ]
+    },
+    {
+      "codigo": "JOY-ANI-001",
+      "slug": "anillo-chakana",
+      "categoria": "joyeria",
+      "nombre": "Anillo chakana",
+      "descripcion": "Anillo con la chakana, la cruz andina escalonada, grabada al frente.",
+      "publico": "Unisex",
+      "material": "Plata 950",
+      "origen": "Cusco",
+      "destacado": false,
+      "variantes": [
+        {
+          "sku": "JOY-ANI-001-6",
+          "talla": "6",
+          "color": "",
+          "precio": 95,
+          "disponible": true,
+          "imagen": "img/productos/anillo-chakana/talla-6",
+          "alt": "Anillo chakana de plata, con la cruz andina grabada, talla 6",
+          "portada": false
+        },
+        {
+          "sku": "JOY-ANI-001-7",
+          "talla": "7",
+          "color": "",
+          "precio": 95,
+          "disponible": true,
+          "imagen": "img/productos/anillo-chakana/talla-7",
+          "alt": "Anillo chakana de plata, con la cruz andina grabada, talla 7",
+          "portada": false
+        },
+        {
+          "sku": "JOY-ANI-001-8",
+          "talla": "8",
+          "color": "",
+          "precio": 95,
+          "disponible": true,
+          "imagen": "img/productos/anillo-chakana/talla-8",
+          "alt": "Anillo chakana de plata, con la cruz andina grabada, talla 8",
+          "portada": true
+        }
+      ]
+    }
+  ]
+}

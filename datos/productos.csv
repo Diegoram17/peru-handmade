@@ -1,0 +1,21 @@
+﻿codigo,slug,categoria_slug,nombre,descripcion,precio,publico,material,origen,destacado,estado
+ROP-CHO-001,chompa-de-llamas,ropa,Chompa de llamas,Chompa de cuello redondo con una franja de llamas en el pecho. Abriga sin pesar y combina con jean o falda.,130,Unisex,Mezcla de alpaca y acrílico,Puno,Sí,Publicado
+ROP-PON-001,poncho-andino,ropa,Poncho andino,"Poncho amplio tejido en telar, con guardas geométricas y flecos en los bordes. Pensado para el frío de la sierra.",280,Unisex,Lana de oveja,Cusco,Sí,Publicado
+ROP-RUA-001,ruana-tejida,ropa,Ruana tejida,"Ruana abierta por delante, fácil de poner sobre cualquier prenda. Cae suelta y cubre los brazos.",220,Unisex,Mezcla de alpaca y lana de oveja,Arequipa,No,Publicado
+ROP-CHA-001,chaleco-bordado,ropa,Chaleco bordado,Chaleco sin mangas con flores de colores bordadas en el frente. Una pieza alegre para usar sobre blusa o camisa.,140,Mujer,Lana de oveja con bordado de hilo,Ayacucho,No,Publicado
+ACC-CHU-001,chullo-con-orejeras,accesorios,Chullo con orejeras,"Gorro andino tejido a punto, con orejeras, trenzas y borlas. Lleva figuras geométricas alrededor.",45,Unisex,Mezcla de alpaca y acrílico,Puno,No,Publicado
+ACC-CHA-001,chalina-de-llamas,accesorios,Chalina de llamas,Chalina suave con una franja central de llamas y flecos en los extremos.,60,Unisex,Mezcla de alpaca y acrílico,Cusco,No,Publicado
+ACC-BOL-001,bolso-de-manta-andina,accesorios,Bolso de manta andina,Bolso de hombro hecho con tela de manta andina. Tiene forro interior y cierre. Las franjas cambian un poco en cada pieza.,95,Unisex,Lana de oveja con forro de algodón,Cusco,No,Publicado
+ACC-VIN-001,vincha-tejida,accesorios,Vincha tejida,"Vincha ancha que cubre las orejas, con motivos geométricos. Ligera y fácil de guardar en el bolsillo.",25,Unisex,Mezcla de alpaca y acrílico,Cusco,No,Publicado
+HOG-MAN-001,manta-andina,hogar,Manta andina,"Manta tejida en telar con franjas y figuras geométricas. Sirve para la cama, el sofá o la pared.",180,,Lana de oveja,Cusco,Sí,Publicado
+HOG-COJ-001,funda-de-cojin,hogar,Funda de cojín,Funda tejida con rombos andinos y cierre en la parte posterior. No incluye el relleno.,60,,Lana de oveja,Ayacucho,No,Publicado
+HOG-CAM-001,camino-de-mesa,hogar,Camino de mesa,"Tejido largo y angosto con franjas de colores y flecos en los extremos, para vestir la mesa o un aparador.",85,,Lana de oveja,Cusco,No,Publicado
+HOG-TAP-001,tapiz-de-pared,hogar,Tapiz de pared,"Tapiz tejido en telar con diseño geométrico andino, listo para colgar.",280,,Lana de oveja,Ayacucho,No,Publicado
+DEC-TOR-001,torito-de-pucara,ceramica-y-decoracion,Torito de Pucará,Torito de cerámica pintado a mano. En el sur andino se coloca en los techos como símbolo de protección y prosperidad.,45,,Cerámica,Puno,Sí,Publicado
+DEC-RET-001,retablo-ayacuchano,ceramica-y-decoracion,Retablo ayacuchano,Caja de madera con puertas pintadas de flores y una escena costumbrista de figuras modeladas en su interior.,120,,Madera y figuras de pasta de papa y yeso,Ayacucho,No,Publicado
+DEC-MAT-001,mate-burilado,ceramica-y-decoracion,Mate burilado,Calabaza seca grabada a mano con escenas de la vida en el campo. Cada pieza tiene su propia forma y dibujo.,70,,Calabaza (mate),Junín,No,Publicado
+DEC-PLA-001,plato-de-chulucanas,ceramica-y-decoracion,Plato de Chulucanas,"Plato decorativo de cerámica con dibujos en tonos tierra y negro, al estilo de Chulucanas. No apto para servir alimentos.",95,,Cerámica,Piura,No,Publicado
+JOY-ARE-001,aretes-de-sol,joyeria,Aretes de sol,"Aretes colgantes con forma de sol andino, ligeros para usar todos los días.",85,Unisex,Plata 950,Cusco,No,Publicado
+JOY-PUL-001,pulsera-tejida,joyeria,Pulsera tejida,"Pulsera con motivos geométricos y cierre de nudo corredizo, ajustable a cualquier muñeca.",15,Unisex,Hilo de algodón,Cusco,No,Publicado
+JOY-COL-001,collar-de-semillas,joyeria,Collar de semillas,"Collar de huayruro, semilla amazónica roja y negra que se lleva como amuleto de buena suerte. Solo de adorno: las semillas son tóxicas si se ingieren.",30,Unisex,Semillas de huayruro,Ucayali,No,Publicado
+JOY-ANI-001,anillo-chakana,joyeria,Anillo chakana,"Anillo con la chakana, la cruz andina escalonada, grabada al frente.",95,Unisex,Plata 950,Cusco,No,Publicado

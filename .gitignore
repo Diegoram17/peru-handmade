@@ -1,0 +1,7 @@
+# Claves: nunca van al repositorio
+.env
+.env.*
+
+# Generado por herramientas
+node_modules/
+.vercel/

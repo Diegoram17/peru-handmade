@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peru Handmade: artesanía peruana</title>
+  <meta name="description" content="Ropa, textiles, cerámica y joyería artesanal del Perú. Elige tus piezas y haz tu pedido por WhatsApp.">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="img/marca/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/inicio.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera"></header>
+  <main id="contenido">
+    <section class="portada">
+      <div class="portada__texto">
+        <h1>Piezas del Perú, hechas a mano</h1>
+        <p>Ropa, textiles, cerámica y joyería de Cusco, Puno, Ayacucho y otras regiones. Elige lo que te guste y haz tu pedido por WhatsApp.</p>
+        <a class="boton" href="catalogo.html">Ver productos</a>
+      </div>
+      <div class="portada__foto">
+        <img sizes="(max-width: 52rem) 100vw, 50vw" srcset="img/productos/poncho-andino/negro-432.webp 432w, img/productos/poncho-andino/negro-864.webp 864w" src="img/productos/poncho-andino/negro-864.webp" width="864" height="1152" alt="Poncho andino en color negro" fetchpriority="high">
+        <div class="ficha-portada">
+          <a href="producto.html?p=poncho-andino">Poncho andino</a>
+          <div role="group" aria-label="Ver el poncho en otro color">
+            <button class="muestra" type="button" style="--tono:#26211f" aria-label="Negro" aria-pressed="true" data-imagen="img/productos/poncho-andino/negro"></button>
+            <button class="muestra" type="button" style="--tono:#1f6a4a" aria-label="Verde" aria-pressed="false" data-imagen="img/productos/poncho-andino/verde"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="guarda"></div>
+
+    <section class="contenedor seccion">
+      <div class="titulo-seccion"><h2>Elige por categoría</h2></div>
+      <ul class="categorias"></ul>
+    </section>
+
+    <section class="contenedor seccion--pegada">
+      <div class="titulo-seccion">
+        <h2>Productos destacados</h2>
+        <a class="enlace" href="catalogo.html">Ver todos los productos</a>
+      </div>
+      <ul class="tarjetas"></ul>
+    </section>
+
+    <section class="comprar">
+      <div class="contenedor seccion comprar__rejilla">
+        <div>
+          <h2>Cómo comprar</h2>
+          <a class="enlace" href="contacto.html">Ver pagos y envíos</a>
+        </div>
+        <ol class="pasos">
+          <li><h3>Elige tus piezas</h3><p>Escoge color y tamaño, y agrégalas a tu bolsa.</p></li>
+          <li><h3>Envía tu pedido</h3><p>Tu bolsa se convierte en un mensaje de WhatsApp listo para enviar.</p></li>
+          <li><h3>Coordinamos contigo</h3><p>Confirmamos disponibilidad, pago y entrega en el mismo chat.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="pie"></footer>
+</body>
+</html>

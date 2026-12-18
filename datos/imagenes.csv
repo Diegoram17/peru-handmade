@@ -1,0 +1,46 @@
+﻿id,variante_sku,archivo,texto_alternativo,orden
+ROP-CHO-001-L-CRE-IMG,ROP-CHO-001-L-CRE,productos/chompa-de-llamas/crema-l,"Chompa de llamas en color crema, talla L",1
+ROP-CHO-001-M-CRE-IMG,ROP-CHO-001-M-CRE,productos/chompa-de-llamas/crema-m,"Chompa de llamas en color crema, talla M",2
+ROP-CHO-001-S-CRE-IMG,ROP-CHO-001-S-CRE,productos/chompa-de-llamas/crema-s,"Chompa de llamas en color crema, talla S",3
+ROP-CHO-001-L-GRI-IMG,ROP-CHO-001-L-GRI,productos/chompa-de-llamas/gris-l,"Chompa de llamas en color gris, talla L",4
+ROP-CHO-001-M-GRI-IMG,ROP-CHO-001-M-GRI,productos/chompa-de-llamas/gris-m,"Chompa de llamas en color gris, talla M",5
+ROP-CHO-001-S-GRI-IMG,ROP-CHO-001-S-GRI,productos/chompa-de-llamas/gris-s,"Chompa de llamas en color gris, talla S",6
+ROP-PON-001-UNI-NEG-IMG,ROP-PON-001-UNI-NEG,productos/poncho-andino/negro,Poncho andino en color negro,1
+ROP-PON-001-UNI-VER-IMG,ROP-PON-001-UNI-VER,productos/poncho-andino/verde,Poncho andino en color verde,2
+ROP-RUA-001-UNI-BEI-IMG,ROP-RUA-001-UNI-BEI,productos/ruana-tejida/beige,Ruana tejida en color beige,1
+ROP-RUA-001-UNI-TER-IMG,ROP-RUA-001-UNI-TER,productos/ruana-tejida/terracota,Ruana tejida en color terracota,2
+ROP-CHA-001-L-NEG-IMG,ROP-CHA-001-L-NEG,productos/chaleco-bordado/negro-l,"Chaleco bordado en color negro, talla L",1
+ROP-CHA-001-M-NEG-IMG,ROP-CHA-001-M-NEG,productos/chaleco-bordado/negro-m,"Chaleco bordado en color negro, talla M",2
+ROP-CHA-001-S-NEG-IMG,ROP-CHA-001-S-NEG,productos/chaleco-bordado/negro-s,"Chaleco bordado en color negro, talla S",3
+ROP-CHA-001-L-ROJ-IMG,ROP-CHA-001-L-ROJ,productos/chaleco-bordado/rojo-l,"Chaleco bordado en color rojo, talla L",4
+ROP-CHA-001-M-ROJ-IMG,ROP-CHA-001-M-ROJ,productos/chaleco-bordado/rojo-m,"Chaleco bordado en color rojo, talla M",5
+ROP-CHA-001-S-ROJ-IMG,ROP-CHA-001-S-ROJ,productos/chaleco-bordado/rojo-s,"Chaleco bordado en color rojo, talla S",6
+ACC-CHU-001-UNI-ROJ-IMG,ACC-CHU-001-UNI-ROJ,productos/chullo-con-orejeras/rojo,Chullo con orejeras en color rojo,1
+ACC-CHU-001-UNI-AZU-IMG,ACC-CHU-001-UNI-AZU,productos/chullo-con-orejeras/azul,Chullo con orejeras en color azul,2
+ACC-CHU-001-UNI-GRI-IMG,ACC-CHU-001-UNI-GRI,productos/chullo-con-orejeras/gris,Chullo con orejeras en color gris,3
+ACC-CHA-001-UNI-ROS-IMG,ACC-CHA-001-UNI-ROS,productos/chalina-de-llamas/rosado,Chalina de llamas en color rosado,1
+ACC-CHA-001-UNI-OCR-IMG,ACC-CHA-001-UNI-OCR,productos/chalina-de-llamas/ocre,Chalina de llamas en color ocre,2
+ACC-BOL-001-UNI-MUL-IMG,ACC-BOL-001-UNI-MUL,productos/bolso-de-manta-andina/multicolor,Bolso de manta andina con franjas de varios colores,1
+ACC-VIN-001-UNI-MAR-IMG,ACC-VIN-001-UNI-MAR,productos/vincha-tejida/marron,Vincha tejida en color marrón,1
+ACC-VIN-001-UNI-NEG-IMG,ACC-VIN-001-UNI-NEG,productos/vincha-tejida/negro,Vincha tejida en color negro,2
+HOG-MAN-001-GRA-ROJ-IMG,HOG-MAN-001-GRA-ROJ,productos/manta-andina/rojo-grande,"Manta andina en color rojo, tamaño grande",1
+HOG-MAN-001-MED-ROJ-IMG,HOG-MAN-001-MED-ROJ,productos/manta-andina/rojo-mediana,"Manta andina en color rojo, tamaño mediana",2
+HOG-MAN-001-GRA-AZU-IMG,HOG-MAN-001-GRA-AZU,productos/manta-andina/azul-grande,"Manta andina en color azul, tamaño grande",3
+HOG-MAN-001-MED-AZU-IMG,HOG-MAN-001-MED-AZU,productos/manta-andina/azul-mediana,"Manta andina en color azul, tamaño mediana",4
+HOG-COJ-001-4545-TER-IMG,HOG-COJ-001-4545-TER,productos/funda-de-cojin/terracota,Funda de cojín en color terracota,1
+HOG-COJ-001-4545-CRE-IMG,HOG-COJ-001-4545-CRE,productos/funda-de-cojin/crema,Funda de cojín en color crema,2
+HOG-CAM-001-150-ROJ-IMG,HOG-CAM-001-150-ROJ,productos/camino-de-mesa/rojo,Camino de mesa en color rojo,1
+HOG-CAM-001-150-OCR-IMG,HOG-CAM-001-150-OCR,productos/camino-de-mesa/ocre,Camino de mesa en color ocre,2
+HOG-TAP-001-6090-MUL-IMG,HOG-TAP-001-6090-MUL,productos/tapiz-de-pared/multicolor,Tapiz de pared con figuras escalonadas en tonos tierra,1
+DEC-TOR-001-MED-IMG,DEC-TOR-001-MED,productos/torito-de-pucara/mediano,"Torito de Pucará de cerámica crema con flores y espirales pintadas, tamaño mediano",1
+DEC-TOR-001-PEQ-IMG,DEC-TOR-001-PEQ,productos/torito-de-pucara/pequeno,"Torito de Pucará de cerámica crema con flores y espirales pintadas, tamaño pequeño",2
+DEC-RET-001-MED-IMG,DEC-RET-001-MED,productos/retablo-ayacuchano/mediano,"Retablo ayacuchano abierto, con figuras de músicos y campesinos, tamaño mediano",1
+DEC-RET-001-PEQ-IMG,DEC-RET-001-PEQ,productos/retablo-ayacuchano/pequeno,"Retablo ayacuchano abierto, con figuras de músicos y campesinos, tamaño pequeño",2
+DEC-MAT-001-UNI-IMG,DEC-MAT-001-UNI,productos/mate-burilado/principal,Mate burilado con escenas del campo grabadas,1
+DEC-PLA-001-25-IMG,DEC-PLA-001-25,productos/plato-de-chulucanas/principal,Plato de Chulucanas con diseño geométrico terracota y negro,1
+JOY-ARE-001-UNI-IMG,JOY-ARE-001-UNI,productos/aretes-de-sol/principal,"Aretes de sol de plata, con rayos alrededor",1
+JOY-PUL-001-AJU-MUL-IMG,JOY-PUL-001-AJU-MUL,productos/pulsera-tejida/multicolor,Pulsera tejida de varios colores,1
+JOY-COL-001-UNI-ROJ-IMG,JOY-COL-001-UNI-ROJ,productos/collar-de-semillas/rojo-y-negro,"Collar de semillas de huayruro, rojas y negras",1
+JOY-ANI-001-8-IMG,JOY-ANI-001-8,productos/anillo-chakana/talla-8,"Anillo chakana de plata, con la cruz andina grabada, talla 8",1
+JOY-ANI-001-7-IMG,JOY-ANI-001-7,productos/anillo-chakana/talla-7,"Anillo chakana de plata, con la cruz andina grabada, talla 7",2
+JOY-ANI-001-6-IMG,JOY-ANI-001-6,productos/anillo-chakana/talla-6,"Anillo chakana de plata, con la cruz andina grabada, talla 6",3
