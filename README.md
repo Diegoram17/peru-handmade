@@ -16,15 +16,16 @@ Es un proyecto de portafolio. Los productos, precios y condiciones de venta son 
 
 ## Cómo está hecho
 
-HTML, CSS y JavaScript, sin frameworks ni dependencias. El catálogo se edita en archivos CSV y un script lo convierte en el JSON que lee la web:
+HTML, CSS y JavaScript, sin frameworks ni dependencias. El catálogo se edita en Notion y un script lo convierte en el JSON que lee la web:
 
 ```
-datos/*.csv  →  scripts/generar-datos.mjs  →  data/productos.json  →  páginas
+Notion  →  scripts/generar-datos.mjs  →  data/productos.json  →  páginas
 ```
 
 | Carpeta | Contenido |
 |---|---|
-| `datos/` | Catálogo editable: productos, variantes, categorías, imágenes y configuración |
+| `datos/` | CSV de la carga inicial a Notion; ya no se editan |
+| `scripts/` | Generar el catálogo y carga inicial a Notion |
 | `data/` | JSON generado; no se edita a mano |
 | `js/`, `css/`, `fonts/`, `img/` | Archivos de la web |
 | `imagenes_handmade/` | Fotos originales |
@@ -40,14 +41,25 @@ python -m http.server 8000
 
 Luego entra a `http://localhost:8000`.
 
-Si cambias algo en `datos/`, vuelve a generar el catálogo (requiere Node.js):
+## Cómo actualizar el catálogo
+
+Requiere Node.js 20.6 o superior y un archivo `.env` en la raíz, que nunca se sube al repositorio:
+
+```
+NOTION_TOKEN=clave de la integración
+NOTION_PAGINA=enlace de la página del catálogo
+```
+
+Después de editar en Notion, vuelve a generar el catálogo:
 
 ```bash
-node scripts/generar-datos.mjs
+node --env-file=.env scripts/generar-datos.mjs
 ```
+
+Si falta un dato o una foto, el script muestra qué corregir y deja el JSON como estaba.
 
 ## Próximos pasos
 
-- [ ] Administrar el catálogo desde Notion
+- [x] Administrar el catálogo desde Notion
 - [ ] Publicar en Vercel
 - [ ] Migrar el catálogo a Sanity

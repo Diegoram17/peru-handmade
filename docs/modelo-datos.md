@@ -65,11 +65,15 @@ erDiagram
 | Categoría | Base de datos | Documento |
 | Producto | Base de datos | Documento |
 | Variante | Base de datos con relación a Producto | Lista dentro de Producto |
-| Imagen | Propiedades *Foto* y *Descripción de foto* en cada variante | Imagen con texto alternativo dentro de cada variante |
+| Imagen | Propiedades *Foto* (ruta del archivo), *Descripción de foto* y *Portada* en cada variante | Imagen con texto alternativo dentro de cada variante |
 | Configuración | Base de datos con una sola fila | Documento único |
 
 El sitio lee siempre la misma forma de datos; solo cambia el adaptador de Notion o Sanity.
 
 ## Cómo llega a la web
 
-`node scripts/generar-datos.mjs` lee `datos/*.csv`, revisa que cada variante tenga su imagen y escribe `data/productos.json`, lo único que lee la web. No edites ese JSON a mano. Al conectar Notion o Sanity cambia solo la lectura.
+`node --env-file=.env scripts/generar-datos.mjs` lee las bases de Notion, revisa que los datos estén completos y que cada variante tenga su imagen, y escribe `data/productos.json`, lo único que lee la web. No edites ese JSON a mano.
+
+El script busca las bases y las columnas por su nombre: si cambias uno en Notion, se detiene y avisa. La columna *Orden* de Productos y Variantes define en qué orden aparecen en la web.
+
+Los CSV de `datos/` son la carga inicial, hecha con `scripts/cargar-notion.mjs`. Al pasar a Sanity cambia solo la lectura.
