@@ -4,7 +4,23 @@
 
 Tienda web de artesanía peruana: ropa, accesorios, textiles para el hogar, cerámica y joyería. El cliente elige sus piezas, las agrega a su bolsa y envía el pedido por WhatsApp.
 
-Es un proyecto de portafolio. Los productos, precios y condiciones de venta son de ejemplo.
+**Ver la web: [peru-handmade.vercel.app](https://peru-handmade.vercel.app)**
+
+## Sobre el proyecto
+
+Muchas pequeñas empresas tienen una web que queda desactualizada porque cada cambio depende de un programador. Este proyecto muestra otra forma de trabajar: una web estática que el propio negocio mantiene al día desde Notion, sin saber programar.
+
+Una vez entregada la web, el cliente puede:
+
+- agregar productos, tallas y colores;
+- cambiar precios, por ejemplo para una promoción;
+- reemplazar fotos y descripciones;
+- ocultar productos o marcarlos como no disponibles;
+- editar los textos de la portada y el número de WhatsApp.
+
+Cuando termina, publica los cambios con un clic. Como la web es estática, no hay un servidor ni una base de datos propios que mantener. El mismo enfoque se puede adaptar a otros negocios que necesiten mostrar un catálogo.
+
+Es un proyecto de portafolio: los productos, precios y condiciones de venta son de ejemplo.
 
 ## Qué se puede hacer
 
@@ -14,18 +30,32 @@ Es un proyecto de portafolio. Los productos, precios y condiciones de venta son 
 - Enviar el pedido por WhatsApp con el mensaje ya escrito.
 - Preparar una hoja de reclamación y guardarla en PDF.
 
+## Cómo se administra
+
+Los productos, precios y fotos se editan en Notion, sin tocar el código:
+
+1. Se edita la tabla **Productos**, donde cada fila es una talla y un color.
+
+   ![Tabla Productos en Notion, con nombre, imagen, categoría, talla, color y precio](docs/capturas/notion-productos.png)
+
+2. Se hace clic en **Actualizar la web**, en la página del catálogo.
+
+   <img src="docs/capturas/notion-pagina.png" width="620" alt="Página del catálogo en Notion, con las instrucciones y el enlace Actualizar la web">
+
+3. Vercel vuelve a generar el catálogo y publica los cambios en cerca de un minuto. Si falta un dato o una foto, la web queda como estaba.
+
 ## Cómo está hecho
 
 HTML, CSS y JavaScript, sin frameworks. El catálogo y las fotos se administran en Notion; un script los descarga, prepara las fotos para la web con [sharp](https://sharp.pixelplumbing.com) y genera el JSON que leen las páginas:
 
 ```
-Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos/  →  páginas
+Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos/  →  Vercel
 ```
 
 | Carpeta | Contenido |
 |---|---|
 | `datos/` | CSV de la primera carga a Notion, con la estructura anterior; ya no se editan |
-| `scripts/` | Generar el catálogo y carga inicial a Notion |
+| `scripts/` | Generar el catálogo, preparar la publicación y carga inicial a Notion |
 | `data/` | JSON generado; no se edita a mano |
 | `js/`, `css/`, `fonts/`, `img/` | Archivos de la web |
 | `imagenes_handmade/` | Fotos originales |
@@ -41,7 +71,7 @@ python -m http.server 8000
 
 Luego entra a `http://localhost:8000`.
 
-## Cómo actualizar el catálogo
+## Cómo actualizar el catálogo en tu computadora
 
 Requiere Node.js 20.9 o superior, instalar la dependencia una vez con `npm install` y un archivo `.env` en la raíz, que nunca se sube al repositorio:
 
@@ -50,7 +80,7 @@ NOTION_TOKEN=clave de la integración
 NOTION_PAGINA=enlace de la página del catálogo
 ```
 
-Después de editar en Notion, vuelve a generar el catálogo:
+La web publicada se actualiza desde Notion. Para traer los cambios a tu computadora, vuelve a generar el catálogo:
 
 ```bash
 npm run catalogo
@@ -67,7 +97,7 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 ## Próximos pasos
 
 - [x] Administrar el catálogo desde Notion
-- [ ] Publicar en Vercel, con un enlace para actualizar la web desde Notion
+- [x] Publicar en Vercel, con un enlace para actualizar la web desde Notion
 - [ ] SEO: una página propia por producto, vista previa al compartir, datos estructurados, mapa del sitio y `robots.txt`
 - [ ] Estados de espera y aviso de error cuando el catálogo demora o no carga
 - [ ] Accesibilidad: revisar contraste, teclado y lector de pantalla
