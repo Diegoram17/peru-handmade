@@ -1,7 +1,9 @@
-// Lee el catálogo de Notion y escribe data/productos.json, lo único que usa la web.
-// Si algo no cuadra, muestra los errores y no toca el JSON.
-// Uso: node --env-file=.env scripts/generar-datos.mjs
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+// Lee el catálogo de Notion, descarga las fotos nuevas y escribe data/productos.json, lo que usa la web.
+// Si algo no cuadra, muestra los errores y no cambia ningún archivo.
+// Uso: npm run catalogo
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import sharp from 'sharp';
 
 const raiz = new URL('../', import.meta.url);
 const token = process.env.NOTION_TOKEN?.trim();
@@ -51,6 +53,7 @@ const leerValor = {
   select: (p) => p.select?.name ?? '',
   checkbox: (p) => p.checkbox,
   relation: (p) => p.relation[0]?.id,
+  files: (p) => p.files[0]?.file?.url ?? p.files[0]?.external?.url,
 };
 
 const bloques = await todos((c) => notion('GET', `blocks/${pagina}/children?page_size=100${c ? `&start_cursor=${c}` : ''}`));
@@ -69,10 +72,19 @@ async function leerBase(nombre, columnas) {
 
 const filasCategorias = await leerBase('Categorías', ['Nombre', 'Slug', 'Descripción', 'Orden']);
 const filasProductos = await leerBase('Productos', ['Nombre', 'Código', 'Slug', 'Categoría', 'Descripción', 'Precio', 'Público', 'Material', 'Origen', 'Destacado', 'Estado', 'Orden']);
-const filasVariantes = await leerBase('Variantes', ['SKU', 'Producto', 'Talla', 'Color', 'Precio', 'Disponible', 'Foto', 'Descripción de foto', 'Portada', 'Orden']);
+const filasVariantes = await leerBase('Variantes', ['SKU', 'Producto', 'Talla', 'Color', 'Precio', 'Disponible', 'Imagen', 'Foto', 'Descripción de foto', 'Portada', 'Orden']);
 const filasConfig = await leerBase('Configuración', ['Nombre', 'WhatsApp', 'Aviso superior', 'Título de portada', 'Texto de portada']);
 
 const errores = [];
+
+// data/fotos.json recuerda de qué archivo de Notion salió cada foto, para descargar solo las que cambian.
+// El enlace de Notion vence en una hora; lo que identifica al archivo es la parte anterior al «?».
+const archivoFotos = new URL('data/fotos.json', raiz);
+const fotosPrevias = existsSync(archivoFotos) ? JSON.parse(readFileSync(archivoFotos, 'utf8')) : {};
+const fotos = {};
+const pendientes = [];
+const ANCHOS = [432, 864];
+const rutaWeb = (foto, ancho) => new URL(`img/${foto}-${ancho}.webp`, raiz);
 
 if (filasConfig.length !== 1) errores.push('Configuración: debe tener una sola fila');
 const [c = {}] = filasConfig;
@@ -104,9 +116,17 @@ const productos = filasProductos
         const sku = v.SKU || `${ref} (variante sin SKU)`;
         if (!v.SKU) errores.push(`${sku}: falta el SKU`);
         if (v.Precio !== null && !(v.Precio > 0)) errores.push(`${sku}: precio inválido`);
-        if (!v.Foto) errores.push(`${sku}: sin foto`);
-        else for (const ancho of [432, 864]) {
-          if (!existsSync(new URL(`img/${v.Foto}-${ancho}.webp`, raiz))) errores.push(`${sku}: falta img/${v.Foto}-${ancho}.webp`);
+        // Foto es la ruta dentro de img/; si está vacía, se arma con el slug y el SKU.
+        const foto = v.Foto || `productos/${p.Slug}/${v.SKU.toLowerCase()}`;
+        if (!/^productos(\/[a-z0-9-]+)+$/.test(foto)) errores.push(`${sku}: la ruta de foto «${foto}» solo puede llevar minúsculas, números y guiones`);
+        else if (foto in fotos) errores.push(`${sku}: otra variante ya usa la ruta de foto «${foto}»`);
+        const listas = ANCHOS.every((ancho) => existsSync(rutaWeb(foto, ancho)));
+        if (v.Imagen) {
+          fotos[foto] = createHash('sha256').update(v.Imagen.split('?')[0]).digest('hex').slice(0, 16);
+          if (!listas || fotosPrevias[foto] !== fotos[foto]) pendientes.push({ sku, foto, url: v.Imagen });
+        } else {
+          fotos[foto] = null;
+          if (!listas) errores.push(`${sku}: sin imagen`);
         }
         return {
           sku: v.SKU,
@@ -114,7 +134,7 @@ const productos = filasProductos
           color: v.Color,
           precio: v.Precio ?? p.Precio,
           disponible: v.Disponible,
-          imagen: `img/${v.Foto}`,
+          imagen: `img/${foto}`,
           alt: v['Descripción de foto'] || p.Nombre,
           portada: v.Portada,
         };
@@ -131,6 +151,29 @@ const productos = filasProductos
 if (!productos.length) errores.push('no hay productos publicados');
 if (errores.length) detener(errores);
 
+// Primero se convierten todas y recién después se escriben: si una falla, no queda nada a medias.
+const convertidas = [];
+for (const { sku, foto, url } of pendientes) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`la descarga respondió ${r.status}`);
+    const original = Buffer.from(await r.arrayBuffer());
+    for (const ancho of ANCHOS) {
+      // Formato vertical 3:4; lo que sobra se recorta desde el centro.
+      const webp = await sharp(original).rotate().resize(ancho, (ancho * 4) / 3, { fit: 'cover' }).webp({ quality: 80 }).toBuffer();
+      convertidas.push([rutaWeb(foto, ancho), webp]);
+    }
+  } catch (e) {
+    errores.push(`${sku}: no se pudo preparar la imagen (${e.message}). Usa JPG, PNG o WebP`);
+  }
+}
+if (errores.length) detener(errores);
+for (const [ruta, webp] of convertidas) {
+  mkdirSync(new URL('./', ruta), { recursive: true });
+  writeFileSync(ruta, webp);
+}
+
 mkdirSync(new URL('data/', raiz), { recursive: true });
 writeFileSync(new URL('data/productos.json', raiz), JSON.stringify({ config, categorias, productos }, null, 2) + '\n');
-console.log(`Listo: ${productos.length} productos y ${productos.flatMap((p) => p.variantes).length} variantes.`);
+writeFileSync(archivoFotos, JSON.stringify(fotos, null, 2) + '\n');
+console.log(`Listo: ${productos.length} productos, ${productos.flatMap((p) => p.variantes).length} variantes y ${pendientes.length} fotos actualizadas.`);

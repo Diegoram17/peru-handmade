@@ -16,10 +16,10 @@ Es un proyecto de portafolio. Los productos, precios y condiciones de venta son 
 
 ## Cómo está hecho
 
-HTML, CSS y JavaScript, sin frameworks ni dependencias. El catálogo se edita en Notion y un script lo convierte en el JSON que lee la web:
+HTML, CSS y JavaScript, sin frameworks. El catálogo y las fotos se administran en Notion; un script los descarga, prepara las fotos para la web con [sharp](https://sharp.pixelplumbing.com) y genera el JSON que leen las páginas:
 
 ```
-Notion  →  scripts/generar-datos.mjs  →  data/productos.json  →  páginas
+Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos/  →  páginas
 ```
 
 | Carpeta | Contenido |
@@ -43,7 +43,7 @@ Luego entra a `http://localhost:8000`.
 
 ## Cómo actualizar el catálogo
 
-Requiere Node.js 20.6 o superior y un archivo `.env` en la raíz, que nunca se sube al repositorio:
+Requiere Node.js 20.9 o superior, instalar la dependencia una vez con `npm install` y un archivo `.env` en la raíz, que nunca se sube al repositorio:
 
 ```
 NOTION_TOKEN=clave de la integración
@@ -53,10 +53,12 @@ NOTION_PAGINA=enlace de la página del catálogo
 Después de editar en Notion, vuelve a generar el catálogo:
 
 ```bash
-node --env-file=.env scripts/generar-datos.mjs
+npm run catalogo
 ```
 
-Si falta un dato o una foto, el script muestra qué corregir y deja el JSON como estaba.
+Para cambiar una foto, reemplázala en la columna *Imagen* de la base Variantes. Solo se descargan las que cambiaron.
+
+Si falta un dato o una foto, el script muestra qué corregir y deja todo como estaba.
 
 ## Próximos pasos
 

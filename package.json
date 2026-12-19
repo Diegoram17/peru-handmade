@@ -1,0 +1,13 @@
+{
+  "name": "peru-handmade",
+  "private": true,
+  "scripts": {
+    "catalogo": "node --env-file=.env scripts/generar-datos.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
