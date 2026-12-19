@@ -5,3 +5,4 @@
 # Generado por herramientas
 node_modules/
 .vercel/
+dist/
