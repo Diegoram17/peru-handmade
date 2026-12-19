@@ -24,7 +24,7 @@ Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos
 
 | Carpeta | Contenido |
 |---|---|
-| `datos/` | CSV de la carga inicial a Notion; ya no se editan |
+| `datos/` | CSV de la primera carga a Notion, con la estructura anterior; ya no se editan |
 | `scripts/` | Generar el catálogo y carga inicial a Notion |
 | `data/` | JSON generado; no se edita a mano |
 | `js/`, `css/`, `fonts/`, `img/` | Archivos de la web |
@@ -56,7 +56,11 @@ Después de editar en Notion, vuelve a generar el catálogo:
 npm run catalogo
 ```
 
-Para cambiar una foto, reemplázala en la columna *Imagen* de la base Variantes. Solo se descargan las que cambiaron.
+En la base Productos, cada fila es una talla y un color:
+
+- **Otra talla o color:** duplica una fila del producto y cambia *Talla*, *Color*, *Imagen* y *Precio*. El *Nombre* debe quedar igual.
+- **Producto nuevo:** crea una fila con un nombre nuevo, su categoría y *Estado* en Publicado.
+- **Cambiar una foto:** reemplázala en *Imagen*. Solo se descargan las que cambiaron.
 
 Si falta un dato o una foto, el script muestra qué corregir y deja todo como estaba.
 

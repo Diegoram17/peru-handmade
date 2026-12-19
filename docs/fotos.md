@@ -7,7 +7,7 @@ Una foto base por producto, generada con IA, de la que salen sus variantes. Form
 - **Originales:** `imagenes_handmade/<producto>/`, con una imagen por variante: `<color>-<tamaño>.jpg` (`negro-s.jpg`, `rojo-grande.jpg`), solo `<color>.jpg` o `<tamaño>.jpg` si hay una sola opción, o `principal.jpg` si no hay ninguna.
 - **Colores y tamaños:** salen de la misma foto y conservan el encuadre; solo cambia el tono o el tamaño de la pieza.
 - **Versión web:** `img/productos/<producto>/<archivo>-<ancho>.webp`, en 432 y 864 px.
-- **Vínculo con el catálogo:** base Variantes en Notion. En *Imagen* va la foto original (JPG, PNG o WebP) y en *Foto*, la ruta de la versión web dentro de `img/`. En una variante nueva, *Foto* puede quedar vacía: la ruta se arma con el slug del producto y el SKU.
+- **Vínculo con el catálogo:** base Productos en Notion. En *Imagen* va la foto original (JPG, PNG o WebP) de esa talla y color. La ruta de la versión web se arma sola con el nombre, el color y la talla; «Única» no se incluye.
 - **Conversión:** `npm run catalogo` descarga las fotos que cambiaron y crea la versión web. Lo que no sea 3:4 se recorta desde el centro. `data/fotos.json` registra de qué archivo salió cada una; no se edita a mano.
 
 ## Estilo común

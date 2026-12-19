@@ -52,11 +52,12 @@ const leerValor = {
   number: (p) => p.number,
   select: (p) => p.select?.name ?? '',
   checkbox: (p) => p.checkbox,
-  relation: (p) => p.relation[0]?.id,
   files: (p) => p.files[0]?.file?.url ?? p.files[0]?.external?.url,
 };
 
 const bloques = await todos((c) => notion('GET', `blocks/${pagina}/children?page_size=100${c ? `&start_cursor=${c}` : ''}`));
+
+const opciones = {};
 
 async function leerBase(nombre, columnas) {
   const base = bloques.find((b) => b.type === 'child_database' && b.child_database.title === nombre);
@@ -65,14 +66,15 @@ async function leerBase(nombre, columnas) {
   const faltan = columnas.filter((col) => !leerValor[properties[col]?.type]);
   if (faltan.length) detener(faltan.map((col) => `${nombre}: falta la columna «${col}» o cambió de tipo`));
   const filas = await todos((c) => notion('POST', `databases/${base.id}/query`, { page_size: 100, start_cursor: c }));
+  // Orden en que aparecen las opciones de Talla y Color en Notion.
+  opciones[nombre] = Object.fromEntries(columnas.map((col) => [col, properties[col].select?.options.map((o) => o.name)]));
   return filas
     .map((f) => ({ id: f.id, ...Object.fromEntries(columnas.map((col) => [col, leerValor[f.properties[col].type](f.properties[col])])) }))
     .sort((a, b) => (a.Orden ?? Infinity) - (b.Orden ?? Infinity));
 }
 
 const filasCategorias = await leerBase('Categorías', ['Nombre', 'Slug', 'Descripción', 'Orden']);
-const filasProductos = await leerBase('Productos', ['Nombre', 'Código', 'Slug', 'Categoría', 'Descripción', 'Precio', 'Público', 'Material', 'Origen', 'Destacado', 'Estado', 'Orden']);
-const filasVariantes = await leerBase('Variantes', ['SKU', 'Producto', 'Talla', 'Color', 'Precio', 'Disponible', 'Imagen', 'Foto', 'Descripción de foto', 'Portada', 'Orden']);
+const filas = await leerBase('Productos', ['Nombre', 'Imagen', 'Categoría', 'Talla', 'Color', 'Precio', 'Disponible', 'Estado', 'Destacado', 'Descripción', 'Material', 'Origen', 'Público']);
 const filasConfig = await leerBase('Configuración', ['Nombre', 'WhatsApp', 'Aviso superior', 'Título de portada', 'Texto de portada']);
 
 const errores = [];
@@ -99,61 +101,90 @@ const categorias = filasCategorias.map((f) => {
   return { slug: f.Slug, nombre: f.Nombre, descripcion: f['Descripción'], orden: f.Orden };
 });
 
-const slugs = new Set();
-const productos = filasProductos
-  .filter((p) => p.Estado === 'Publicado')
-  .map((p) => {
-    const ref = p['Código'] || p.Nombre || 'Producto sin nombre';
-    const categoria = filasCategorias.find((f) => f.id === p['Categoría']);
-    if (!p['Código'] || !p.Nombre || !p.Slug) errores.push(`${ref}: falta el código, el nombre o el slug`);
-    if (p.Slug && slugs.has(p.Slug)) errores.push(`${ref}: el slug «${p.Slug}» está repetido`);
-    slugs.add(p.Slug);
-    if (!categoria) errores.push(`${ref}: sin categoría`);
-    if (!(p.Precio > 0)) errores.push(`${ref}: precio inválido`);
-    const propias = filasVariantes
-      .filter((v) => v.Producto === p.id)
-      .map((v) => {
-        const sku = v.SKU || `${ref} (variante sin SKU)`;
-        if (!v.SKU) errores.push(`${sku}: falta el SKU`);
-        if (v.Precio !== null && !(v.Precio > 0)) errores.push(`${sku}: precio inválido`);
-        // Foto es la ruta dentro de img/; si está vacía, se arma con el slug y el SKU.
-        const foto = v.Foto || `productos/${p.Slug}/${v.SKU.toLowerCase()}`;
-        if (!/^productos(\/[a-z0-9-]+)+$/.test(foto)) errores.push(`${sku}: la ruta de foto «${foto}» solo puede llevar minúsculas, números y guiones`);
-        else if (foto in fotos) errores.push(`${sku}: otra variante ya usa la ruta de foto «${foto}»`);
-        const listas = ANCHOS.every((ancho) => existsSync(rutaWeb(foto, ancho)));
-        if (v.Imagen) {
-          fotos[foto] = createHash('sha256').update(v.Imagen.split('?')[0]).digest('hex').slice(0, 16);
-          if (!listas || fotosPrevias[foto] !== fotos[foto]) pendientes.push({ sku, foto, url: v.Imagen });
-        } else {
-          fotos[foto] = null;
-          if (!listas) errores.push(`${sku}: sin imagen`);
-        }
-        return {
-          sku: v.SKU,
-          talla: v.Talla,
-          color: v.Color,
-          precio: v.Precio ?? p.Precio,
-          disponible: v.Disponible,
-          imagen: `img/${foto}`,
-          alt: v['Descripción de foto'] || p.Nombre,
-          portada: v.Portada,
-        };
-      });
-    if (!propias.length) errores.push(`${ref}: sin variantes`);
-    else if (propias.filter((v) => v.portada).length !== 1) errores.push(`${ref}: debe tener una sola variante marcada como portada`);
+// «Torito de Pucará» → «torito-de-pucara»
+const aSlug = (v) => v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const describir = (f) => [f.Nombre || 'Fila sin nombre', f.Color, f.Talla].filter(Boolean).join(' · ');
+
+// Cada fila es una talla y un color. Las filas con el mismo nombre forman un producto.
+const grupos = new Map();
+const sinPublicar = [];
+for (const f of filas) {
+  if (!f.Nombre && !f.Imagen && f.Precio === null) continue; // fila vacía
+  if (f.Estado !== 'Publicado') {
+    sinPublicar.push(describir(f));
+    continue;
+  }
+  const slug = aSlug(f.Nombre);
+  if (!slug) {
+    errores.push(`${describir(f)}: falta el nombre`);
+    continue;
+  }
+  grupos.set(slug, [...(grupos.get(slug) ?? []), f]);
+}
+
+const posicion = (col, valor) => opciones.Productos[col].indexOf(valor);
+
+const productos = [...grupos].map(([slug, propias]) => {
+  const { Nombre: nombre } = propias[0];
+  // Los datos del producto se repiten en sus filas: pueden quedar vacíos en algunas, pero no ser distintos.
+  const comun = (col) => {
+    const valores = [...new Set(propias.map((f) => f[col]).filter(Boolean))];
+    if (valores.length > 1) errores.push(`${nombre}: «${col}» no es igual en todas sus filas`);
+    return valores[0] ?? '';
+  };
+  const nombreCategoria = comun('Categoría');
+  const categoria = categorias.find((x) => x.nombre === nombreCategoria);
+  if (!nombreCategoria) errores.push(`${nombre}: falta la categoría`);
+  else if (!categoria) errores.push(`${nombre}: la categoría «${nombreCategoria}» no está en la base Categorías`);
+
+  propias.sort((a, b) => posicion('Talla', a.Talla) - posicion('Talla', b.Talla) || posicion('Color', a.Color) - posicion('Color', b.Color));
+  const colores = propias.map((f) => f.Color).sort((a, b) => posicion('Color', a) - posicion('Color', b));
+  const portada = propias.findLast((f) => f.Color === colores[0]); // primer color, en su talla más grande
+  const varias = new Set(propias.map((f) => f.Talla)).size > 1;
+
+  const vistas = new Set();
+  const variantes = propias.map((f) => {
+    const ref = describir(f);
+    const opcion = aSlug([f.Color, f.Talla === 'Única' ? '' : f.Talla].join(' '));
+    if (vistas.has(opcion)) errores.push(`${ref}: hay dos filas con el mismo color y la misma talla`);
+    vistas.add(opcion);
+    if (!f.Talla) errores.push(`${ref}: falta la talla; si hay una sola, usa «Única»`);
+    if (!f.Color && colores.some(Boolean)) errores.push(`${ref}: falta el color`);
+    if (!(f.Precio > 0)) errores.push(`${ref}: precio inválido`);
+    const foto = `productos/${slug}/${opcion || 'principal'}`;
+    if (f.Imagen) {
+      fotos[foto] = createHash('sha256').update(f.Imagen.split('?')[0]).digest('hex').slice(0, 16);
+      const listas = ANCHOS.every((ancho) => existsSync(rutaWeb(foto, ancho)));
+      if (!listas || fotosPrevias[foto] !== fotos[foto]) pendientes.push({ ref, foto, url: f.Imagen });
+    } else errores.push(`${ref}: falta la imagen`);
     return {
-      codigo: p['Código'], slug: p.Slug, categoria: categoria?.Slug, nombre: p.Nombre,
-      descripcion: p['Descripción'], publico: p['Público'], material: p.Material, origen: p.Origen,
-      destacado: p.Destacado, variantes: propias,
+      sku: [slug, opcion].filter(Boolean).join('-').toUpperCase(),
+      talla: f.Talla,
+      color: f.Color,
+      precio: f.Precio,
+      disponible: f.Disponible,
+      imagen: `img/${foto}`,
+      alt: [nombre, f.Color && ` en color ${f.Color.toLowerCase()}`, varias && `, tamaño ${f.Talla}`].filter(Boolean).join(''),
+      portada: f === portada,
     };
   });
+  return {
+    slug, categoria: categoria?.slug, nombre,
+    descripcion: comun('Descripción'), publico: comun('Público'), material: comun('Material'), origen: comun('Origen'),
+    destacado: propias.some((f) => f.Destacado), variantes,
+  };
+});
+
+// En la web salen como en Notion: por categoría y, dentro de ella, por nombre.
+const lugar = (p) => categorias.findIndex((x) => x.slug === p.categoria);
+productos.sort((a, b) => lugar(a) - lugar(b) || a.nombre.localeCompare(b.nombre, 'es'));
 
 if (!productos.length) errores.push('no hay productos publicados');
 if (errores.length) detener(errores);
 
 // Primero se convierten todas y recién después se escriben: si una falla, no queda nada a medias.
 const convertidas = [];
-for (const { sku, foto, url } of pendientes) {
+for (const { ref, foto, url } of pendientes) {
   try {
     const r = await fetch(url);
     if (!r.ok) throw new Error(`la descarga respondió ${r.status}`);
@@ -164,7 +195,7 @@ for (const { sku, foto, url } of pendientes) {
       convertidas.push([rutaWeb(foto, ancho), webp]);
     }
   } catch (e) {
-    errores.push(`${sku}: no se pudo preparar la imagen (${e.message}). Usa JPG, PNG o WebP`);
+    errores.push(`${ref}: no se pudo preparar la imagen (${e.message}). Usa JPG, PNG o WebP`);
   }
 }
 if (errores.length) detener(errores);
@@ -174,6 +205,14 @@ for (const [ruta, webp] of convertidas) {
 }
 
 mkdirSync(new URL('data/', raiz), { recursive: true });
-writeFileSync(new URL('data/productos.json', raiz), JSON.stringify({ config, categorias, productos }, null, 2) + '\n');
+const archivoDatos = new URL('data/productos.json', raiz);
+const antes = existsSync(archivoDatos) ? JSON.parse(readFileSync(archivoDatos, 'utf8')).productos.map((p) => p.slug) : [];
+writeFileSync(archivoDatos, JSON.stringify({ config, categorias, productos }, null, 2) + '\n');
 writeFileSync(archivoFotos, JSON.stringify(fotos, null, 2) + '\n');
 console.log(`Listo: ${productos.length} productos, ${productos.flatMap((p) => p.variantes).length} variantes y ${pendientes.length} fotos actualizadas.`);
+// Un nombre mal escrito crea otro producto: aquí se nota.
+const nuevos = productos.filter((p) => !antes.includes(p.slug)).map((p) => p.nombre);
+const retirados = antes.filter((slug) => !grupos.has(slug));
+if (nuevos.length) console.log(`Productos nuevos: ${nuevos.join(', ')}`);
+if (retirados.length) console.log(`Ya no aparecen: ${retirados.join(', ')}`);
+if (sinPublicar.length) console.log(`Sin publicar: ${sinPublicar.join(', ')}`);

@@ -13,12 +13,10 @@ erDiagram
         int orden
     }
     PRODUCTO {
-        string codigo PK "PON-VAR-001"
-        string slug UK
+        string slug PK "sale del nombre"
         string categoria_slug FK
         string nombre
         string descripcion
-        decimal precio "soles"
         string publico "Mujer, Varon, Unisex"
         string material "opcional"
         string origen "opcional"
@@ -27,10 +25,10 @@ erDiagram
     }
     VARIANTE {
         string sku PK
-        string producto_codigo FK
+        string producto_slug FK
         string talla
         string color "opcional"
-        decimal precio "opcional, reemplaza al del producto"
+        decimal precio "soles"
         boolean disponible
     }
     IMAGEN {
@@ -53,7 +51,7 @@ erDiagram
 
 - **Los pedidos no se guardan.** La bolsa vive en el navegador y el pedido sale por WhatsApp; así no se almacenan datos personales.
 - **Pieza hecha por pedido:** `disponible` es sí o no; no hay conteo de stock.
-- **El precio está en el producto.** Una variante solo lleva precio si cuesta distinto.
+- **Cada variante lleva su precio**, aunque se repita entre tallas y colores.
 - **Cada variante tiene su propia imagen.** Negro en S y negro en L son dos imágenes distintas. Al elegir color y tamaño, la página busca esa variante y muestra su imagen y su precio.
 - **Mismo encuadre en todas las imágenes de un producto:** entre ellas solo cambia el color o el tamaño de la pieza. La diferencia de tamaño es orientativa, no una medida exacta.
 - Solo se publica lo que tiene `estado = Publicado`.
@@ -63,9 +61,9 @@ erDiagram
 | Entidad | Notion | Sanity |
 |---|---|---|
 | Categoría | Base de datos | Documento |
-| Producto | Base de datos | Documento |
-| Variante | Base de datos con relación a Producto | Lista dentro de Producto |
-| Imagen | Propiedades *Imagen* (archivo original), *Foto* (ruta en la web), *Descripción de foto* y *Portada* en cada variante | Imagen con texto alternativo dentro de cada variante |
+| Producto | Filas de la base Productos con el mismo *Nombre* | Documento |
+| Variante | Una fila de la base Productos | Lista dentro de Producto |
+| Imagen | Columna *Imagen* de cada fila | Imagen con texto alternativo dentro de cada variante |
 | Configuración | Base de datos con una sola fila | Documento único |
 
 El sitio lee siempre la misma forma de datos; solo cambia el adaptador de Notion o Sanity.
@@ -74,6 +72,24 @@ El sitio lee siempre la misma forma de datos; solo cambia el adaptador de Notion
 
 `npm run catalogo` lee las bases de Notion, revisa que los datos estén completos y que cada variante tenga su imagen, prepara las fotos que cambiaron y escribe `data/productos.json`, que es lo que lee la web. No edites ese JSON a mano.
 
-El script busca las bases y las columnas por su nombre: si cambias uno en Notion, se detiene y avisa. La columna *Orden* de Productos y Variantes define en qué orden aparecen en la web.
+El script busca las bases y las columnas por su nombre: si cambias uno en Notion, se detiene y avisa.
 
-Los CSV de `datos/` son la carga inicial, hecha con `scripts/cargar-notion.mjs`. Al pasar a Sanity cambia solo la lectura.
+### La base Productos
+
+Hay una sola tabla para administrar todo: cada fila es una talla y un color, con su foto y su precio. El script agrupa las filas por *Nombre* y calcula lo demás:
+
+| Dato | Cómo se obtiene |
+|---|---|
+| Slug | Del nombre: «Torito de Pucará» → `torito-de-pucara` |
+| SKU y ruta de la foto | Del nombre, el color y la talla |
+| Texto alternativo | Del nombre, el color y la talla |
+| Portada | El primer color, en su talla más grande |
+| Orden de productos | Por categoría y luego por nombre |
+| Orden de colores y tallas | El de las opciones de cada columna en Notion |
+
+- *Categoría*, *Descripción*, *Material*, *Origen* y *Público* son del producto: pueden quedar vacíos en algunas filas, pero no ser distintos.
+- Basta marcar *Destacado* en una fila para destacar el producto.
+- No puede haber dos filas con el mismo nombre, color y talla.
+- Cambiar el nombre de un producto cambia también su enlace.
+
+Los CSV de `datos/` y `scripts/cargar-notion.mjs` son de la primera carga, cuando productos y variantes estaban en bases separadas. Al pasar a Sanity cambia solo la lectura.
