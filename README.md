@@ -46,7 +46,7 @@ Los productos, precios y fotos se editan en Notion, sin tocar el código:
 
 ## Estadísticas
 
-El dueño ve en **Google Analytics** cuántas personas visitan la web, de dónde llegan y, por producto, cuántas veces se vio, se agregó a la bolsa y se pidió por WhatsApp. Search Console va conectado a Analytics, así que en el mismo panel aparecen las búsquedas de Google que traen visitas.
+El dueño ve en **Google Analytics** cuántas personas visitan la web, de dónde llegan y, por producto, cuántas veces se vio, se agregó a la bolsa y se pidió por WhatsApp. Search Console está vinculado a Analytics, así que en el mismo panel aparecen también las búsquedas de Google que traen visitas (*Informes › Search Console*).
 
 La web envía tres eventos de tienda en línea de Google: `view_item`, `add_to_cart` y `begin_checkout`, que corresponde al envío del pedido por WhatsApp. Se ven en *Informes › Monetización › Compras de comercio electrónico*. El pedido termina en WhatsApp, así que se sabe que se envió, no si se concretó la venta.
 
