@@ -58,7 +58,6 @@ Para configurarlo una vez:
 2. Publicar, y agregar en [Search Console](https://search.google.com/search-console) una propiedad de **prefijo de URL** con la dirección de la web. Se verifica con el método *Google Analytics*, con la misma cuenta de Google.
 3. En Search Console, enviar el sitemap: `sitemap.xml`.
 4. En Analytics, *Administrar › Vínculos de productos › Search Console* y vincular la propiedad. Luego, en *Informes › Biblioteca*, publicar la colección de Search Console.
-5. Dar acceso al dueño en Analytics, *Administrar › Gestión de acceso a la propiedad*, con el rol Lector.
 
 ## Cómo está hecho
 
