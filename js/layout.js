@@ -2,6 +2,7 @@
 // con el catálogo actual y se activan la bolsa y el menú.
 import { cabecera, catalogo, pie } from './datos.js';
 import { total } from './carrito.js';
+import './analitica.js';
 
 document.querySelector('.cabecera').innerHTML = cabecera(catalogo, document.body.dataset.categoria);
 document.querySelector('.pie').innerHTML = pie(catalogo);

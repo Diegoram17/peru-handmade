@@ -15,6 +15,10 @@ import {
 // Dirección pública de la web. Con un dominio propio, se cambia aquí o con la variable SITIO_URL.
 const SITIO = (process.env.SITIO_URL || 'https://peru-handmade.vercel.app').replace(/\/+$/, '');
 const MARCA = 'Peru Handmade';
+// Google Analytics: va solo en la web publicada (no en las vistas previas ni en tu computadora).
+const GA_ID = process.env.GA_ID || 'G-PT6KM7SJ58';
+if (GA_ID && !/^G-[A-Z0-9]+$/.test(GA_ID)) throw new Error(`GA_ID no es un ID de Google Analytics: «${GA_ID}»`);
+const ANALITICA = GA_ID && process.env.VERCEL_ENV === 'production';
 const SIN_INDEXAR = ['pedido.html', 'reclamaciones.html', '404.html']; // útiles al visitante, no en Google
 const PLANTILLA_PRODUCTO = 'plantilla-producto.html';
 
@@ -54,6 +58,18 @@ const migas = (pasos) => ({
   itemListElement: pasos.map(([nombre, ruta], i) => ({ '@type': 'ListItem', position: i + 1, name: nombre, item: absoluta(ruta) })),
 });
 
+// Analytics no usa cookies hasta que la persona las acepta en el aviso (modo de consentimiento de Google).
+const etiquetaAnalitica = ANALITICA ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    let acepta = false;
+    try { acepta = localStorage.getItem('peru-handmade:cookies') === 'si'; } catch {}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: acepta ? 'granted' : 'denied' });
+    gtag('js', new Date());
+    gtag('config', '${GA_ID}');
+  </script>` : '';
+
 // Cambia una parte de la plantilla. Si la plantilla cambió y ya no la encuentra, detiene la publicación.
 function poner(html, patron, nuevo, archivo) {
   if (!patron.test(html)) throw new Error(`${archivo}: no se encontró ${patron}`);
@@ -83,7 +99,7 @@ function escribir(archivo, ruta, opciones) {
     extra,
     ...datos.map(datosEstructurados),
   ] : ['<meta name="robots" content="noindex">'];
-  html = poner(html, /\s*<\/head>/, `\n  ${cabeza.filter(Boolean).join('\n  ')}\n</head>`, archivo);
+  html = poner(html, /\s*<\/head>/, `\n  ${[...cabeza, etiquetaAnalitica].filter(Boolean).join('\n  ')}\n</head>`, archivo);
   if (cuerpo) html = poner(html, /<body>/, `<body ${cuerpo}>`, archivo);
   html = poner(html, /<header class="cabecera"><\/header>/, `<header class="cabecera">${cabecera(catalogo, actual)}</header>`, archivo);
   html = poner(html, /<footer class="pie"><\/footer>/, `<footer class="pie">${pie(catalogo)}</footer>`, archivo);
@@ -194,3 +210,4 @@ writeFileSync(new URL('sitemap.xml', dist), [
 writeFileSync(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${SITIO}/sitemap.xml\n`);
 
 console.log(`Páginas listas en dist/: ${catalogo.productos.length} productos, ${catalogo.categorias.length} categorías y ${indexables.length} direcciones en el sitemap.`);
+console.log(ANALITICA ? `Con Google Analytics (${GA_ID}).` : 'Sin Google Analytics: solo se agrega al publicar en Vercel, con GA_ID.');

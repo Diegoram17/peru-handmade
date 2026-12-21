@@ -304,6 +304,12 @@ thead th { color: var(--cafe-suave); font-weight: 400; }
   .hoja h4 { margin-block: 1rem .3rem; break-after: avoid; }
 }
 
+/* Aviso de cookies: abajo, sin tapar toda la pantalla */
+.cookies { position: fixed; z-index: 30; inset: auto var(--margen) 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; max-width: 60rem; margin-inline: auto; padding: 1.1rem 1.4rem; border: 1px solid var(--linea); border-radius: 4px; background: var(--papel); box-shadow: 0 .5rem 2rem rgb(75 36 25 / .18); }
+.cookies p { flex: 1 1 22rem; }
+.cookies__botones { display: flex; gap: .75rem; }
+.cookies .boton { min-height: 2.75rem; padding-block: .5rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

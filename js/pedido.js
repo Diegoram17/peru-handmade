@@ -3,6 +3,7 @@ import './layout.js';
 import { catalogo, imagen, opciones, rutaProducto, soles, texto } from './datos.js';
 import { cambiar, leer, MAXIMO, vaciar } from './carrito.js';
 import { mensajePedido, enlaceWhatsapp } from './whatsapp.js';
+import { medir } from './analitica.js';
 
 const main = document.querySelector('main');
 const variantes = new Map(catalogo.productos.flatMap((producto) =>
@@ -97,6 +98,7 @@ formulario.addEventListener('submit', (e) => {
   }
   const enlace = enlaceWhatsapp(mensajePedido(piezas(), datos));
   window.open(enlace, '_blank', 'noopener');
+  medir('begin_checkout', piezas());
   enviado.innerHTML = `<p>Termina de enviar el mensaje en WhatsApp. ¿No se abrió? <a class="enlace" href="${texto(enlace)}" target="_blank" rel="noopener">Abrir WhatsApp</a></p>
     <button class="quitar" type="button" data-accion="vaciar">Ya lo envié, vaciar mi bolsa</button>`;
   enviado.hidden = false;

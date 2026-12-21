@@ -44,6 +44,22 @@ Los productos, precios y fotos se editan en Notion, sin tocar el código:
 
 3. Vercel vuelve a generar el catálogo y publica los cambios en cerca de un minuto. Si falta un dato o una foto, la web queda como estaba.
 
+## Estadísticas
+
+El dueño ve en **Google Analytics** cuántas personas visitan la web, de dónde llegan y, por producto, cuántas veces se vio, se agregó a la bolsa y se pidió por WhatsApp. Search Console va conectado a Analytics, así que en el mismo panel aparecen las búsquedas de Google que traen visitas.
+
+La web envía tres eventos de tienda en línea de Google: `view_item`, `add_to_cart` y `begin_checkout`, que corresponde al envío del pedido por WhatsApp. Se ven en *Informes › Monetización › Compras de comercio electrónico*. El pedido termina en WhatsApp, así que se sabe que se envió, no si se concretó la venta.
+
+Las cookies de Analytics solo se guardan si la persona las acepta en el aviso de la web; si no, Google recibe solo datos sin cookies. La etiqueta va únicamente en la web publicada, no en las vistas previas ni en tu computadora.
+
+Para configurarlo una vez:
+
+1. Crear una propiedad en [Google Analytics](https://analytics.google.com) con un flujo de datos web para la dirección de la web, y poner su ID (`G-…`) en `GA_ID`, en `scripts/generar-paginas.mjs`. La web usa `G-PT6KM7SJ58`.
+2. Publicar, y agregar en [Search Console](https://search.google.com/search-console) una propiedad de **prefijo de URL** con la dirección de la web. Se verifica con el método *Google Analytics*, con la misma cuenta de Google.
+3. En Search Console, enviar el sitemap: `sitemap.xml`.
+4. En Analytics, *Administrar › Vínculos de productos › Search Console* y vincular la propiedad. Luego, en *Informes › Biblioteca*, publicar la colección de Search Console.
+5. Dar acceso al dueño en Analytics, *Administrar › Gestión de acceso a la propiedad*, con el rol Lector.
+
 ## Cómo está hecho
 
 HTML, CSS y JavaScript, sin frameworks. El catálogo y las fotos se administran en Notion; un script los descarga, prepara las fotos para la web con [sharp](https://sharp.pixelplumbing.com) y genera el JSON que leen las páginas:
@@ -108,7 +124,7 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 - [x] Administrar el catálogo desde Notion
 - [x] Publicar en Vercel, con un enlace para actualizar la web desde Notion
 - [x] SEO: una página propia por producto, vista previa al compartir, datos estructurados, mapa del sitio y `robots.txt`
-- [ ] Registrar la web en Google Search Console y enviar el sitemap
+- [x] Estadísticas con Google Analytics y Search Console en un solo panel
 - [ ] Estados de espera y aviso de error cuando el catálogo demora o no carga
 - [ ] Accesibilidad: revisar contraste, teclado y lector de pantalla
 - [ ] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp
