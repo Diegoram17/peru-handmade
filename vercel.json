@@ -2,5 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "bash scripts/construir.sh",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "trailingSlash": true
 }

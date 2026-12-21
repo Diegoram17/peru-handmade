@@ -1,8 +1,10 @@
 {
   "name": "peru-handmade",
   "private": true,
+  "type": "module",
   "scripts": {
-    "catalogo": "node --env-file=.env scripts/generar-datos.mjs"
+    "catalogo": "node --env-file=.env scripts/generar-datos.mjs && node scripts/generar-paginas.mjs",
+    "paginas": "node scripts/generar-paginas.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

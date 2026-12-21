@@ -1,11 +1,10 @@
-import { catalogo, soles } from './datos.js';
+import { catalogo, enlaceWhatsapp as enlace, formatoTelefono, soles } from './datos.js';
 
 const { whatsapp } = catalogo.config;
 
-export const enlaceWhatsapp = (mensaje) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
+export const enlaceWhatsapp = (mensaje) => enlace(whatsapp, mensaje);
 
-// 51987654321 se muestra como 987 654 321
-export const telefono = whatsapp.replace(/^51/, '').replace(/(\d{3})(?=\d)/g, '$1 ');
+export const telefono = formatoTelefono(whatsapp);
 
 export function mensajePedido(piezas, { nombre, lugar, comentario }) {
   const lineas = piezas.map((p) =>

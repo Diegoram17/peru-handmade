@@ -55,7 +55,7 @@
           "color": "Negro",
           "precio": 120,
           "disponible": true,
-          "imagen": "img/productos/chaleco-bordado/negro-s",
+          "imagen": "/img/productos/chaleco-bordado/negro-s",
           "alt": "Chaleco bordado en color negro, tamaño S",
           "portada": false
         },
@@ -65,7 +65,7 @@
           "color": "Rojo",
           "precio": 120,
           "disponible": true,
-          "imagen": "img/productos/chaleco-bordado/rojo-s",
+          "imagen": "/img/productos/chaleco-bordado/rojo-s",
           "alt": "Chaleco bordado en color rojo, tamaño S",
           "portada": false
         },
@@ -75,7 +75,7 @@
           "color": "Negro",
           "precio": 140,
           "disponible": true,
-          "imagen": "img/productos/chaleco-bordado/negro-m",
+          "imagen": "/img/productos/chaleco-bordado/negro-m",
           "alt": "Chaleco bordado en color negro, tamaño M",
           "portada": false
         },
@@ -85,7 +85,7 @@
           "color": "Rojo",
           "precio": 140,
           "disponible": true,
-          "imagen": "img/productos/chaleco-bordado/rojo-m",
+          "imagen": "/img/productos/chaleco-bordado/rojo-m",
           "alt": "Chaleco bordado en color rojo, tamaño M",
           "portada": false
         },
@@ -95,7 +95,7 @@
           "color": "Negro",
           "precio": 160,
           "disponible": true,
-          "imagen": "img/productos/chaleco-bordado/negro-l",
+          "imagen": "/img/productos/chaleco-bordado/negro-l",
           "alt": "Chaleco bordado en color negro, tamaño L",
           "portada": true
         },
@@ -105,7 +105,7 @@
           "color": "Rojo",
           "precio": 160,
           "disponible": true,
-          "imagen": "img/productos/chaleco-bordado/rojo-l",
+          "imagen": "/img/productos/chaleco-bordado/rojo-l",
           "alt": "Chaleco bordado en color rojo, tamaño L",
           "portada": false
         }
@@ -127,7 +127,7 @@
           "color": "Crema",
           "precio": 110,
           "disponible": true,
-          "imagen": "img/productos/chompa-de-llamas/crema-s",
+          "imagen": "/img/productos/chompa-de-llamas/crema-s",
           "alt": "Chompa de llamas en color crema, tamaño S",
           "portada": false
         },
@@ -137,7 +137,7 @@
           "color": "Gris",
           "precio": 110,
           "disponible": true,
-          "imagen": "img/productos/chompa-de-llamas/gris-s",
+          "imagen": "/img/productos/chompa-de-llamas/gris-s",
           "alt": "Chompa de llamas en color gris, tamaño S",
           "portada": false
         },
@@ -147,7 +147,7 @@
           "color": "Crema",
           "precio": 130,
           "disponible": true,
-          "imagen": "img/productos/chompa-de-llamas/crema-m",
+          "imagen": "/img/productos/chompa-de-llamas/crema-m",
           "alt": "Chompa de llamas en color crema, tamaño M",
           "portada": false
         },
@@ -157,7 +157,7 @@
           "color": "Gris",
           "precio": 130,
           "disponible": true,
-          "imagen": "img/productos/chompa-de-llamas/gris-m",
+          "imagen": "/img/productos/chompa-de-llamas/gris-m",
           "alt": "Chompa de llamas en color gris, tamaño M",
           "portada": false
         },
@@ -167,7 +167,7 @@
           "color": "Crema",
           "precio": 150,
           "disponible": true,
-          "imagen": "img/productos/chompa-de-llamas/crema-l",
+          "imagen": "/img/productos/chompa-de-llamas/crema-l",
           "alt": "Chompa de llamas en color crema, tamaño L",
           "portada": true
         },
@@ -177,7 +177,7 @@
           "color": "Gris",
           "precio": 150,
           "disponible": true,
-          "imagen": "img/productos/chompa-de-llamas/gris-l",
+          "imagen": "/img/productos/chompa-de-llamas/gris-l",
           "alt": "Chompa de llamas en color gris, tamaño L",
           "portada": false
         }
@@ -199,7 +199,7 @@
           "color": "Negro",
           "precio": 280,
           "disponible": true,
-          "imagen": "img/productos/poncho-andino/negro",
+          "imagen": "/img/productos/poncho-andino/negro",
           "alt": "Poncho andino en color negro",
           "portada": true
         },
@@ -209,7 +209,7 @@
           "color": "Verde",
           "precio": 280,
           "disponible": true,
-          "imagen": "img/productos/poncho-andino/verde",
+          "imagen": "/img/productos/poncho-andino/verde",
           "alt": "Poncho andino en color verde",
           "portada": false
         }
@@ -231,7 +231,7 @@
           "color": "Beige",
           "precio": 220,
           "disponible": true,
-          "imagen": "img/productos/ruana-tejida/beige",
+          "imagen": "/img/productos/ruana-tejida/beige",
           "alt": "Ruana tejida en color beige",
           "portada": true
         },
@@ -241,7 +241,7 @@
           "color": "Terracota",
           "precio": 220,
           "disponible": true,
-          "imagen": "img/productos/ruana-tejida/terracota",
+          "imagen": "/img/productos/ruana-tejida/terracota",
           "alt": "Ruana tejida en color terracota",
           "portada": false
         }
@@ -263,7 +263,7 @@
           "color": "Multicolor",
           "precio": 95,
           "disponible": true,
-          "imagen": "img/productos/bolso-de-manta-andina/multicolor",
+          "imagen": "/img/productos/bolso-de-manta-andina/multicolor",
           "alt": "Bolso de manta andina en color multicolor",
           "portada": true
         }
@@ -285,7 +285,7 @@
           "color": "Rosado",
           "precio": 60,
           "disponible": true,
-          "imagen": "img/productos/chalina-de-llamas/rosado",
+          "imagen": "/img/productos/chalina-de-llamas/rosado",
           "alt": "Chalina de llamas en color rosado",
           "portada": true
         },
@@ -295,7 +295,7 @@
           "color": "Ocre",
           "precio": 60,
           "disponible": true,
-          "imagen": "img/productos/chalina-de-llamas/ocre",
+          "imagen": "/img/productos/chalina-de-llamas/ocre",
           "alt": "Chalina de llamas en color ocre",
           "portada": false
         }
@@ -317,7 +317,7 @@
           "color": "Rojo",
           "precio": 45,
           "disponible": true,
-          "imagen": "img/productos/chullo-con-orejeras/rojo",
+          "imagen": "/img/productos/chullo-con-orejeras/rojo",
           "alt": "Chullo con orejeras en color rojo",
           "portada": true
         },
@@ -327,7 +327,7 @@
           "color": "Azul",
           "precio": 45,
           "disponible": true,
-          "imagen": "img/productos/chullo-con-orejeras/azul",
+          "imagen": "/img/productos/chullo-con-orejeras/azul",
           "alt": "Chullo con orejeras en color azul",
           "portada": false
         },
@@ -337,7 +337,7 @@
           "color": "Gris",
           "precio": 45,
           "disponible": true,
-          "imagen": "img/productos/chullo-con-orejeras/gris",
+          "imagen": "/img/productos/chullo-con-orejeras/gris",
           "alt": "Chullo con orejeras en color gris",
           "portada": false
         }
@@ -359,7 +359,7 @@
           "color": "Marrón",
           "precio": 25,
           "disponible": true,
-          "imagen": "img/productos/vincha-tejida/marron",
+          "imagen": "/img/productos/vincha-tejida/marron",
           "alt": "Vincha tejida en color marrón",
           "portada": true
         },
@@ -369,7 +369,7 @@
           "color": "Negro",
           "precio": 25,
           "disponible": true,
-          "imagen": "img/productos/vincha-tejida/negro",
+          "imagen": "/img/productos/vincha-tejida/negro",
           "alt": "Vincha tejida en color negro",
           "portada": false
         }
@@ -391,7 +391,7 @@
           "color": "Rojo",
           "precio": 85,
           "disponible": true,
-          "imagen": "img/productos/camino-de-mesa/rojo-150-cm",
+          "imagen": "/img/productos/camino-de-mesa/rojo-150-cm",
           "alt": "Camino de mesa en color rojo",
           "portada": true
         },
@@ -401,7 +401,7 @@
           "color": "Ocre",
           "precio": 85,
           "disponible": true,
-          "imagen": "img/productos/camino-de-mesa/ocre-150-cm",
+          "imagen": "/img/productos/camino-de-mesa/ocre-150-cm",
           "alt": "Camino de mesa en color ocre",
           "portada": false
         }
@@ -423,7 +423,7 @@
           "color": "Terracota",
           "precio": 60,
           "disponible": true,
-          "imagen": "img/productos/funda-de-cojin/terracota-45-45-cm",
+          "imagen": "/img/productos/funda-de-cojin/terracota-45-45-cm",
           "alt": "Funda de cojín en color terracota",
           "portada": true
         },
@@ -433,7 +433,7 @@
           "color": "Crema",
           "precio": 60,
           "disponible": true,
-          "imagen": "img/productos/funda-de-cojin/crema-45-45-cm",
+          "imagen": "/img/productos/funda-de-cojin/crema-45-45-cm",
           "alt": "Funda de cojín en color crema",
           "portada": false
         }
@@ -455,7 +455,7 @@
           "color": "Rojo",
           "precio": 180,
           "disponible": true,
-          "imagen": "img/productos/manta-andina/rojo-mediana",
+          "imagen": "/img/productos/manta-andina/rojo-mediana",
           "alt": "Manta andina en color rojo, tamaño Mediana",
           "portada": false
         },
@@ -465,7 +465,7 @@
           "color": "Azul",
           "precio": 180,
           "disponible": true,
-          "imagen": "img/productos/manta-andina/azul-mediana",
+          "imagen": "/img/productos/manta-andina/azul-mediana",
           "alt": "Manta andina en color azul, tamaño Mediana",
           "portada": false
         },
@@ -475,7 +475,7 @@
           "color": "Rojo",
           "precio": 260,
           "disponible": true,
-          "imagen": "img/productos/manta-andina/rojo-grande",
+          "imagen": "/img/productos/manta-andina/rojo-grande",
           "alt": "Manta andina en color rojo, tamaño Grande",
           "portada": true
         },
@@ -485,7 +485,7 @@
           "color": "Azul",
           "precio": 260,
           "disponible": true,
-          "imagen": "img/productos/manta-andina/azul-grande",
+          "imagen": "/img/productos/manta-andina/azul-grande",
           "alt": "Manta andina en color azul, tamaño Grande",
           "portada": false
         }
@@ -507,7 +507,7 @@
           "color": "Multicolor",
           "precio": 280,
           "disponible": true,
-          "imagen": "img/productos/tapiz-de-pared/multicolor-60-90-cm",
+          "imagen": "/img/productos/tapiz-de-pared/multicolor-60-90-cm",
           "alt": "Tapiz de pared en color multicolor",
           "portada": true
         }
@@ -529,7 +529,7 @@
           "color": "",
           "precio": 70,
           "disponible": true,
-          "imagen": "img/productos/mate-burilado/principal",
+          "imagen": "/img/productos/mate-burilado/principal",
           "alt": "Mate burilado",
           "portada": true
         }
@@ -551,7 +551,7 @@
           "color": "",
           "precio": 95,
           "disponible": true,
-          "imagen": "img/productos/plato-de-chulucanas/25-cm",
+          "imagen": "/img/productos/plato-de-chulucanas/25-cm",
           "alt": "Plato de Chulucanas",
           "portada": true
         }
@@ -573,7 +573,7 @@
           "color": "",
           "precio": 120,
           "disponible": true,
-          "imagen": "img/productos/retablo-ayacuchano/pequeno",
+          "imagen": "/img/productos/retablo-ayacuchano/pequeno",
           "alt": "Retablo ayacuchano, tamaño Pequeño",
           "portada": false
         },
@@ -583,7 +583,7 @@
           "color": "",
           "precio": 220,
           "disponible": true,
-          "imagen": "img/productos/retablo-ayacuchano/mediano",
+          "imagen": "/img/productos/retablo-ayacuchano/mediano",
           "alt": "Retablo ayacuchano, tamaño Mediano",
           "portada": true
         }
@@ -605,7 +605,7 @@
           "color": "",
           "precio": 45,
           "disponible": true,
-          "imagen": "img/productos/torito-de-pucara/pequeno",
+          "imagen": "/img/productos/torito-de-pucara/pequeno",
           "alt": "Torito de Pucará, tamaño Pequeño",
           "portada": false
         },
@@ -615,7 +615,7 @@
           "color": "",
           "precio": 80,
           "disponible": true,
-          "imagen": "img/productos/torito-de-pucara/mediano",
+          "imagen": "/img/productos/torito-de-pucara/mediano",
           "alt": "Torito de Pucará, tamaño Mediano",
           "portada": true
         }
@@ -637,7 +637,7 @@
           "color": "",
           "precio": 95,
           "disponible": true,
-          "imagen": "img/productos/anillo-chakana/6",
+          "imagen": "/img/productos/anillo-chakana/6",
           "alt": "Anillo chakana, tamaño 6",
           "portada": false
         },
@@ -647,7 +647,7 @@
           "color": "",
           "precio": 95,
           "disponible": true,
-          "imagen": "img/productos/anillo-chakana/7",
+          "imagen": "/img/productos/anillo-chakana/7",
           "alt": "Anillo chakana, tamaño 7",
           "portada": false
         },
@@ -657,7 +657,7 @@
           "color": "",
           "precio": 95,
           "disponible": true,
-          "imagen": "img/productos/anillo-chakana/8",
+          "imagen": "/img/productos/anillo-chakana/8",
           "alt": "Anillo chakana, tamaño 8",
           "portada": true
         }
@@ -679,7 +679,7 @@
           "color": "",
           "precio": 85,
           "disponible": true,
-          "imagen": "img/productos/aretes-de-sol/principal",
+          "imagen": "/img/productos/aretes-de-sol/principal",
           "alt": "Aretes de sol",
           "portada": true
         }
@@ -701,7 +701,7 @@
           "color": "Rojo y negro",
           "precio": 30,
           "disponible": true,
-          "imagen": "img/productos/collar-de-semillas/rojo-y-negro",
+          "imagen": "/img/productos/collar-de-semillas/rojo-y-negro",
           "alt": "Collar de semillas en color rojo y negro",
           "portada": true
         }
@@ -723,7 +723,7 @@
           "color": "Multicolor",
           "precio": 15,
           "disponible": true,
-          "imagen": "img/productos/pulsera-tejida/multicolor-ajustable",
+          "imagen": "/img/productos/pulsera-tejida/multicolor-ajustable",
           "alt": "Pulsera tejida en color multicolor",
           "portada": true
         }

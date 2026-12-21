@@ -49,13 +49,19 @@ Los productos, precios y fotos se editan en Notion, sin tocar el código:
 HTML, CSS y JavaScript, sin frameworks. El catálogo y las fotos se administran en Notion; un script los descarga, prepara las fotos para la web con [sharp](https://sharp.pixelplumbing.com) y genera el JSON que leen las páginas:
 
 ```
-Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos/  →  Vercel
+Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos/
+        →  scripts/generar-paginas.mjs  →  dist/ (páginas, sitemap.xml, robots.txt)  →  Vercel
 ```
+
+Cada producto tiene su propia página (`/productos/<slug>/`) y cada categoría también (`/categorias/<slug>/`). Al publicar, `generar-paginas.mjs` escribe en el HTML el contenido que antes dibujaba solo el navegador, junto con el título, la descripción, la vista previa al compartir y los datos estructurados de cada página. Así Google, WhatsApp y Facebook lo leen sin ejecutar JavaScript. El HTML sale de `js/vistas.js`, el mismo módulo que usan las páginas en el navegador.
+
+La dirección pública de la web está en `scripts/generar-paginas.mjs` (`SITIO`). Con un dominio propio, se cambia ahí o con la variable `SITIO_URL` en Vercel.
 
 | Carpeta | Contenido |
 |---|---|
 | `datos/` | CSV de la primera carga a Notion, con la estructura anterior; ya no se editan |
-| `scripts/` | Generar el catálogo, preparar la publicación y carga inicial a Notion |
+| `scripts/` | Generar el catálogo y las páginas, preparar la publicación y carga inicial a Notion |
+| `plantilla-producto.html` | Molde de las páginas de producto; `catalogo.html` sirve de molde para las categorías |
 | `data/` | JSON generado; no se edita a mano |
 | `js/`, `css/`, `fonts/`, `img/` | Archivos de la web |
 | `imagenes_handmade/` | Fotos originales |
@@ -63,11 +69,14 @@ Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos
 
 ## Cómo verlo en tu computadora
 
-Necesita un servidor local; no funciona al abrir `index.html` con doble clic.
+Primero arma la web en `dist/` (no necesita Notion) y luego ábrela con un servidor local; no funciona al abrir `index.html` con doble clic.
 
 ```bash
-python -m http.server 8000
+npm run paginas
+python -m http.server 8000 -d dist
 ```
+
+Después de cambiar HTML, CSS o JavaScript, vuelve a ejecutar `npm run paginas`.
 
 Luego entra a `http://localhost:8000`.
 
@@ -80,7 +89,7 @@ NOTION_TOKEN=clave de la integración
 NOTION_PAGINA=enlace de la página del catálogo
 ```
 
-La web publicada se actualiza desde Notion. Para traer los cambios a tu computadora, vuelve a generar el catálogo:
+La web publicada se actualiza desde Notion. Para traer los cambios a tu computadora, vuelve a generar el catálogo y las páginas:
 
 ```bash
 npm run catalogo
@@ -98,7 +107,8 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 
 - [x] Administrar el catálogo desde Notion
 - [x] Publicar en Vercel, con un enlace para actualizar la web desde Notion
-- [ ] SEO: una página propia por producto, vista previa al compartir, datos estructurados, mapa del sitio y `robots.txt`
+- [x] SEO: una página propia por producto, vista previa al compartir, datos estructurados, mapa del sitio y `robots.txt`
+- [ ] Registrar la web en Google Search Console y enviar el sitemap
 - [ ] Estados de espera y aviso de error cuando el catálogo demora o no carga
 - [ ] Accesibilidad: revisar contraste, teclado y lector de pantalla
 - [ ] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp

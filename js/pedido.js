@@ -1,6 +1,6 @@
 // Bolsa y envío del pedido. Nada se guarda fuera del navegador: el pedido sale por WhatsApp.
 import './layout.js';
-import { catalogo, imagen, opciones, soles, texto } from './datos.js';
+import { catalogo, imagen, opciones, rutaProducto, soles, texto } from './datos.js';
 import { cambiar, leer, MAXIMO, vaciar } from './carrito.js';
 import { mensajePedido, enlaceWhatsapp } from './whatsapp.js';
 
@@ -21,9 +21,9 @@ const piezas = () => leer()
 
 const fila = ({ sku, cantidad, producto, variante, detalle, subtotal }) => `
   <li class="pieza">
-    <a class="pieza__foto" href="producto.html?p=${producto.slug}&amp;v=${sku}" tabindex="-1" aria-hidden="true">${imagen({ ...variante, alt: '' }, '112px')}</a>
+    <a class="pieza__foto" href="${rutaProducto(producto.slug)}?v=${sku}" tabindex="-1" aria-hidden="true">${imagen({ ...variante, alt: '' }, '112px')}</a>
     <div class="pieza__datos">
-      <h2><a href="producto.html?p=${producto.slug}&amp;v=${sku}">${texto(producto.nombre)}</a></h2>
+      <h2><a href="${rutaProducto(producto.slug)}?v=${sku}">${texto(producto.nombre)}</a></h2>
       ${detalle ? `<p>${texto(detalle)}</p>` : ''}
       <p>${soles(variante.precio)} c/u</p>
     </div>
@@ -43,7 +43,7 @@ main.innerHTML = `
   ${perdidas.length ? '<p class="aviso">Quitamos de tu bolsa piezas que ya no están disponibles.</p>' : ''}
   <div class="vacia" hidden>
     <p>Cuando agregues una pieza, la verás aquí con su color, tamaño y precio.</p>
-    <a class="boton" href="catalogo.html">Ver productos</a>
+    <a class="boton" href="/catalogo.html">Ver productos</a>
   </div>
   <div class="pedido">
     <ul class="piezas"></ul>
@@ -56,7 +56,7 @@ main.innerHTML = `
       <label>Comentario <span>(opcional)</span>
         <textarea name="comentario" rows="3" maxlength="400"></textarea></label>
       <button class="boton">Enviar pedido por WhatsApp</button>
-      <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Coordinamos el pago y el envío en el chat. <a class="enlace" href="contacto.html">Pagos, envíos y cambios</a> · <a class="enlace" href="privacidad.html">Privacidad</a></p>
+      <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Coordinamos el pago y el envío en el chat. <a class="enlace" href="/contacto.html">Pagos, envíos y cambios</a> · <a class="enlace" href="/privacidad.html">Privacidad</a></p>
       <div class="aviso" role="status" hidden></div>
     </form>
   </div>`;

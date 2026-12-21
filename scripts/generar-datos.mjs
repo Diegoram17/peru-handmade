@@ -163,7 +163,7 @@ const productos = [...grupos].map(([slug, propias]) => {
       color: f.Color,
       precio: f.Precio,
       disponible: f.Disponible,
-      imagen: `img/${foto}`,
+      imagen: `/img/${foto}`,
       alt: [nombre, f.Color && ` en color ${f.Color.toLowerCase()}`, varias && `, tamaño ${f.Talla}`].filter(Boolean).join(''),
       portada: f === portada,
     };
