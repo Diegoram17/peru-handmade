@@ -35,21 +35,21 @@ formulario.addEventListener('submit', (e) => {
   const codigo = `PH-${ahora.getFullYear()}${dos(ahora.getMonth() + 1)}${dos(ahora.getDate())}-${dos(ahora.getHours())}${dos(ahora.getMinutes())}${dos(ahora.getSeconds())}`;
 
   document.querySelector('.hoja').innerHTML = `
-    <h3>Hoja de reclamación</h3>
+    <h2>Hoja de reclamación</h2>
     ${ficha([['Código', codigo], ['Fecha', ahora.toLocaleDateString('es-PE', { dateStyle: 'long' })], ['Proveedor', 'Peru Handmade']])}
-    <h4>1. Consumidor</h4>
+    <h3>1. Consumidor</h3>
     ${ficha([['Nombre', d.nombre], ['Documento', `${d.documento} ${d.numero}`], ['Domicilio', d.domicilio], ['Teléfono', d.telefono], ['Correo', d.correo], ['Apoderado', d.apoderado]])}
-    <h4>2. Bien contratado</h4>
+    <h3>2. Bien contratado</h3>
     ${ficha([['Tipo', d.bien], ['Monto reclamado', d.monto && soles(Number(d.monto))], ['Descripción', d.descripcion]])}
-    <h4>3. Detalle de la reclamación</h4>
+    <h3>3. Detalle de la reclamación</h3>
     ${ficha([['Tipo', d.tipo], ['Detalle', d.detalle], ['Pedido', d.pedido]])}
-    <h4>4. Respuesta del proveedor</h4>
+    <h3>4. Respuesta del proveedor</h3>
     ${ficha([['Fecha de respuesta', ' '], ['Acciones adoptadas', ' \n\n ']])}
     <p class="nota">Presentar esta hoja no impide acudir a otras vías ni es requisito para denunciar ante Indecopi. El proveedor debe responder en un máximo de 15 días hábiles.</p>`;
   document.querySelector('[data-enviar]').href = enlaceWhatsapp(`Hola, les envío mi hoja de reclamación ${codigo}. La adjunto en PDF.`);
   document.title = `Hoja de reclamación ${codigo}`; // nombre sugerido para el PDF
   mostrar(true);
-  resultado.querySelector('h2').focus({ preventScroll: true });
+  resultado.querySelector('h1').focus({ preventScroll: true });
 });
 
 document.querySelector('[data-imprimir]').addEventListener('click', () => print());

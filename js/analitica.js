@@ -32,7 +32,8 @@ function decidir(acepta) {
   document.querySelector('.cookies')?.remove();
 }
 
-function mostrarAviso() {
+// volver: elemento que recibe el foco al decidir. Sin él, pasa al contenido de la página.
+function mostrarAviso(volver) {
   if (document.querySelector('.cookies')) return;
   const aviso = document.createElement('div');
   aviso.className = 'cookies';
@@ -45,9 +46,15 @@ function mostrarAviso() {
       <button class="boton" type="button" data-cookies="si">Aceptar</button>
     </div>`;
   aviso.addEventListener('click', ({ target }) => {
-    if (target.dataset.cookies) decidir(target.dataset.cookies === 'si');
+    if (!target.dataset.cookies) return;
+    decidir(target.dataset.cookies === 'si');
+    const destino = volver ?? document.querySelector('main');
+    if (!volver) destino.tabIndex = -1;
+    destino.focus({ preventScroll: true });
   });
-  document.body.append(aviso);
+  // Va al inicio para que con teclado o lector de pantalla se encuentre primero, aunque se vea abajo.
+  document.querySelector('.saltar').after(aviso);
+  if (volver) aviso.querySelector('button').focus();
 }
 
 if (activa) {
@@ -55,7 +62,7 @@ if (activa) {
   try { decidido = localStorage.getItem(CLAVE) !== null; } catch {}
   if (!decidido) mostrarAviso();
   // En Privacidad, un botón permite cambiar la elección.
-  document.querySelector('[data-cambiar-cookies]')?.addEventListener('click', mostrarAviso);
+  document.querySelector('[data-cambiar-cookies]')?.addEventListener('click', ({ currentTarget }) => mostrarAviso(currentTarget));
 } else {
   document.querySelector('[data-cambiar-cookies]')?.closest('p')?.remove();
 }

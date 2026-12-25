@@ -16,7 +16,15 @@ const abrir = (si) => {
   boton.setAttribute('aria-expanded', si);
   boton.textContent = si ? 'Cerrar' : 'Menú';
 };
-boton.addEventListener('click', () => abrir(!menu.classList.contains('abierto')));
+boton.addEventListener('click', () => {
+  abrir(!menu.classList.contains('abierto'));
+  // En el HTML el menú va antes que el botón: al abrirlo, el foco pasa a su primer enlace.
+  if (menu.classList.contains('abierto')) menu.querySelector('a').focus();
+});
+// Si el foco sale del encabezado, se cierra para no tapar el contenido.
+document.querySelector('.cabecera').addEventListener('focusout', ({ relatedTarget }) => {
+  if (relatedTarget && !relatedTarget.closest('.cabecera') && menu.classList.contains('abierto')) abrir(false);
+});
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrir(false); boton.focus(); }
 });

@@ -85,7 +85,12 @@ function mostrar({ nombre, variantes }) {
 
   main.addEventListener('click', ({ target }) => {
     const paso = Number(target.dataset.paso);
-    if (paso) { cantidad += paso; pintar(); }
+    if (paso) {
+      cantidad += paso;
+      pintar();
+      // En el límite el botón se desactiva: el foco pasa al otro para no perderse.
+      if (target.disabled) $(`[data-paso="${-paso}"]`).focus();
+    }
     if (!('agregar' in target.dataset)) return;
     const habia = leer().find((i) => i.sku === elegida.sku)?.cantidad ?? 0;
     const guardado = agregar(elegida.sku, cantidad);

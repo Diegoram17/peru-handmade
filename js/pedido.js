@@ -58,7 +58,7 @@ main.innerHTML = `
         <textarea name="comentario" rows="3" maxlength="400"></textarea></label>
       <button class="boton">Enviar pedido por WhatsApp</button>
       <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Coordinamos el pago y el envío en el chat. <a class="enlace" href="/contacto.html">Pagos, envíos y cambios</a> · <a class="enlace" href="/privacidad.html">Privacidad</a></p>
-      <div class="aviso" role="status" hidden></div>
+      <div class="estado" role="status"><div class="aviso" hidden></div></div>
     </form>
   </div>`;
 

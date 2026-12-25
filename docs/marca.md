@@ -14,7 +14,9 @@ Tomados del logo y ajustados para pantalla. El contraste se mide sobre Papel.
 | Café suave | `#6B4A3E` | Texto secundario | 7:1 |
 | Terracota | `#A8482C` | Botones y enlaces | 5:1 |
 | Terracota oscura | `#8C3820` | Botones al pasar el cursor, precios | 7:1 |
-| Ocre | `#C08A2E` | Adornos, líneas y bordes | 2.7:1, **nunca para texto** |
+| Ocre | `#C08A2E` | Adornos y líneas | 2.7:1, **nunca para texto** |
+| Borde | `#8F7660` | Bordes de campos y opciones | 3.9:1 |
+| Error | `#8A1029` | Solo avisos de error, siempre con ícono | 8:1 |
 | Ocre oscuro | `#8A5F14` | Etiquetas pequeñas | 5:1 |
 
 ## Tipografía

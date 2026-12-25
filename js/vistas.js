@@ -37,12 +37,13 @@ export const formatoTelefono = (numero) => numero.replace(/^51/, '').replace(/(\
 export const imagen = (variante, sizes, extra = '') =>
   `<img sizes="${sizes}" srcset="${variante.imagen}-432.webp 432w, ${variante.imagen}-864.webp 864w" src="${variante.imagen}-864.webp" width="864" height="1152" alt="${texto(variante.alt)}" ${extra}>`;
 
-export function tarjeta(producto) {
+// titulo: h3 dentro de una sección con su propio h2; h2 si va directo bajo el título de la página.
+export function tarjeta(producto, titulo = 'h3') {
   const menor = precioDesde(producto);
   const colores = unicos(producto.variantes.map((v) => v.color)).length;
   return `<li><a class="tarjeta" href="${rutaProducto(producto.slug)}">
     <div class="tarjeta__foto">${imagen(portada(producto), '(max-width: 56rem) 50vw, 25vw', 'loading="lazy"')}</div>
-    <h3>${texto(producto.nombre)}</h3>
+    <${titulo}>${texto(producto.nombre)}</${titulo}>
     <p><strong>${producto.variantes.some((v) => v.precio > menor) ? 'Desde ' : ''}${soles(menor)}</strong>${colores > 1 ? `<span>${colores} colores</span>` : ''}</p>
   </a></li>`;
 }
@@ -85,7 +86,7 @@ export const categoriasInicio = ({ categorias, productos }) => categorias.map((c
   </a></li>`;
 }).join('');
 
-export const destacados = ({ productos }) => productos.filter((p) => p.destacado).slice(0, 4).map(tarjeta).join('');
+export const destacados = ({ productos }) => productos.filter((p) => p.destacado).slice(0, 4).map((p) => tarjeta(p)).join('');
 
 // Listado: todos los productos o los de una categoría, en el orden pedido.
 export function listado(catalogo, categoria, orden = '') {
@@ -99,7 +100,7 @@ export function listado(catalogo, categoria, orden = '') {
     resumen: categoria ? `${categoria.descripcion} ${cuenta}.` : `${cuenta} de distintas regiones del Perú.`,
     filtros: [{ slug: '', nombre: 'Todos' }, ...catalogo.categorias].map((c) =>
       `<a href="${enlace(c.slug)}"${c.slug === (categoria?.slug ?? '') ? ' aria-current="page"' : ''}>${texto(c.nombre)}</a>`).join(''),
-    tarjetas: visibles.map(tarjeta).join('') || '<li>Pronto habrá piezas en esta categoría.</li>',
+    tarjetas: visibles.map((p) => tarjeta(p, 'h2')).join('') || '<li>Pronto habrá piezas en esta categoría.</li>',
   };
 }
 
@@ -134,13 +135,13 @@ export function ficha(catalogo, producto, elegida) {
           </div>
           <button class="boton" type="button" data-agregar disabled>Agregar a la bolsa</button>
         </div>
-        <p class="aviso" role="status" hidden></p>
+        <div class="estado" role="status"><p class="aviso" hidden></p></div>
         <p>${texto(descripcion)}</p>
         <dl class="ficha">${datos.map(([d, v]) => `<div><dt>${d}</dt><dd>${texto(v)}</dd></div>`).join('')}</dl>
         <p class="nota">El pago y la entrega se coordinan por WhatsApp. <a class="enlace" data-consulta href="${enlaceWhatsapp(catalogo.config.whatsapp, `Hola, quisiera consultar por: ${nombre}.`)}" target="_blank" rel="noopener">Consultar por esta pieza</a></p>
       </div>
     </div>
-    ${otros.length ? `<section class="seccion--pegada"><div class="titulo-seccion"><h2>Más en ${texto(nombreCategoria.toLowerCase())}</h2></div><ul class="tarjetas">${otros.map(tarjeta).join('')}</ul></section>` : ''}`;
+    ${otros.length ? `<section class="seccion--pegada"><div class="titulo-seccion"><h2>Más en ${texto(nombreCategoria.toLowerCase())}</h2></div><ul class="tarjetas">${otros.map((p) => tarjeta(p)).join('')}</ul></section>` : ''}`;
 }
 
 // Variante que se muestra al abrir la ficha: la pedida, si está disponible; si no, la portada u otra disponible.

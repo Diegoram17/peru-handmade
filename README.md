@@ -126,7 +126,8 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 - [x] SEO: una página propia por producto, vista previa al compartir, datos estructurados, mapa del sitio y `robots.txt`
 - [x] Estadísticas con Google Analytics y Search Console en un solo panel
 - [x] Estados de espera y aviso de error cuando el catálogo demora o no carga
-- [ ] Accesibilidad: revisar contraste, teclado y lector de pantalla
+- [x] Accesibilidad: contraste, teclado, títulos y avisos
+- [ ] Accesibilidad: probar una compra completa con un lector de pantalla real
 - [ ] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp
 - [ ] Versión en español e inglés
 - [ ] Migrar el catálogo a Sanity
