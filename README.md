@@ -4,7 +4,9 @@
 
 Tienda web de artesanía peruana: ropa, accesorios, textiles para el hogar, cerámica y joyería. El cliente elige sus piezas, las agrega a su bolsa y envía el pedido por WhatsApp.
 
-**Ver la web: [peru-handmade.vercel.app](https://peru-handmade.vercel.app)**
+**Ver la web: [en español](https://peru-handmade.vercel.app) · [in English](https://peru-handmade.vercel.app/en/)**
+
+![Portada de la tienda en español, con un poncho andino y el botón para verla en inglés](docs/capturas/web-inicio.webp)
 
 ## Sobre el proyecto
 
@@ -30,6 +32,20 @@ Es un proyecto de portafolio: los productos, precios y condiciones de venta son 
 - Enviar el pedido por WhatsApp con el mensaje ya escrito.
 - Preparar una hoja de reclamación y guardarla en PDF.
 - Ver la tienda en español o en inglés. El pedido llega siempre en español.
+
+### Así se ve
+
+Ficha de producto, en inglés:
+
+![Ficha de la chompa de llamas en inglés, con color, talla, cantidad y el botón Add to bag](docs/capturas/web-producto-en.webp)
+
+En el celular: catálogo, ficha en inglés y bolsa.
+
+<p>
+  <img src="docs/capturas/movil-catalogo.webp" width="32%" alt="Catálogo en el celular, con filtros por categoría y orden por precio">
+  <img src="docs/capturas/movil-producto-en.webp" width="32%" alt="Ficha de un chullo en inglés en el celular">
+  <img src="docs/capturas/movil-bolsa.webp" width="32%" alt="Bolsa en el celular, con dos piezas, el total y el formulario del pedido">
+</p>
 
 ## Cómo se administra
 
@@ -139,6 +155,16 @@ En la base Productos, cada fila es una talla y un color:
 - **Cambiar una foto:** reemplázala en *Imagen*. Solo se descargan las que cambiaron.
 
 Si falta un dato o una foto, el script muestra qué corregir y deja todo como estaba.
+
+## Cómo evolucionó
+
+| Versión | Qué se agregó |
+|---|---|
+| [v1.0](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.0.0) | Tienda con catálogo administrado desde Notion, bolsa y pedido por WhatsApp |
+| [v1.1](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.1.0) | Una página por producto para Google y para compartir, y estadísticas de visitas y pedidos |
+| [v1.2](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.2.0) | Estados de espera y error: si el catálogo falla, se puede reintentar sin perder la bolsa |
+| [v1.3](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.3.0) | Accesibilidad con teclado y contraste, y pruebas automáticas que frenan una publicación con errores |
+| [v1.4](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.4.0) | Tienda en inglés, con traducciones que se editan en Notion |
 
 ## Próximos pasos
 
