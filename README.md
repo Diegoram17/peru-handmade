@@ -165,16 +165,3 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 | [v1.2](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.2.0) | Estados de espera y error: si el catálogo falla, se puede reintentar sin perder la bolsa |
 | [v1.3](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.3.0) | Accesibilidad con teclado y contraste, y pruebas automáticas que frenan una publicación con errores |
 | [v1.4](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.4.0) | Tienda en inglés, con traducciones que se editan en Notion |
-
-## Próximos pasos
-
-- [x] Administrar el catálogo desde Notion
-- [x] Publicar en Vercel, con un enlace para actualizar la web desde Notion
-- [x] SEO: una página propia por producto, vista previa al compartir, datos estructurados, mapa del sitio y `robots.txt`
-- [x] Estadísticas con Google Analytics y Search Console en un solo panel
-- [x] Estados de espera y aviso de error cuando el catálogo demora o no carga
-- [x] Accesibilidad: contraste, teclado, títulos y avisos
-- [ ] Accesibilidad: probar una compra completa con un lector de pantalla real
-- [x] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp
-- [x] Versión en español e inglés
-- [ ] Migrar el catálogo a Sanity

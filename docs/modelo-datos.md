@@ -56,17 +56,17 @@ erDiagram
 - **Mismo encuadre en todas las imágenes de un producto:** entre ellas solo cambia el color o el tamaño de la pieza. La diferencia de tamaño es orientativa, no una medida exacta.
 - Solo se publica lo que tiene `estado = Publicado`.
 
-## Equivalencia en cada CMS
+## Dónde está cada dato en Notion
 
-| Entidad | Notion | Sanity |
-|---|---|---|
-| Categoría | Base de datos | Documento |
-| Producto | Filas de la base Productos con el mismo *Nombre* | Documento |
-| Variante | Una fila de la base Productos | Lista dentro de Producto |
-| Imagen | Columna *Imagen* de cada fila | Imagen con texto alternativo dentro de cada variante |
-| Configuración | Base de datos con una sola fila | Documento único |
+| Entidad | Notion |
+|---|---|
+| Categoría | Base de datos |
+| Producto | Filas de la base Productos con el mismo *Nombre* |
+| Variante | Una fila de la base Productos |
+| Imagen | Columna *Imagen* de cada fila |
+| Configuración | Base de datos con una sola fila |
 
-El sitio lee siempre la misma forma de datos; solo cambia el adaptador de Notion o Sanity.
+Las páginas no leen Notion directamente, sino `data/productos.json`: solo `scripts/generar-datos.mjs` depende de él.
 
 ## Cómo llega a la web
 
@@ -102,4 +102,4 @@ Hay una sola tabla para administrar todo: cada fila es una talla y un color, con
 - No puede haber dos filas con el mismo nombre, color y talla.
 - Cambiar el nombre de un producto cambia también su enlace.
 
-Los CSV de `datos/` y `scripts/cargar-notion.mjs` son de la primera carga, cuando productos y variantes estaban en bases separadas. Al pasar a Sanity cambia solo la lectura.
+Los CSV de `datos/` y `scripts/cargar-notion.mjs` son de la primera carga, cuando productos y variantes estaban en bases separadas.
