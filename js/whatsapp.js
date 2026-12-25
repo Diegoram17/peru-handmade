@@ -1,10 +1,7 @@
-import { catalogo, enlaceWhatsapp as enlace, formatoTelefono, soles } from './datos.js';
+import { enlaceWhatsapp as enlace, soles } from './vistas.js';
 
-const { whatsapp } = catalogo.config;
-
-export const enlaceWhatsapp = (mensaje) => enlace(whatsapp, mensaje);
-
-export const telefono = formatoTelefono(whatsapp);
+// El número viene escrito en cada página al publicar: así WhatsApp funciona aunque el catálogo no cargue.
+export const enlaceWhatsapp = (mensaje) => enlace(document.body.dataset.telefono, mensaje);
 
 export function mensajePedido(piezas, { nombre, lugar, comentario }) {
   const lineas = piezas.map((p) =>

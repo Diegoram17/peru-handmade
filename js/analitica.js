@@ -1,24 +1,24 @@
 // Google Analytics: eventos de tienda en línea y aviso de cookies.
 // Si la página no trae la etiqueta de Google (en tu computadora o en una vista previa), nada de esto hace algo.
-import { catalogo, opciones } from './datos.js';
+import { opciones } from './vistas.js';
 
 const CLAVE = 'peru-handmade:cookies';
 const activa = typeof window.gtag === 'function';
 
 // Una pieza en el formato de Google: con esto arma el informe de productos vistos, agregados y pedidos.
-const articulo = (producto, variante, cantidad = 1) => ({
+const articulo = (categorias, producto, variante, cantidad = 1) => ({
   item_id: variante.sku,
   item_name: producto.nombre,
-  item_category: catalogo.categorias.find((c) => c.slug === producto.categoria)?.nombre,
+  item_category: categorias.find((c) => c.slug === producto.categoria)?.nombre,
   item_variant: opciones(producto, variante) || undefined,
   price: variante.precio,
   quantity: cantidad,
 });
 
 // evento: view_item, add_to_cart o begin_checkout. piezas: [{ producto, variante, cantidad }]
-export function medir(evento, piezas) {
+export function medir(evento, piezas, { categorias }) {
   if (!activa || !piezas.length) return;
-  const items = piezas.map((p) => articulo(p.producto, p.variante, p.cantidad));
+  const items = piezas.map((p) => articulo(categorias, p.producto, p.variante, p.cantidad));
   window.gtag('event', evento, {
     currency: 'PEN',
     value: items.reduce((suma, i) => suma + i.price * i.quantity, 0),

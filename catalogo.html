@@ -16,7 +16,7 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="cabecera"></header>
-  <main id="contenido" class="contenedor pagina">
+  <main id="contenido" class="contenedor pagina" data-espera="Cargando el catálogo…" data-error="No pudimos cargar el catálogo completo, así que no se puede ordenar.">
     <div class="encabezado">
       <h1>Todos los productos</h1>
       <p></p>
@@ -24,7 +24,7 @@
     <div class="filtros">
       <nav class="filtros__lista" aria-label="Filtrar por categoría"></nav>
       <label class="orden">Ordenar
-        <select>
+        <select disabled>
           <option value="">Recomendados</option>
           <option value="menor">Menor precio</option>
           <option value="mayor">Mayor precio</option>

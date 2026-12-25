@@ -98,7 +98,7 @@ formulario.addEventListener('submit', (e) => {
   }
   const enlace = enlaceWhatsapp(mensajePedido(piezas(), datos));
   window.open(enlace, '_blank', 'noopener');
-  medir('begin_checkout', piezas());
+  medir('begin_checkout', piezas(), catalogo);
   enviado.innerHTML = `<p>Termina de enviar el mensaje en WhatsApp. ¿No se abrió? <a class="enlace" href="${texto(enlace)}" target="_blank" rel="noopener">Abrir WhatsApp</a></p>
     <button class="quitar" type="button" data-accion="vaciar">Ya lo envié, vaciar mi bolsa</button>`;
   enviado.hidden = false;

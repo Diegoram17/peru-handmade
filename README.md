@@ -125,7 +125,7 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 - [x] Publicar en Vercel, con un enlace para actualizar la web desde Notion
 - [x] SEO: una página propia por producto, vista previa al compartir, datos estructurados, mapa del sitio y `robots.txt`
 - [x] Estadísticas con Google Analytics y Search Console en un solo panel
-- [ ] Estados de espera y aviso de error cuando el catálogo demora o no carga
+- [x] Estados de espera y aviso de error cuando el catálogo demora o no carga
 - [ ] Accesibilidad: revisar contraste, teclado y lector de pantalla
 - [ ] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp
 - [ ] Versión en español e inglés

@@ -103,7 +103,8 @@ export function listado(catalogo, categoria, orden = '') {
   };
 }
 
-// Ficha de un producto con la variante elegida. El navegador luego marca las opciones y su estado.
+// Ficha de un producto con la variante elegida. Los controles salen desactivados:
+// el navegador los activa y marca las opciones cuando carga el catálogo.
 export function ficha(catalogo, producto, elegida) {
   const { nombre, descripcion, material, origen, publico, categoria, variantes, slug } = producto;
   const colores = unicos(variantes.map((v) => v.color));
@@ -122,16 +123,16 @@ export function ficha(catalogo, producto, elegida) {
       <div class="info">
         <div class="info__cabeza"><h1>${texto(nombre)}</h1><p class="precio" aria-live="polite">${soles(elegida.precio)}</p></div>
         ${colores.length > 1 ? `<fieldset class="opciones"><legend>Color: <span data-color>${texto(elegida.color)}</span></legend><div data-colores>${colores.map((color) => `
-          <label class="opcion opcion--color"><input type="radio" name="color" value="${texto(color)}" aria-label="${texto(color)}"><span><img src="${muestra(color).imagen}-432.webp" alt="" width="66" height="84"></span></label>`).join('')}</div></fieldset>` : ''}
+          <label class="opcion opcion--color"><input type="radio" name="color" value="${texto(color)}" disabled aria-label="${texto(color)}"><span><img src="${muestra(color).imagen}-432.webp" alt="" width="66" height="84"></span></label>`).join('')}</div></fieldset>` : ''}
         ${tallas.length > 1 ? `<fieldset class="opciones"><legend>${nombreTalla}: <span data-talla>${texto(elegida.talla)}</span></legend><div data-tallas>${tallas.map((talla) => `
-          <label class="opcion opcion--talla"><input type="radio" name="talla" value="${texto(talla)}"><span>${texto(talla)}</span></label>`).join('')}</div>${nombreTalla === 'Talla' ? '<a class="enlace guia" href="/contacto.html#tallas">Guía de tallas</a>' : ''}</fieldset>` : ''}
+          <label class="opcion opcion--talla"><input type="radio" name="talla" value="${texto(talla)}" disabled><span>${texto(talla)}</span></label>`).join('')}</div>${nombreTalla === 'Talla' ? '<a class="enlace guia" href="/contacto.html#tallas">Guía de tallas</a>' : ''}</fieldset>` : ''}
         <div class="compra">
           <div class="cantidad" role="group" aria-label="Cantidad">
-            <button type="button" data-paso="-1" aria-label="Quitar uno">−</button>
+            <button type="button" data-paso="-1" disabled aria-label="Quitar uno">−</button>
             <output aria-live="polite">1</output>
-            <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
+            <button type="button" data-paso="1" disabled aria-label="Sumar uno">+</button>
           </div>
-          <button class="boton" type="button" data-agregar>Agregar a la bolsa</button>
+          <button class="boton" type="button" data-agregar disabled>Agregar a la bolsa</button>
         </div>
         <p class="aviso" role="status" hidden></p>
         <p>${texto(descripcion)}</p>

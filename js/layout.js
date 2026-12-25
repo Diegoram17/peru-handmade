@@ -1,11 +1,7 @@
-// Encabezado y pie de todas las páginas. Al publicar ya vienen escritos en el HTML; aquí se vuelven a dibujar
-// con el catálogo actual y se activan la bolsa y el menú.
-import { cabecera, catalogo, pie } from './datos.js';
+// Encabezado de todas las páginas: activa el contador de la bolsa y el menú. El HTML ya viene escrito
+// al publicar, así que no necesita el catálogo y funciona aunque este no cargue.
 import { total } from './carrito.js';
 import './analitica.js';
-
-document.querySelector('.cabecera').innerHTML = cabecera(catalogo, document.body.dataset.categoria);
-document.querySelector('.pie').innerHTML = pie(catalogo);
 
 const contador = document.querySelector('[data-bolsa]');
 const pintar = () => { contador.textContent = total(); };

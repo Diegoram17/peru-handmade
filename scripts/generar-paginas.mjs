@@ -26,6 +26,7 @@ const raiz = new URL('../', import.meta.url);
 const dist = new URL('dist/', raiz);
 const leer = (ruta) => readFileSync(new URL(ruta, raiz), 'utf8');
 const catalogo = JSON.parse(leer('data/productos.json'));
+const { config } = catalogo;
 const absoluta = (ruta) => SITIO + ruta;
 const desescapar = (valor) => valor.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]);
 
@@ -100,7 +101,7 @@ function escribir(archivo, ruta, opciones) {
     ...datos.map(datosEstructurados),
   ] : ['<meta name="robots" content="noindex">'];
   html = poner(html, /\s*<\/head>/, `\n  ${[...cabeza, etiquetaAnalitica].filter(Boolean).join('\n  ')}\n</head>`, archivo);
-  if (cuerpo) html = poner(html, /<body>/, `<body ${cuerpo}>`, archivo);
+  html = poner(html, /<body>/, `<body data-telefono="${texto(config.whatsapp)}"${cuerpo && ` ${cuerpo}`}>`, archivo);
   html = poner(html, /<header class="cabecera"><\/header>/, `<header class="cabecera">${cabecera(catalogo, actual)}</header>`, archivo);
   html = poner(html, /<footer class="pie"><\/footer>/, `<footer class="pie">${pie(catalogo)}</footer>`, archivo);
   for (const [patron, nuevo] of partes) html = poner(html, patron, nuevo, archivo);
@@ -121,7 +122,6 @@ const partesListado = (categoria) => {
 };
 
 // Páginas escritas a mano: conservan su título y descripción.
-const { config } = catalogo;
 for (const archivo of readdirSync(raiz).filter((a) => a.endsWith('.html') && a !== PLANTILLA_PRODUCTO)) {
   const html = leer(archivo);
   const opciones = {
@@ -180,7 +180,7 @@ for (const producto of catalogo.productos) {
     tipo: 'product',
     extra: `<meta property="product:price:amount" content="${menor}">\n  <meta property="product:price:currency" content="PEN">`,
     cuerpo: `data-producto="${slug}"`,
-    partes: [[/<main id="contenido" class="contenedor pagina"><\/main>/, `<main id="contenido" class="contenedor pagina">${ficha(catalogo, producto, varianteInicial(producto))}</main>`]],
+    partes: [[/(?<=<main [^>]*>)(?=<\/main>)/, ficha(catalogo, producto, varianteInicial(producto))]],
     datos: [
       {
         '@type': 'Product',

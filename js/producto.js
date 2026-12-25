@@ -90,18 +90,19 @@ function mostrar({ nombre, variantes }) {
     const habia = leer().find((i) => i.sku === elegida.sku)?.cantidad ?? 0;
     const guardado = agregar(elegida.sku, cantidad);
     const sumadas = Math.min(MAXIMO, habia + cantidad) - habia;
-    if (guardado && sumadas) medir('add_to_cart', [{ producto, variante: elegida, cantidad: sumadas }]);
+    if (guardado && sumadas) medir('add_to_cart', [{ producto, variante: elegida, cantidad: sumadas }], catalogo);
     let mensaje = `Agregaste ${sumadas} ${sumadas === 1 ? 'pieza' : 'piezas'} a tu bolsa.`;
     if (!sumadas) mensaje = `Ya tienes el máximo de ${MAXIMO} piezas iguales.`;
     if (!guardado) mensaje = 'No se pudo guardar la bolsa en este navegador.';
     aviso.innerHTML = `${mensaje} <a class="enlace" href="/pedido.html">Ver bolsa</a>`;
+    aviso.classList.toggle('aviso--error', !guardado);
     aviso.hidden = false;
     cantidad = 1;
     pintar();
   });
 
   pintar();
-  medir('view_item', [{ producto, variante: elegida }]);
+  medir('view_item', [{ producto, variante: elegida }], catalogo);
   // Cuando carga la primera foto, deja listas las demás para que el cambio sea inmediato.
   visor.querySelector('img').decode().catch(() => {}).then(() => variantes.forEach((v) => {
     const previa = new Image();

@@ -1,7 +1,7 @@
 // Arma la hoja de reclamación en el navegador. No la envía ni la guarda: la persona
 // la descarga y la adjunta en WhatsApp, así su documento y domicilio no viajan en un enlace.
 import './layout.js';
-import { soles, texto } from './datos.js';
+import { soles, texto } from './vistas.js';
 import { enlaceWhatsapp } from './whatsapp.js';
 
 const formulario = document.querySelector('.hoja-formulario');
@@ -18,6 +18,8 @@ const mostrar = (hoja) => {
   scrollTo(0, 0);
 };
 
+// El botón viene desactivado en el HTML: sin este código, el navegador enviaría los datos en la dirección de la página.
+formulario.querySelector('.boton').disabled = false;
 formulario.addEventListener('submit', (e) => {
   e.preventDefault();
   const d = Object.fromEntries([...new FormData(formulario)].map(([k, v]) => [k, v.trim()]));

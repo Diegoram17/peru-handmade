@@ -1,12 +1,4 @@
 import './layout.js';
-import { catalogo, categoriasInicio, destacados } from './datos.js';
-
-const { config } = catalogo;
-
-if (config.titulo_portada) document.querySelector('.portada h1').textContent = config.titulo_portada;
-if (config.texto_portada) document.querySelector('.portada__texto p').textContent = config.texto_portada;
-document.querySelector('.categorias').innerHTML = categoriasInicio(catalogo);
-document.querySelector('.tarjetas').innerHTML = destacados(catalogo);
 
 // La portada cambia de color igual que el detalle del producto.
 const foto = document.querySelector('.portada__foto img');

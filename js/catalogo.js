@@ -15,6 +15,7 @@ function pintar() {
 }
 
 orden.value = ['menor', 'mayor'].includes(parametros.get('orden')) ? parametros.get('orden') : '';
+orden.disabled = false; // en el HTML viene desactivado hasta que carga el catálogo
 orden.addEventListener('change', () => {
   history.replaceState(null, '', orden.value ? `?orden=${orden.value}` : location.pathname);
   pintar();
