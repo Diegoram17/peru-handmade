@@ -29,6 +29,7 @@ Es un proyecto de portafolio: los productos, precios y condiciones de venta son 
 - Guardar una bolsa en el navegador, sin crear una cuenta.
 - Enviar el pedido por WhatsApp con el mensaje ya escrito.
 - Preparar una hoja de reclamación y guardarla en PDF.
+- Ver la tienda en español o en inglés. El pedido llega siempre en español.
 
 ## Cómo se administra
 
@@ -43,6 +44,16 @@ Los productos, precios y fotos se editan en Notion, sin tocar el código:
    <img src="docs/capturas/notion-pagina.png" width="620" alt="Página del catálogo en Notion, con las instrucciones y el enlace Actualizar la web">
 
 3. Vercel vuelve a generar el catálogo y publica los cambios en cerca de un minuto. Si falta un dato o una foto, la web queda como estaba.
+
+### Textos en inglés
+
+La versión en inglés está en `/en/` y sus textos también se editan en Notion:
+
+- **Productos:** *Nombre (inglés)* y *Descripción (inglés)*. Basta llenarlas en una fila de cada producto.
+- **Traducciones:** colores, tamaños, materiales y público. El español se escribe igual que en Productos.
+- **Categorías** y **Configuración:** tienen sus propias columnas en inglés.
+
+Lo que falta traducir se ve en español y no detiene la publicación; el registro de Vercel dice qué falta. Los textos fijos de la web están en `js/idioma.js` y en `en/`.
 
 ## Estadísticas
 
@@ -77,6 +88,7 @@ La dirección pública de la web está en `scripts/generar-paginas.mjs` (`SITIO`
 |---|---|
 | `datos/` | CSV de la primera carga a Notion, con la estructura anterior; ya no se editan |
 | `scripts/` | Generar el catálogo y las páginas, preparar la publicación y carga inicial a Notion |
+| `en/` | Páginas en inglés escritas a mano |
 | `plantilla-producto.html` | Molde de las páginas de producto; `catalogo.html` sirve de molde para las categorías |
 | `pruebas/` | Pruebas automáticas, con un catálogo de ejemplo |
 | `data/` | JSON generado; no se edita a mano |
@@ -103,7 +115,7 @@ Luego entra a `http://localhost:8000`.
 npm test
 ```
 
-Revisan los precios, la bolsa y el mensaje de WhatsApp, sin instalar nada más. Requieren Node.js 21 o superior. GitHub Actions las ejecuta en cada cambio que se sube y comprueba también que las páginas se generen. Vercel también las ejecuta antes de publicar: si una falla, la web queda como estaba. Usan un catálogo de ejemplo, así que cambiar precios en Notion no las afecta.
+Revisan los precios, la bolsa, el mensaje de WhatsApp y la versión en inglés, sin instalar nada más. Requieren Node.js 21 o superior. GitHub Actions las ejecuta en cada cambio que se sube y comprueba también que las páginas se generen. Vercel también las ejecuta antes de publicar: si una falla, la web queda como estaba. Usan un catálogo de ejemplo, así que cambiar precios en Notion no las afecta.
 
 ## Cómo actualizar el catálogo en tu computadora
 
@@ -138,5 +150,5 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 - [x] Accesibilidad: contraste, teclado, títulos y avisos
 - [ ] Accesibilidad: probar una compra completa con un lector de pantalla real
 - [x] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp
-- [ ] Versión en español e inglés
+- [x] Versión en español e inglés
 - [ ] Migrar el catálogo a Sanity

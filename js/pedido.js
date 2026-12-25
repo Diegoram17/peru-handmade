@@ -1,6 +1,6 @@
 // Bolsa y envío del pedido. Nada se guarda fuera del navegador: el pedido sale por WhatsApp.
 import './layout.js';
-import { catalogo, imagen, opciones, rutaProducto, soles, texto } from './datos.js';
+import { catalogo, imagen, opciones, ruta, rutaProducto, soles, t, texto } from './datos.js';
 import { cambiar, leer, MAXIMO, vaciar } from './carrito.js';
 import { mensajePedido, enlaceWhatsapp } from './whatsapp.js';
 import { medir } from './analitica.js';
@@ -26,38 +26,38 @@ const fila = ({ sku, cantidad, producto, variante, detalle, subtotal }) => `
     <div class="pieza__datos">
       <h2><a href="${rutaProducto(producto.slug)}?v=${sku}">${texto(producto.nombre)}</a></h2>
       ${detalle ? `<p>${texto(detalle)}</p>` : ''}
-      <p>${soles(variante.precio)} c/u</p>
+      <p>${soles(variante.precio)} ${t('cada_uno')}</p>
     </div>
     <strong class="pieza__subtotal">${soles(subtotal)}</strong>
     <div class="pieza__acciones">
-      <div class="cantidad" role="group" aria-label="Cantidad de ${texto(producto.nombre)}${detalle ? `, ${texto(detalle)}` : ''}">
-        <button type="button" data-sku="${sku}" data-cantidad="${cantidad - 1}" data-accion="menos" aria-label="Quitar uno"${cantidad <= 1 ? ' disabled' : ''}>−</button>
+      <div class="cantidad" role="group" aria-label="${texto(t('cantidad_de', `${producto.nombre}${detalle ? `, ${detalle}` : ''}`))}">
+        <button type="button" data-sku="${sku}" data-cantidad="${cantidad - 1}" data-accion="menos" aria-label="${t('quitar_uno')}"${cantidad <= 1 ? ' disabled' : ''}>−</button>
         <output>${cantidad}</output>
-        <button type="button" data-sku="${sku}" data-cantidad="${cantidad + 1}" data-accion="mas" aria-label="Sumar uno"${cantidad >= MAXIMO ? ' disabled' : ''}>+</button>
+        <button type="button" data-sku="${sku}" data-cantidad="${cantidad + 1}" data-accion="mas" aria-label="${t('sumar_uno')}"${cantidad >= MAXIMO ? ' disabled' : ''}>+</button>
       </div>
-      <button class="quitar" type="button" data-sku="${sku}" data-cantidad="0" data-accion="quitar" aria-label="Eliminar ${texto(producto.nombre)}${detalle ? `, ${texto(detalle)}` : ''}">Eliminar</button>
+      <button class="quitar" type="button" data-sku="${sku}" data-cantidad="0" data-accion="quitar" aria-label="${t('eliminar')} ${texto(producto.nombre)}${detalle ? `, ${texto(detalle)}` : ''}">${t('eliminar')}</button>
     </div>
   </li>`;
 
 main.innerHTML = `
-  <div class="encabezado"><h1 tabindex="-1">Tu bolsa</h1><p data-resumen role="status"></p></div>
-  ${perdidas.length ? '<p class="aviso">Quitamos de tu bolsa piezas que ya no están disponibles.</p>' : ''}
+  <div class="encabezado"><h1 tabindex="-1">${t('tu_bolsa')}</h1><p data-resumen role="status"></p></div>
+  ${perdidas.length ? `<p class="aviso">${t('bolsa_perdidas')}</p>` : ''}
   <div class="vacia" hidden>
-    <p>Cuando agregues una pieza, la verás aquí con su color, tamaño y precio.</p>
-    <a class="boton" href="/catalogo.html">Ver productos</a>
+    <p>${t('bolsa_vacia_detalle')}</p>
+    <a class="boton" href="${ruta('catalogo')}">${t('ver_productos')}</a>
   </div>
   <div class="pedido">
     <ul class="piezas"></ul>
     <form class="formulario">
-      <p class="total"><span>Total, sin envío</span> <strong></strong></p>
-      <label>Tu nombre
+      <p class="total"><span>${t('total')}</span> <strong></strong></p>
+      <label>${t('tu_nombre')}
         <input name="nombre" autocomplete="name" maxlength="80" required></label>
-      <label>Ciudad o distrito de entrega
+      <label>${t('entrega')}
         <input name="lugar" autocomplete="address-level2" maxlength="80" required></label>
-      <label>Comentario <span>(opcional)</span>
+      <label>${t('comentario')} <span>${t('opcional')}</span>
         <textarea name="comentario" rows="3" maxlength="400"></textarea></label>
-      <button class="boton">Enviar pedido por WhatsApp</button>
-      <p class="nota">Se abrirá WhatsApp con tu pedido escrito. Coordinamos el pago y el envío en el chat. <a class="enlace" href="/contacto.html">Pagos, envíos y cambios</a> · <a class="enlace" href="/privacidad.html">Privacidad</a></p>
+      <button class="boton">${t('enviar_pedido')}</button>
+      <p class="nota">${t('nota_pedido')} <a class="enlace" href="${ruta('contacto')}">${t('pagos_envios')}</a> · <a class="enlace" href="${ruta('privacidad')}">${t('privacidad')}</a></p>
       <div class="estado" role="status"><div class="aviso" hidden></div></div>
     </form>
   </div>`;
@@ -69,7 +69,7 @@ const enviado = $('.formulario .aviso');
 function pintar() {
   const lista = piezas();
   const cantidad = lista.reduce((suma, p) => suma + p.cantidad, 0);
-  $('[data-resumen]').textContent = cantidad ? `${cantidad} ${cantidad === 1 ? 'pieza' : 'piezas'}` : 'Todavía está vacía.';
+  $('[data-resumen]').textContent = cantidad ? t('piezas', cantidad) : t('bolsa_vacia');
   $('.vacia').hidden = cantidad > 0;
   $('.pedido').hidden = !cantidad;
   $('.piezas').innerHTML = lista.map(fila).join('');
@@ -99,8 +99,8 @@ formulario.addEventListener('submit', (e) => {
   const enlace = enlaceWhatsapp(mensajePedido(piezas(), datos));
   window.open(enlace, '_blank', 'noopener');
   medir('begin_checkout', piezas(), catalogo);
-  enviado.innerHTML = `<p>Termina de enviar el mensaje en WhatsApp. ¿No se abrió? <a class="enlace" href="${texto(enlace)}" target="_blank" rel="noopener">Abrir WhatsApp</a></p>
-    <button class="quitar" type="button" data-accion="vaciar">Ya lo envié, vaciar mi bolsa</button>`;
+  enviado.innerHTML = `<p>${t('termina_envio')} <a class="enlace" href="${texto(enlace)}" target="_blank" rel="noopener">${t('abrir_whatsapp')}</a></p>
+    <button class="quitar" type="button" data-accion="vaciar">${t('ya_envie')}</button>`;
   enviado.hidden = false;
 });
 

@@ -1,4 +1,4 @@
-// Listado: /catalogo.html (todos) o /categorias/<slug>/, con ?orden=<menor|mayor>.
+// Listado: /catalogo.html (todos) o /categorias/<slug>/, y sus versiones en /en/, con ?orden=<menor|mayor>.
 import './layout.js';
 import { catalogo, listado } from './datos.js';
 

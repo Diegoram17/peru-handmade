@@ -59,12 +59,14 @@ const bloques = await todos((c) => notion('GET', `blocks/${pagina}/children?page
 
 const opciones = {};
 
-async function leerBase(nombre, columnas) {
+// Las columnas opcionales (las de inglés) pueden faltar: la web muestra el español.
+async function leerBase(nombre, columnas, opcionales = []) {
   const base = bloques.find((b) => b.type === 'child_database' && b.child_database.title === nombre);
   if (!base) detener([`no se encontró la base «${nombre}» en la página de Notion`]);
   const { properties } = await notion('GET', `databases/${base.id}`);
   const faltan = columnas.filter((col) => !leerValor[properties[col]?.type]);
   if (faltan.length) detener(faltan.map((col) => `${nombre}: falta la columna «${col}» o cambió de tipo`));
+  columnas = [...columnas, ...opcionales.filter((col) => leerValor[properties[col]?.type])];
   const filas = await todos((c) => notion('POST', `databases/${base.id}/query`, { page_size: 100, start_cursor: c }));
   // Orden en que aparecen las opciones de Talla y Color en Notion.
   opciones[nombre] = Object.fromEntries(columnas.map((col) => [col, properties[col].select?.options.map((o) => o.name)]));
@@ -73,9 +75,28 @@ async function leerBase(nombre, columnas) {
     .sort((a, b) => (a.Orden ?? Infinity) - (b.Orden ?? Infinity));
 }
 
-const filasCategorias = await leerBase('Categorías', ['Nombre', 'Slug', 'Descripción', 'Orden']);
-const filas = await leerBase('Productos', ['Nombre', 'Imagen', 'Categoría', 'Talla', 'Color', 'Precio', 'Disponible', 'Estado', 'Destacado', 'Descripción', 'Material', 'Origen', 'Público']);
-const filasConfig = await leerBase('Configuración', ['Nombre', 'WhatsApp', 'Aviso superior', 'Título de portada', 'Texto de portada']);
+const filasCategorias = await leerBase('Categorías', ['Nombre', 'Slug', 'Descripción', 'Orden'], ['Nombre (inglés)', 'Descripción (inglés)']);
+const filas = await leerBase('Productos', ['Nombre', 'Imagen', 'Categoría', 'Talla', 'Color', 'Precio', 'Disponible', 'Estado', 'Destacado', 'Descripción', 'Material', 'Origen', 'Público'], ['Nombre (inglés)', 'Descripción (inglés)']);
+const filasConfig = await leerBase('Configuración', ['Nombre', 'WhatsApp', 'Aviso superior', 'Título de portada', 'Texto de portada'], ['Título de portada (inglés)', 'Texto de portada (inglés)']);
+const hayTraducciones = bloques.some((b) => b.type === 'child_database' && b.child_database.title === 'Traducciones');
+const filasTraducciones = hayTraducciones ? await leerBase('Traducciones', [], ['Español', 'Inglés']) : [];
+
+// Inglés: lo que falta no detiene la publicación. Se muestra en español y se avisa al final.
+const clave = (v) => v.trim().toLowerCase();
+const traducciones = new Map(filasTraducciones.filter((f) => f['Español'] && f['Inglés']).map((f) => [clave(f['Español']), f['Inglés']]));
+const sinTraducir = new Set();
+const enIngles = (campos) => {
+  const en = {};
+  for (const [campo, espanol, ingles, donde] of campos) {
+    if (!espanol) continue;
+    if (ingles) en[campo] = ingles;
+    else sinTraducir.add(donde);
+  }
+  return Object.keys(en).length ? { en } : {};
+};
+const comunEnIngles = (campo, valor) => [campo, valor, traducciones.get(clave(valor ?? '')), `«${valor}» (en Traducciones)`];
+// Las medidas (S, 7, 25 cm) son iguales en los dos idiomas.
+const esMedida = (v) => /^(XS|S|M|L|XL|\d.*)$/.test(v);
 
 const errores = [];
 
@@ -94,11 +115,19 @@ if (!/^\d{8,15}$/.test(c.WhatsApp ?? '')) errores.push('Configuración: el Whats
 const config = {
   id: c.Nombre, whatsapp: c.WhatsApp, aviso_superior: c['Aviso superior'],
   titulo_portada: c['Título de portada'], texto_portada: c['Texto de portada'],
+  ...enIngles([
+    ['titulo_portada', c['Título de portada'], c['Título de portada (inglés)'], 'título de portada'],
+    ['texto_portada', c['Texto de portada'], c['Texto de portada (inglés)'], 'texto de portada'],
+  ]),
 };
 
 const categorias = filasCategorias.map((f) => {
   if (!f.Slug || !f.Nombre) errores.push(`Categoría «${f.Nombre || f.Slug}»: falta el nombre o el slug`);
-  return { slug: f.Slug, nombre: f.Nombre, descripcion: f['Descripción'], orden: f.Orden };
+  return { slug: f.Slug, nombre: f.Nombre, descripcion: f['Descripción'], orden: f.Orden,
+    ...enIngles([
+      ['nombre', f.Nombre, f['Nombre (inglés)'], `categoría ${f.Nombre}`],
+      ['descripcion', f['Descripción'], f['Descripción (inglés)'], `descripción de la categoría ${f.Nombre}`],
+    ]) };
 });
 
 // «Torito de Pucará» → «torito-de-pucara»
@@ -166,12 +195,21 @@ const productos = [...grupos].map(([slug, propias]) => {
       imagen: `/img/${foto}`,
       alt: [nombre, f.Color && ` en color ${f.Color.toLowerCase()}`, varias && `, tamaño ${f.Talla}`].filter(Boolean).join(''),
       portada: f === portada,
+      ...enIngles([comunEnIngles('color', f.Color), ...(esMedida(f.Talla) ? [] : [comunEnIngles('talla', f.Talla)])]),
     };
   });
+  // El inglés basta en una fila del producto; si hay varias distintas, vale la primera.
+  const primero = (col) => propias.map((f) => f[col]).find(Boolean);
+  const en = enIngles([
+    ['nombre', nombre, primero('Nombre (inglés)'), `nombre de ${nombre}`],
+    ['descripcion', comun('Descripción'), primero('Descripción (inglés)'), `descripción de ${nombre}`],
+    comunEnIngles('publico', comun('Público')),
+    comunEnIngles('material', comun('Material')),
+  ]);
   return {
     slug, categoria: categoria?.slug, nombre,
     descripcion: comun('Descripción'), publico: comun('Público'), material: comun('Material'), origen: comun('Origen'),
-    destacado: propias.some((f) => f.Destacado), variantes,
+    destacado: propias.some((f) => f.Destacado), ...en, variantes,
   };
 });
 
@@ -216,3 +254,4 @@ const retirados = antes.filter((slug) => !grupos.has(slug));
 if (nuevos.length) console.log(`Productos nuevos: ${nuevos.join(', ')}`);
 if (retirados.length) console.log(`Ya no aparecen: ${retirados.join(', ')}`);
 if (sinPublicar.length) console.log(`Sin publicar: ${sinPublicar.join(', ')}`);
+if (sinTraducir.size) console.log(`Sin traducir al inglés (se ve en español): ${[...sinTraducir].join(', ')}`);

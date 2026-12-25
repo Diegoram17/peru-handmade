@@ -1,10 +1,11 @@
 // Catálogo que comparten las páginas, y las piezas de interfaz de vistas.js.
 // Solo lo importan las páginas que lo necesitan (producto, listado y bolsa): quien lo importa espera a que
 // cargue. Mientras tanto sus controles están desactivados, y si falla se puede reintentar sin recargar.
-import { texto } from './vistas.js';
+import { idioma, t, texto } from './vistas.js';
 import { enlaceWhatsapp } from './whatsapp.js';
 export * from './vistas.js';
 
+const ARCHIVO = idioma === 'en' ? '/data/productos-en.json' : '/data/productos.json';
 const LIMITE = 8000; // por intento, en milisegundos
 const INTENTOS = 2;
 const PAUSA = 1000; // entre un intento y otro
@@ -13,7 +14,7 @@ const DEMORA = 500; // antes de mostrar el mensaje de espera, para que no parpad
 const esperar = (ms) => new Promise((listo) => { setTimeout(listo, ms); });
 
 async function descargar(cache) {
-  const r = await fetch('/data/productos.json', { cache, signal: AbortSignal.timeout(LIMITE) });
+  const r = await fetch(ARCHIVO, { cache, signal: AbortSignal.timeout(LIMITE) });
   if (!r.ok) throw new Error(`No se pudo leer el catálogo (${r.status})`);
   const datos = await r.json();
   if (!Array.isArray(datos?.productos) || !Array.isArray(datos.categorias)) throw new Error('El catálogo está incompleto');
@@ -56,9 +57,9 @@ async function cargar() {
   while (!datos) {
     raiz.classList.add('esperando');
     aviso.innerHTML = `<div class="aviso aviso--error">
-      <p>${texto(main.dataset.error)} Revisa tu conexión e inténtalo otra vez.</p>
-      <div class="acciones"><button class="boton" type="button">Reintentar</button>
-        <a class="enlace" href="${texto(enlaceWhatsapp('Hola, la web no me carga bien y quisiera hacer una consulta.'))}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+      <p>${texto(main.dataset.error)} ${t('revisa_conexion')}</p>
+      <div class="acciones"><button class="boton" type="button">${t('reintentar')}</button>
+        <a class="enlace" href="${texto(enlaceWhatsapp(t('consulta_error')))}" target="_blank" rel="noopener">${t('escribir_whatsapp')}</a></div>
     </div>`;
     await new Promise((clic) => { aviso.querySelector('button').addEventListener('click', clic, { once: true }); });
     // El botón desaparece: el foco pasa al contenido para no perder el lugar con el teclado.

@@ -1,7 +1,7 @@
-// Detalle: /productos/<slug>/?v=<sku>. Elegir color y tamaño busca esa variante
+// Detalle: /productos/<slug>/?v=<sku> (en inglés, /en/products/<slug>/). Elegir color y tamaño busca esa variante
 // y muestra su propia foto y su precio.
 import './layout.js';
-import { catalogo, ficha, imagen, opciones, soles, unicos, varianteInicial } from './datos.js';
+import { catalogo, enEspanol, ficha, imagen, opciones, ruta, soles, t, unicos, varianteInicial } from './datos.js';
 import { agregar, leer, MAXIMO } from './carrito.js';
 import { enlaceWhatsapp } from './whatsapp.js';
 import { medir } from './analitica.js';
@@ -12,10 +12,10 @@ const main = document.querySelector('main');
 
 if (producto) mostrar(producto);
 else {
-  document.title = 'Producto no encontrado | Peru Handmade';
-  main.innerHTML = `<div class="vacio"><h1>No encontramos ese producto</h1>
-    <p>Puede que el enlace esté incompleto o que la pieza ya no esté a la venta.</p>
-    <a class="boton" href="/catalogo.html">Ver productos</a></div>`;
+  document.title = t('no_encontrado_titulo');
+  main.innerHTML = `<div class="vacio"><h1>${t('no_encontrado')}</h1>
+    <p>${t('no_encontrado_detalle')}</p>
+    <a class="boton" href="${ruta('catalogo')}">${t('ver_productos')}</a></div>`;
 }
 
 function mostrar({ nombre, variantes }) {
@@ -65,9 +65,12 @@ function mostrar({ nombre, variantes }) {
     $('[data-paso="-1"]').disabled = cantidad <= 1;
     $('[data-paso="1"]').disabled = cantidad >= MAXIMO;
     $('[data-agregar]').disabled = !elegida.disponible;
-    if (!elegida.disponible) $('[data-agregar]').textContent = 'No disponible';
-    const detalle = opciones(producto, elegida);
-    $('[data-consulta]').href = enlaceWhatsapp(`Hola, quisiera consultar por: ${nombre}${detalle ? ` (${detalle})` : ''}.`);
+    if (!elegida.disponible) $('[data-agregar]').textContent = t('no_disponible');
+    const conDetalle = (titulo, detalle) => `${titulo}${detalle ? ` (${detalle})` : ''}`;
+    const original = enEspanol(producto);
+    $('[data-consulta]').href = enlaceWhatsapp(t('consulta_pieza',
+      conDetalle(nombre, opciones(producto, elegida)),
+      conDetalle(original.nombre, opciones(original, { ...elegida, ...elegida.es }, 'es'))));
   }
 
   main.addEventListener('change', ({ target }) => {
@@ -96,10 +99,10 @@ function mostrar({ nombre, variantes }) {
     const guardado = agregar(elegida.sku, cantidad);
     const sumadas = Math.min(MAXIMO, habia + cantidad) - habia;
     if (guardado && sumadas) medir('add_to_cart', [{ producto, variante: elegida, cantidad: sumadas }], catalogo);
-    let mensaje = `Agregaste ${sumadas} ${sumadas === 1 ? 'pieza' : 'piezas'} a tu bolsa.`;
-    if (!sumadas) mensaje = `Ya tienes el máximo de ${MAXIMO} piezas iguales.`;
-    if (!guardado) mensaje = 'No se pudo guardar la bolsa en este navegador.';
-    aviso.innerHTML = `${mensaje} <a class="enlace" href="/pedido.html">Ver bolsa</a>`;
+    let mensaje = t('agregaste', sumadas);
+    if (!sumadas) mensaje = t('maximo', MAXIMO);
+    if (!guardado) mensaje = t('sin_guardar');
+    aviso.innerHTML = `${mensaje} <a class="enlace" href="${ruta('pedido')}">${t('ver_bolsa')}</a>`;
     aviso.classList.toggle('aviso--error', !guardado);
     aviso.hidden = false;
     cantidad = 1;

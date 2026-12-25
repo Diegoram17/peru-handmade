@@ -74,6 +74,16 @@ El sitio lee siempre la misma forma de datos; solo cambia el adaptador de Notion
 
 El script busca las bases y las columnas por su nombre: si cambias uno en Notion, se detiene y avisa.
 
+### Inglés
+
+Los textos en inglés son opcionales. `data/productos.json` los guarda en `en`, dentro de cada producto, variante, categoría y configuración. Al publicar, `scripts/localizar.mjs` arma un catálogo por idioma: `productos.json` y `productos-en.json`. El slug y el SKU son los mismos en los dos, así que la bolsa se comparte.
+
+| Texto | Dónde se traduce en Notion |
+|---|---|
+| Nombre y descripción del producto | Columnas en inglés de Productos, en una sola fila |
+| Color, talla, material y público | Base Traducciones, una fila por valor |
+| Categorías y portada | Columnas en inglés de sus bases |
+
 ### La base Productos
 
 Hay una sola tabla para administrar todo: cada fila es una talla y un color, con su foto y su precio. El script agrupa las filas por *Nombre* y calcula lo demás:

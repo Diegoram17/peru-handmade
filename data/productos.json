@@ -4,38 +4,62 @@
     "whatsapp": "51987654321",
     "aviso_superior": "",
     "titulo_portada": "Piezas del Perú, hechas a mano",
-    "texto_portada": "Ropa, textiles, cerámica y joyería de Cusco, Puno, Ayacucho y otras regiones. Elige lo que te guste y haz tu pedido por WhatsApp."
+    "texto_portada": "Ropa, textiles, cerámica y joyería de Cusco, Puno, Ayacucho y otras regiones. Elige lo que te guste y haz tu pedido por WhatsApp.",
+    "en": {
+      "titulo_portada": "Pieces from Peru, made by hand",
+      "texto_portada": "Clothing, textiles, ceramics and jewelry from Cusco, Puno, Ayacucho and other regions. Choose what you like and order on WhatsApp."
+    }
   },
   "categorias": [
     {
       "slug": "ropa",
       "nombre": "Ropa",
       "descripcion": "Prendas de abrigo con motivos andinos.",
-      "orden": 1
+      "orden": 1,
+      "en": {
+        "nombre": "Clothing",
+        "descripcion": "Warm garments with Andean motifs."
+      }
     },
     {
       "slug": "accesorios",
       "nombre": "Accesorios",
       "descripcion": "Complementos tejidos para el día a día.",
-      "orden": 2
+      "orden": 2,
+      "en": {
+        "nombre": "Accessories",
+        "descripcion": "Knitted and woven accessories for every day."
+      }
     },
     {
       "slug": "hogar",
       "nombre": "Hogar",
       "descripcion": "Textiles andinos para la casa.",
-      "orden": 3
+      "orden": 3,
+      "en": {
+        "nombre": "Home textiles",
+        "descripcion": "Andean textiles for the home."
+      }
     },
     {
       "slug": "ceramica-y-decoracion",
       "nombre": "Cerámica y decoración",
       "descripcion": "Piezas tradicionales para decorar o regalar.",
-      "orden": 4
+      "orden": 4,
+      "en": {
+        "nombre": "Ceramics and decor",
+        "descripcion": "Traditional pieces to decorate with or give as gifts."
+      }
     },
     {
       "slug": "joyeria",
       "nombre": "Joyería",
       "descripcion": "Piezas pequeñas con símbolos y colores andinos.",
-      "orden": 5
+      "orden": 5,
+      "en": {
+        "nombre": "Jewelry",
+        "descripcion": "Small pieces with Andean symbols and colors."
+      }
     }
   ],
   "productos": [
@@ -48,6 +72,12 @@
       "material": "Lana de oveja con bordado de hilo",
       "origen": "Ayacucho",
       "destacado": false,
+      "en": {
+        "nombre": "Embroidered vest",
+        "descripcion": "Sleeveless vest with colorful flowers embroidered on the front. A cheerful piece to wear over a blouse or shirt.",
+        "publico": "Women",
+        "material": "Sheep’s wool with thread embroidery"
+      },
       "variantes": [
         {
           "sku": "CHALECO-BORDADO-NEGRO-S",
@@ -57,7 +87,10 @@
           "disponible": true,
           "imagen": "/img/productos/chaleco-bordado/negro-s",
           "alt": "Chaleco bordado en color negro, tamaño S",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Black"
+          }
         },
         {
           "sku": "CHALECO-BORDADO-ROJO-S",
@@ -67,7 +100,10 @@
           "disponible": true,
           "imagen": "/img/productos/chaleco-bordado/rojo-s",
           "alt": "Chaleco bordado en color rojo, tamaño S",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Red"
+          }
         },
         {
           "sku": "CHALECO-BORDADO-NEGRO-M",
@@ -77,7 +113,10 @@
           "disponible": true,
           "imagen": "/img/productos/chaleco-bordado/negro-m",
           "alt": "Chaleco bordado en color negro, tamaño M",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Black"
+          }
         },
         {
           "sku": "CHALECO-BORDADO-ROJO-M",
@@ -87,7 +126,10 @@
           "disponible": true,
           "imagen": "/img/productos/chaleco-bordado/rojo-m",
           "alt": "Chaleco bordado en color rojo, tamaño M",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Red"
+          }
         },
         {
           "sku": "CHALECO-BORDADO-NEGRO-L",
@@ -97,7 +139,10 @@
           "disponible": true,
           "imagen": "/img/productos/chaleco-bordado/negro-l",
           "alt": "Chaleco bordado en color negro, tamaño L",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Black"
+          }
         },
         {
           "sku": "CHALECO-BORDADO-ROJO-L",
@@ -107,7 +152,10 @@
           "disponible": true,
           "imagen": "/img/productos/chaleco-bordado/rojo-l",
           "alt": "Chaleco bordado en color rojo, tamaño L",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Red"
+          }
         }
       ]
     },
@@ -120,6 +168,12 @@
       "material": "Mezcla de alpaca y acrílico",
       "origen": "Puno",
       "destacado": true,
+      "en": {
+        "nombre": "Llama sweater",
+        "descripcion": "Crew-neck sweater with a band of llamas across the chest. Warm without being heavy, and easy to pair with jeans or a skirt.",
+        "publico": "Unisex",
+        "material": "Alpaca and acrylic blend"
+      },
       "variantes": [
         {
           "sku": "CHOMPA-DE-LLAMAS-CREMA-S",
@@ -129,7 +183,10 @@
           "disponible": true,
           "imagen": "/img/productos/chompa-de-llamas/crema-s",
           "alt": "Chompa de llamas en color crema, tamaño S",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Cream"
+          }
         },
         {
           "sku": "CHOMPA-DE-LLAMAS-GRIS-S",
@@ -139,7 +196,10 @@
           "disponible": true,
           "imagen": "/img/productos/chompa-de-llamas/gris-s",
           "alt": "Chompa de llamas en color gris, tamaño S",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Gray"
+          }
         },
         {
           "sku": "CHOMPA-DE-LLAMAS-CREMA-M",
@@ -149,7 +209,10 @@
           "disponible": true,
           "imagen": "/img/productos/chompa-de-llamas/crema-m",
           "alt": "Chompa de llamas en color crema, tamaño M",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Cream"
+          }
         },
         {
           "sku": "CHOMPA-DE-LLAMAS-GRIS-M",
@@ -159,7 +222,10 @@
           "disponible": true,
           "imagen": "/img/productos/chompa-de-llamas/gris-m",
           "alt": "Chompa de llamas en color gris, tamaño M",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Gray"
+          }
         },
         {
           "sku": "CHOMPA-DE-LLAMAS-CREMA-L",
@@ -169,7 +235,10 @@
           "disponible": true,
           "imagen": "/img/productos/chompa-de-llamas/crema-l",
           "alt": "Chompa de llamas en color crema, tamaño L",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Cream"
+          }
         },
         {
           "sku": "CHOMPA-DE-LLAMAS-GRIS-L",
@@ -179,7 +248,10 @@
           "disponible": true,
           "imagen": "/img/productos/chompa-de-llamas/gris-l",
           "alt": "Chompa de llamas en color gris, tamaño L",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Gray"
+          }
         }
       ]
     },
@@ -192,6 +264,12 @@
       "material": "Lana de oveja",
       "origen": "Cusco",
       "destacado": true,
+      "en": {
+        "nombre": "Andean poncho",
+        "descripcion": "Roomy loom-woven poncho with geometric borders and fringed edges. Made for the cold of the highlands.",
+        "publico": "Unisex",
+        "material": "Sheep’s wool"
+      },
       "variantes": [
         {
           "sku": "PONCHO-ANDINO-NEGRO",
@@ -201,7 +279,11 @@
           "disponible": true,
           "imagen": "/img/productos/poncho-andino/negro",
           "alt": "Poncho andino en color negro",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Black",
+            "talla": "One size"
+          }
         },
         {
           "sku": "PONCHO-ANDINO-VERDE",
@@ -211,7 +293,11 @@
           "disponible": true,
           "imagen": "/img/productos/poncho-andino/verde",
           "alt": "Poncho andino en color verde",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Green",
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -224,6 +310,12 @@
       "material": "Mezcla de alpaca y lana de oveja",
       "origen": "Arequipa",
       "destacado": false,
+      "en": {
+        "nombre": "Woven ruana",
+        "descripcion": "Open-front ruana wrap, easy to put on over any garment. It drapes loosely and covers the arms.",
+        "publico": "Unisex",
+        "material": "Alpaca and sheep’s wool blend"
+      },
       "variantes": [
         {
           "sku": "RUANA-TEJIDA-BEIGE",
@@ -233,7 +325,11 @@
           "disponible": true,
           "imagen": "/img/productos/ruana-tejida/beige",
           "alt": "Ruana tejida en color beige",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Beige",
+            "talla": "One size"
+          }
         },
         {
           "sku": "RUANA-TEJIDA-TERRACOTA",
@@ -243,7 +339,11 @@
           "disponible": true,
           "imagen": "/img/productos/ruana-tejida/terracota",
           "alt": "Ruana tejida en color terracota",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Terracotta",
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -256,6 +356,12 @@
       "material": "Lana de oveja con forro de algodón",
       "origen": "Cusco",
       "destacado": false,
+      "en": {
+        "nombre": "Andean blanket bag",
+        "descripcion": "Shoulder bag made from Andean blanket cloth. It has an inner lining and a zipper. The stripes vary slightly from piece to piece.",
+        "publico": "Unisex",
+        "material": "Sheep’s wool with cotton lining"
+      },
       "variantes": [
         {
           "sku": "BOLSO-DE-MANTA-ANDINA-MULTICOLOR",
@@ -265,7 +371,11 @@
           "disponible": true,
           "imagen": "/img/productos/bolso-de-manta-andina/multicolor",
           "alt": "Bolso de manta andina en color multicolor",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Multicolor",
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -278,6 +388,12 @@
       "material": "Mezcla de alpaca y acrílico",
       "origen": "Cusco",
       "destacado": false,
+      "en": {
+        "nombre": "Llama scarf",
+        "descripcion": "Soft scarf with a central band of llamas and fringed ends.",
+        "publico": "Unisex",
+        "material": "Alpaca and acrylic blend"
+      },
       "variantes": [
         {
           "sku": "CHALINA-DE-LLAMAS-ROSADO",
@@ -287,7 +403,11 @@
           "disponible": true,
           "imagen": "/img/productos/chalina-de-llamas/rosado",
           "alt": "Chalina de llamas en color rosado",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Pink",
+            "talla": "One size"
+          }
         },
         {
           "sku": "CHALINA-DE-LLAMAS-OCRE",
@@ -297,7 +417,11 @@
           "disponible": true,
           "imagen": "/img/productos/chalina-de-llamas/ocre",
           "alt": "Chalina de llamas en color ocre",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Ochre",
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -310,6 +434,12 @@
       "material": "Mezcla de alpaca y acrílico",
       "origen": "Puno",
       "destacado": false,
+      "en": {
+        "nombre": "Chullo hat with earflaps",
+        "descripcion": "Knitted Andean hat with earflaps, braids and tassels. Geometric figures run all the way around.",
+        "publico": "Unisex",
+        "material": "Alpaca and acrylic blend"
+      },
       "variantes": [
         {
           "sku": "CHULLO-CON-OREJERAS-ROJO",
@@ -319,7 +449,11 @@
           "disponible": true,
           "imagen": "/img/productos/chullo-con-orejeras/rojo",
           "alt": "Chullo con orejeras en color rojo",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Red",
+            "talla": "One size"
+          }
         },
         {
           "sku": "CHULLO-CON-OREJERAS-AZUL",
@@ -329,7 +463,11 @@
           "disponible": true,
           "imagen": "/img/productos/chullo-con-orejeras/azul",
           "alt": "Chullo con orejeras en color azul",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Blue",
+            "talla": "One size"
+          }
         },
         {
           "sku": "CHULLO-CON-OREJERAS-GRIS",
@@ -339,7 +477,11 @@
           "disponible": true,
           "imagen": "/img/productos/chullo-con-orejeras/gris",
           "alt": "Chullo con orejeras en color gris",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Gray",
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -352,6 +494,12 @@
       "material": "Mezcla de alpaca y acrílico",
       "origen": "Cusco",
       "destacado": false,
+      "en": {
+        "nombre": "Knitted headband",
+        "descripcion": "Wide headband that covers the ears, with geometric motifs. Light and easy to keep in your pocket.",
+        "publico": "Unisex",
+        "material": "Alpaca and acrylic blend"
+      },
       "variantes": [
         {
           "sku": "VINCHA-TEJIDA-MARRON",
@@ -361,7 +509,11 @@
           "disponible": true,
           "imagen": "/img/productos/vincha-tejida/marron",
           "alt": "Vincha tejida en color marrón",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Brown",
+            "talla": "One size"
+          }
         },
         {
           "sku": "VINCHA-TEJIDA-NEGRO",
@@ -371,7 +523,11 @@
           "disponible": true,
           "imagen": "/img/productos/vincha-tejida/negro",
           "alt": "Vincha tejida en color negro",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Black",
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -384,6 +540,11 @@
       "material": "Lana de oveja",
       "origen": "Cusco",
       "destacado": false,
+      "en": {
+        "nombre": "Table runner",
+        "descripcion": "Long, narrow weaving with colorful stripes and fringed ends, to dress a table or sideboard.",
+        "material": "Sheep’s wool"
+      },
       "variantes": [
         {
           "sku": "CAMINO-DE-MESA-ROJO-150-CM",
@@ -393,7 +554,10 @@
           "disponible": true,
           "imagen": "/img/productos/camino-de-mesa/rojo-150-cm",
           "alt": "Camino de mesa en color rojo",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Red"
+          }
         },
         {
           "sku": "CAMINO-DE-MESA-OCRE-150-CM",
@@ -403,7 +567,10 @@
           "disponible": true,
           "imagen": "/img/productos/camino-de-mesa/ocre-150-cm",
           "alt": "Camino de mesa en color ocre",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Ochre"
+          }
         }
       ]
     },
@@ -416,6 +583,11 @@
       "material": "Lana de oveja",
       "origen": "Ayacucho",
       "destacado": false,
+      "en": {
+        "nombre": "Cushion cover",
+        "descripcion": "Woven cover with Andean diamonds and a zipper at the back. Cushion insert not included.",
+        "material": "Sheep’s wool"
+      },
       "variantes": [
         {
           "sku": "FUNDA-DE-COJIN-TERRACOTA-45-45-CM",
@@ -425,7 +597,10 @@
           "disponible": true,
           "imagen": "/img/productos/funda-de-cojin/terracota-45-45-cm",
           "alt": "Funda de cojín en color terracota",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Terracotta"
+          }
         },
         {
           "sku": "FUNDA-DE-COJIN-CREMA-45-45-CM",
@@ -435,7 +610,10 @@
           "disponible": true,
           "imagen": "/img/productos/funda-de-cojin/crema-45-45-cm",
           "alt": "Funda de cojín en color crema",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Cream"
+          }
         }
       ]
     },
@@ -448,6 +626,11 @@
       "material": "Lana de oveja",
       "origen": "Cusco",
       "destacado": true,
+      "en": {
+        "nombre": "Andean blanket",
+        "descripcion": "Loom-woven blanket with stripes and geometric figures. Use it on the bed, the sofa or the wall.",
+        "material": "Sheep’s wool"
+      },
       "variantes": [
         {
           "sku": "MANTA-ANDINA-ROJO-MEDIANA",
@@ -457,7 +640,11 @@
           "disponible": true,
           "imagen": "/img/productos/manta-andina/rojo-mediana",
           "alt": "Manta andina en color rojo, tamaño Mediana",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Red",
+            "talla": "Medium"
+          }
         },
         {
           "sku": "MANTA-ANDINA-AZUL-MEDIANA",
@@ -467,7 +654,11 @@
           "disponible": true,
           "imagen": "/img/productos/manta-andina/azul-mediana",
           "alt": "Manta andina en color azul, tamaño Mediana",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Blue",
+            "talla": "Medium"
+          }
         },
         {
           "sku": "MANTA-ANDINA-ROJO-GRANDE",
@@ -477,7 +668,11 @@
           "disponible": true,
           "imagen": "/img/productos/manta-andina/rojo-grande",
           "alt": "Manta andina en color rojo, tamaño Grande",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Red",
+            "talla": "Large"
+          }
         },
         {
           "sku": "MANTA-ANDINA-AZUL-GRANDE",
@@ -487,7 +682,11 @@
           "disponible": true,
           "imagen": "/img/productos/manta-andina/azul-grande",
           "alt": "Manta andina en color azul, tamaño Grande",
-          "portada": false
+          "portada": false,
+          "en": {
+            "color": "Blue",
+            "talla": "Large"
+          }
         }
       ]
     },
@@ -500,6 +699,11 @@
       "material": "Lana de oveja",
       "origen": "Ayacucho",
       "destacado": false,
+      "en": {
+        "nombre": "Wall tapestry",
+        "descripcion": "Loom-woven tapestry with an Andean geometric design, ready to hang.",
+        "material": "Sheep’s wool"
+      },
       "variantes": [
         {
           "sku": "TAPIZ-DE-PARED-MULTICOLOR-60-90-CM",
@@ -509,7 +713,10 @@
           "disponible": true,
           "imagen": "/img/productos/tapiz-de-pared/multicolor-60-90-cm",
           "alt": "Tapiz de pared en color multicolor",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Multicolor"
+          }
         }
       ]
     },
@@ -522,6 +729,11 @@
       "material": "Calabaza (mate)",
       "origen": "Junín",
       "destacado": false,
+      "en": {
+        "nombre": "Carved gourd",
+        "descripcion": "Dried gourd engraved by hand with scenes of country life. Each piece has its own shape and design.",
+        "material": "Gourd"
+      },
       "variantes": [
         {
           "sku": "MATE-BURILADO",
@@ -531,7 +743,10 @@
           "disponible": true,
           "imagen": "/img/productos/mate-burilado/principal",
           "alt": "Mate burilado",
-          "portada": true
+          "portada": true,
+          "en": {
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -544,6 +759,11 @@
       "material": "Cerámica",
       "origen": "Piura",
       "destacado": false,
+      "en": {
+        "nombre": "Chulucanas plate",
+        "descripcion": "Decorative ceramic plate with designs in earth tones and black, in the style of Chulucanas. Not suitable for serving food.",
+        "material": "Ceramic"
+      },
       "variantes": [
         {
           "sku": "PLATO-DE-CHULUCANAS-25-CM",
@@ -566,6 +786,11 @@
       "material": "Madera y figuras de pasta de papa y yeso",
       "origen": "Ayacucho",
       "destacado": false,
+      "en": {
+        "nombre": "Ayacucho retablo",
+        "descripcion": "Wooden box with doors painted with flowers and a scene of traditional life inside, with modeled figures.",
+        "material": "Wood, with figures made of potato and plaster paste"
+      },
       "variantes": [
         {
           "sku": "RETABLO-AYACUCHANO-PEQUENO",
@@ -575,7 +800,10 @@
           "disponible": true,
           "imagen": "/img/productos/retablo-ayacuchano/pequeno",
           "alt": "Retablo ayacuchano, tamaño Pequeño",
-          "portada": false
+          "portada": false,
+          "en": {
+            "talla": "Small"
+          }
         },
         {
           "sku": "RETABLO-AYACUCHANO-MEDIANO",
@@ -585,7 +813,10 @@
           "disponible": true,
           "imagen": "/img/productos/retablo-ayacuchano/mediano",
           "alt": "Retablo ayacuchano, tamaño Mediano",
-          "portada": true
+          "portada": true,
+          "en": {
+            "talla": "Medium"
+          }
         }
       ]
     },
@@ -598,6 +829,11 @@
       "material": "Cerámica",
       "origen": "Puno",
       "destacado": true,
+      "en": {
+        "nombre": "Pucará bull",
+        "descripcion": "Hand-painted ceramic bull. In the southern Andes it is placed on rooftops as a symbol of protection and prosperity.",
+        "material": "Ceramic"
+      },
       "variantes": [
         {
           "sku": "TORITO-DE-PUCARA-PEQUENO",
@@ -607,7 +843,10 @@
           "disponible": true,
           "imagen": "/img/productos/torito-de-pucara/pequeno",
           "alt": "Torito de Pucará, tamaño Pequeño",
-          "portada": false
+          "portada": false,
+          "en": {
+            "talla": "Small"
+          }
         },
         {
           "sku": "TORITO-DE-PUCARA-MEDIANO",
@@ -617,7 +856,10 @@
           "disponible": true,
           "imagen": "/img/productos/torito-de-pucara/mediano",
           "alt": "Torito de Pucará, tamaño Mediano",
-          "portada": true
+          "portada": true,
+          "en": {
+            "talla": "Medium"
+          }
         }
       ]
     },
@@ -630,6 +872,12 @@
       "material": "Plata 950",
       "origen": "Cusco",
       "destacado": false,
+      "en": {
+        "nombre": "Chakana ring",
+        "descripcion": "Ring with the chakana, the stepped Andean cross, engraved on the front.",
+        "publico": "Unisex",
+        "material": "950 silver"
+      },
       "variantes": [
         {
           "sku": "ANILLO-CHAKANA-6",
@@ -672,6 +920,12 @@
       "material": "Plata 950",
       "origen": "Cusco",
       "destacado": false,
+      "en": {
+        "nombre": "Sun earrings",
+        "descripcion": "Drop earrings shaped like an Andean sun, light enough to wear every day.",
+        "publico": "Unisex",
+        "material": "950 silver"
+      },
       "variantes": [
         {
           "sku": "ARETES-DE-SOL",
@@ -681,7 +935,10 @@
           "disponible": true,
           "imagen": "/img/productos/aretes-de-sol/principal",
           "alt": "Aretes de sol",
-          "portada": true
+          "portada": true,
+          "en": {
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -694,6 +951,12 @@
       "material": "Semillas de huayruro",
       "origen": "Ucayali",
       "destacado": false,
+      "en": {
+        "nombre": "Seed necklace",
+        "descripcion": "Necklace made of huayruro, a red and black Amazonian seed worn as a good-luck charm. For decoration only: the seeds are toxic if swallowed.",
+        "publico": "Unisex",
+        "material": "Huayruro seeds"
+      },
       "variantes": [
         {
           "sku": "COLLAR-DE-SEMILLAS-ROJO-Y-NEGRO",
@@ -703,7 +966,11 @@
           "disponible": true,
           "imagen": "/img/productos/collar-de-semillas/rojo-y-negro",
           "alt": "Collar de semillas en color rojo y negro",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Red and black",
+            "talla": "One size"
+          }
         }
       ]
     },
@@ -716,6 +983,12 @@
       "material": "Hilo de algodón",
       "origen": "Cusco",
       "destacado": false,
+      "en": {
+        "nombre": "Woven bracelet",
+        "descripcion": "Bracelet with geometric motifs and a sliding knot closure that adjusts to any wrist.",
+        "publico": "Unisex",
+        "material": "Cotton thread"
+      },
       "variantes": [
         {
           "sku": "PULSERA-TEJIDA-MULTICOLOR-AJUSTABLE",
@@ -725,7 +998,11 @@
           "disponible": true,
           "imagen": "/img/productos/pulsera-tejida/multicolor-ajustable",
           "alt": "Pulsera tejida en color multicolor",
-          "portada": true
+          "portada": true,
+          "en": {
+            "color": "Multicolor",
+            "talla": "Adjustable"
+          }
         }
       ]
     }

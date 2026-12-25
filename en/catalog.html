@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Peru Handmade</title>
+  <meta name="description" content="Handmade clothing, accessories, home textiles, ceramics and jewelry from Peru.">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="/img/marca/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/marca/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/catalogo.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Skip to content</a>
+  <header class="cabecera"></header>
+  <main id="contenido" class="contenedor pagina" data-espera="Loading the catalog…" data-error="We couldn’t load the full catalog, so sorting isn’t available.">
+    <div class="encabezado">
+      <h1>All products</h1>
+      <p></p>
+    </div>
+    <div class="filtros">
+      <nav class="filtros__lista" aria-label="Filter by category"></nav>
+      <label class="orden">Sort by
+        <select disabled>
+          <option value="">Recommended</option>
+          <option value="menor">Lowest price</option>
+          <option value="mayor">Highest price</option>
+        </select>
+      </label>
+    </div>
+    <ul class="tarjetas seccion--pegada"></ul>
+  </main>
+  <footer class="pie"></footer>
+</body>
+</html>
