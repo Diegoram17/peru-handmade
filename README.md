@@ -78,6 +78,7 @@ La dirección pública de la web está en `scripts/generar-paginas.mjs` (`SITIO`
 | `datos/` | CSV de la primera carga a Notion, con la estructura anterior; ya no se editan |
 | `scripts/` | Generar el catálogo y las páginas, preparar la publicación y carga inicial a Notion |
 | `plantilla-producto.html` | Molde de las páginas de producto; `catalogo.html` sirve de molde para las categorías |
+| `pruebas/` | Pruebas automáticas, con un catálogo de ejemplo |
 | `data/` | JSON generado; no se edita a mano |
 | `js/`, `css/`, `fonts/`, `img/` | Archivos de la web |
 | `imagenes_handmade/` | Fotos originales |
@@ -95,6 +96,14 @@ python -m http.server 8000 -d dist
 Después de cambiar HTML, CSS o JavaScript, vuelve a ejecutar `npm run paginas`.
 
 Luego entra a `http://localhost:8000`.
+
+## Pruebas
+
+```bash
+npm test
+```
+
+Revisan los precios, la bolsa y el mensaje de WhatsApp, sin instalar nada más. Requieren Node.js 21 o superior. GitHub Actions las ejecuta en cada cambio que se sube y comprueba también que las páginas se generen. Usan un catálogo de ejemplo, así que cambiar precios en Notion no las afecta.
 
 ## Cómo actualizar el catálogo en tu computadora
 
@@ -128,6 +137,6 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 - [x] Estados de espera y aviso de error cuando el catálogo demora o no carga
 - [x] Accesibilidad: contraste, teclado, títulos y avisos
 - [ ] Accesibilidad: probar una compra completa con un lector de pantalla real
-- [ ] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp
+- [x] Pruebas automáticas con GitHub Actions: precios, bolsa y mensaje de WhatsApp
 - [ ] Versión en español e inglés
 - [ ] Migrar el catálogo a Sanity

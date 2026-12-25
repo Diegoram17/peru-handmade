@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "catalogo": "node --env-file=.env scripts/generar-datos.mjs && node scripts/generar-paginas.mjs",
-    "paginas": "node scripts/generar-paginas.mjs"
+    "paginas": "node scripts/generar-paginas.mjs",
+    "test": "node --test \"pruebas/*.test.mjs\""
   },
   "engines": {
     "node": ">=20.9.0"
