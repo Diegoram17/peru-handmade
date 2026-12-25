@@ -103,7 +103,7 @@ Luego entra a `http://localhost:8000`.
 npm test
 ```
 
-Revisan los precios, la bolsa y el mensaje de WhatsApp, sin instalar nada más. Requieren Node.js 21 o superior. GitHub Actions las ejecuta en cada cambio que se sube y comprueba también que las páginas se generen. Usan un catálogo de ejemplo, así que cambiar precios en Notion no las afecta.
+Revisan los precios, la bolsa y el mensaje de WhatsApp, sin instalar nada más. Requieren Node.js 21 o superior. GitHub Actions las ejecuta en cada cambio que se sube y comprueba también que las páginas se generen. Vercel también las ejecuta antes de publicar: si una falla, la web queda como estaba. Usan un catálogo de ejemplo, así que cambiar precios en Notion no las afecta.
 
 ## Cómo actualizar el catálogo en tu computadora
 
