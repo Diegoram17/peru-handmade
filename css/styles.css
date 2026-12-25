@@ -59,18 +59,24 @@ button { cursor: pointer; }
 .menu { display: flex; gap: clamp(1rem, 2vw, 2rem); }
 .menu a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
 .menu a:hover, .menu a[aria-current] { border-color: var(--terracota); }
-.menu .idioma { color: var(--cafe-suave); }
+.idioma { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--cafe); border-radius: 4px; font-weight: 600; text-decoration: none; transition: background-color .15s, color .15s; }
+.idioma:hover { background: var(--papel-hondo); }
+.idioma:active { background: var(--terracota); border-color: var(--terracota); color: var(--papel); }
+.menu .idioma--menu { display: none; }
 .bolsa { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
 .bolsa:hover { color: var(--terracota); }
 .bolsa span { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding-inline: .4rem; border-radius: 1rem; background: var(--cafe); color: var(--papel); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .abrir-menu { display: none; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--cafe); border-radius: 4px; background: none; font-weight: 600; }
 
-@media (max-width: 64rem) {
+@media (max-width: 70rem) {
   .cabecera__fila { gap: .9rem; }
   .abrir-menu { display: block; }
   .menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: .5rem var(--margen) 1.25rem; background: var(--papel); border-bottom: 1px solid var(--linea); }
   .menu.abierto { display: flex; }
   .menu a { min-height: 3.1rem; border-bottom: 1px solid var(--linea); font-size: 1.15rem; }
+  .cabecera__fila > .idioma { display: none; }
+  .menu .idioma--menu { display: inline-flex; align-self: flex-start; min-height: 2.75rem; margin-top: 1rem; border: 1px solid var(--cafe); }
+  .menu .idioma--menu:active { border-color: var(--terracota); }
 }
 @media (max-width: 30rem) {
   .marca { gap: .5rem; width: min-content; font-size: 1.1rem; white-space: normal; }

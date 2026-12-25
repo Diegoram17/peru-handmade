@@ -52,10 +52,11 @@ export function tarjeta(producto, titulo = 'h3') {
   </a></li>`;
 }
 
-// Enlace a la misma página en el otro idioma.
-const otroIdioma = (otra) => {
+// Enlace a la misma página en el otro idioma. En el encabezado es un botón junto a la bolsa;
+// en el celular no entra ahí y se muestra dentro del menú.
+const otroIdioma = (otra, clase = '') => {
   const [codigo, nombre] = idioma === 'en' ? ['es', 'Español'] : ['en', 'English'];
-  return `<a class="idioma" href="${otra}" lang="${codigo}" hreflang="${codigo}" data-idioma>${nombre}</a>`;
+  return `<a${clase && ` class="${clase}"`} href="${otra}" lang="${codigo}" hreflang="${codigo}" data-idioma>${nombre}</a>`;
 };
 
 // Encabezado y pie, iguales en todas las páginas. «actual» marca la categoría que se está viendo
@@ -66,8 +67,9 @@ const enlacesCategorias = ({ categorias }, actual) => categorias.map((c) =>
 export const cabecera = (catalogo, actual, otra) => `
   <div class="contenedor cabecera__fila">
     <a class="marca" href="${ruta('inicio')}"><img src="/img/marca/sello-128.webp" width="46" height="46" alt="">Peru Handmade</a>
-    <nav class="menu" id="menu" aria-label="${t('navegacion')}">${enlacesCategorias(catalogo, actual).join('')}${otroIdioma(otra)}</nav>
+    <nav class="menu" id="menu" aria-label="${t('navegacion')}">${enlacesCategorias(catalogo, actual).join('')}${otroIdioma(otra, 'idioma idioma--menu')}</nav>
     <a class="bolsa" href="${ruta('pedido')}">${t('bolsa')} <span data-bolsa></span></a>
+    ${otroIdioma(otra, 'idioma')}
     <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">${t('menu')}</button>
   </div>`;
 
