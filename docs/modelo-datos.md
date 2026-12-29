@@ -74,6 +74,8 @@ Los campos y sus reglas están en `panel/esquemas/index.js`. Las páginas no lee
 
 `npm run catalogo` lee Sanity, revisa que los datos estén completos y que cada variante tenga su imagen, prepara las fotos que cambiaron y escribe `data/productos.json`, que es lo que lee la web. No edites ese JSON a mano.
 
+Al publicar en el panel, el webhook «Actualizar la web» de Sanity avisa a Vercel, que ejecuta `scripts/construir.sh`. El webhook está en la sección *API* del proyecto, en sanity.io/manage, y guarda la dirección secreta de Vercel, que no va en el repositorio. Si la web no se actualiza, ahí se ve si el aviso salió, y el registro de Vercel dice si faltó algún dato.
+
 | Dato | Cómo se obtiene |
 |---|---|
 | Slug | Campo *Enlace* del producto; se genera del nombre, y cambiar el nombre no lo cambia |
