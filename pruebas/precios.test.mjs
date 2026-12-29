@@ -42,6 +42,6 @@ test('las opciones nombran solo lo que se pudo elegir', () => {
   assert.equal(opciones(plato, plato.variantes[0]), '');
 });
 
-test('los textos de Notion no se interpretan como HTML', () => {
+test('los textos de Sanity no se interpretan como HTML', () => {
   assert.match(tarjeta(manta), /Manta &lt;andina&gt; &amp; &quot;fina&quot;/);
 });

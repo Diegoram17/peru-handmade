@@ -27,7 +27,7 @@ Tomados del logo y ajustados para pantalla. El contraste se mide sobre Blanco.
 
 ## Composición
 
-- La portada son tres fotos a todo el ancho que pasan solas, con flechas a los lados y puntos abajo. La foto se desliza hacia el lado de la flecha, se acerca despacio y luego sube su texto. Las fotos se eligen en `FOTOS_PORTADA`, en `js/vistas.js`; los títulos salen de Notion y el texto breve de cada foto está en `texto_lamina`, en `js/idioma.js`.
+- La portada son tres fotos a todo el ancho que pasan solas, con flechas a los lados y puntos abajo. La foto se desliza hacia el lado de la flecha, se acerca despacio y luego sube su texto. Las fotos se eligen en `FOTOS_PORTADA`, en `js/vistas.js`; los títulos salen de Sanity y el texto breve de cada foto está en `texto_lamina`, en `js/idioma.js`.
 - Fotos y bloques con esquinas rectas; botones y campos, casi rectos (2 px).
 - Líneas finas para separar, sin tarjetas con sombra, íconos decorativos ni bloques de color.
 - La guarda de rombos aparece una vez, sobre el pie.

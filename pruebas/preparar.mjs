@@ -1,5 +1,5 @@
 // Lo mínimo del navegador que usan los módulos, y un catálogo de ejemplo.
-// No se usa data/productos.json: así las pruebas no fallan cuando cambian los precios en Notion.
+// No se usa data/productos.json: así las pruebas no fallan cuando cambian los precios en Sanity.
 const guardado = new Map();
 export const almacen = {
   lleno: false, // true simula un navegador que no deja guardar

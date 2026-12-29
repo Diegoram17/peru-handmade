@@ -3,7 +3,7 @@
 // - en cada página, el contenido ya escrito en el HTML, para que Google y WhatsApp lo lean sin ejecutar JavaScript;
 // - título, descripción, vista previa al compartir y datos estructurados de cada página;
 // - sitemap.xml y robots.txt.
-// Uso: npm run paginas (no necesita Notion)
+// Uso: npm run paginas (no necesita conexión)
 import { fileURLToPath } from 'node:url';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';

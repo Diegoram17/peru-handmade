@@ -142,10 +142,10 @@ const piezasPortada = ({ productos }) => {
 const fotoDeLamina = ({ producto, alto }, i) =>
   `<div class="portada__foto" style="--alto: ${alto}">${imagen({ ...portada(producto), alt: '' }, '100vw', i ? 'fetchpriority="low"' : 'fetchpriority="high"')}</div>`;
 
-// La primera lámina lleva el título y el texto de la portada, que se editan en Notion.
+// La primera lámina lleva el título y el texto de la portada, que se editan en Sanity.
 export const fotoPortada = (catalogo) => piezasPortada(catalogo).slice(0, 1).map(fotoDeLamina).join('') || '<div class="portada__foto"></div>';
 
-// Las demás presentan la categoría de su pieza, con la descripción de Notion. Al final van las flechas y los puntos.
+// Las demás presentan la categoría de su pieza, con su descripción en Sanity. Al final van las flechas y los puntos.
 export const laminasPortada = (catalogo) => {
   const piezas = piezasPortada(catalogo);
   if (piezas.length < 2) return '';

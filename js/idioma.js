@@ -1,5 +1,5 @@
 // Idioma de la página, direcciones y textos de la interfaz. Lo usan el navegador y scripts/generar-paginas.mjs.
-// Los textos de productos y categorías no van aquí: se traducen en Notion.
+// Los textos de productos y categorías no van aquí: se traducen en el panel de Sanity.
 export let idioma = globalThis.document?.documentElement?.lang?.startsWith('en') ? 'en' : 'es';
 export function usarIdioma(nuevo) { idioma = nuevo; } // al publicar, para generar cada versión
 

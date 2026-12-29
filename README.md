@@ -10,7 +10,7 @@ Tienda web de artesanía peruana: ropa, accesorios, textiles para el hogar, cer�
 
 ## Sobre el proyecto
 
-Muchas pequeñas empresas tienen una web que queda desactualizada porque cada cambio depende de un programador. Este proyecto muestra otra forma de trabajar: una web estática que el propio negocio mantiene al día desde Notion, sin saber programar.
+Muchas pequeñas empresas tienen una web que queda desactualizada porque cada cambio depende de un programador. Este proyecto muestra otra forma de trabajar: una web estática que el propio negocio mantiene al día desde un panel, sin saber programar.
 
 Una vez entregada la web, el cliente puede:
 
@@ -49,25 +49,41 @@ En el celular: catálogo, ficha en inglés y bolsa.
 
 ## Cómo se administra
 
-Los productos, precios y fotos se editan en Notion, sin tocar el código:
+Los productos, precios y fotos se editan en un panel de [Sanity](https://www.sanity.io), en https://peru-handmade.sanity.studio, sin tocar el código. Solo entran las personas invitadas:
 
-1. Se edita la tabla **Productos**, donde cada fila es una talla y un color.
+![Panel de la tienda en Sanity, con los productos en tarjetas, su precio, un buscador y filtros por categoría](docs/capturas/panel-productos.webp)
 
-   ![Tabla Productos en Notion, con nombre, imagen, categoría, talla, color y precio](docs/capturas/notion-productos.png)
+1. Se abre un producto. En una sola ficha están sus datos y sus **presentaciones**: una por cada talla y color, con su foto y su precio.
+2. Se hace clic en **Publicar**. Mientras no se publique, el cambio queda como borrador y nadie lo ve en la web.
+3. Vercel vuelve a generar el catálogo y publica los cambios. Si falta un dato o una foto, la web queda como estaba.
 
-2. Se hace clic en **Actualizar la web**, en la página del catálogo.
+El panel avisa mientras se escribe: no deja publicar un producto sin foto o sin precio, ni dos presentaciones con el mismo color y la misma talla.
 
-   <img src="docs/capturas/notion-pagina.png" width="620" alt="Página del catálogo en Notion, con las instrucciones y el enlace Actualizar la web">
+- **Otra talla o color:** en el producto, agrega una presentación.
+- **Producto nuevo:** crea el producto y genera su enlace a partir del nombre.
+- **Color, talla o material nuevo:** se crea en su lista, una sola vez, y luego se elige en los productos.
+- **Retirar un producto:** en el menú junto a Publicar, «Anular publicación».
 
-3. Vercel vuelve a generar el catálogo y publica los cambios en cerca de un minuto. Si falta un dato o una foto, la web queda como estaba.
+### Por qué Sanity y no Notion
+
+Hasta la versión 1.5 el catálogo se editaba en una tabla de Notion. Funcionaba, pero la tabla no conoce las reglas de una tienda. Esto es lo que cambió:
+
+| | Notion | Sanity |
+|---|---|---|
+| **Un producto** | Una fila por cada talla y color; el nombre se repite y debe escribirse igual en todas | Una sola ficha, con sus tallas y colores dentro |
+| **Errores** | Se descubren al publicar, en el registro de Vercel | El panel los marca al escribir y no deja publicar |
+| **Borradores** | Un cambio en la tabla sale en la siguiente publicación | Nada sale en la web hasta pulsar *Publicar* |
+| **Publicar** | Hay que volver a la página y abrir «Actualizar la web» | *Publicar* actualiza la web solo |
+| **Enlace del producto** | Cambia si se cambia el nombre, y los enlaces compartidos se rompen | Es un campo aparte: el nombre se puede corregir sin romper nada |
+| **Colores y tallas** | La traducción debe coincidir letra por letra con la tabla | Se eligen de una lista y se traducen una vez |
+| **Claves** | Hace falta una clave secreta para leer el catálogo | El catálogo publicado se lee sin clave |
+| **Pantallas** | Las de Notion | Se programan: la de inicio de este panel es propia |
+
+Notion conserva dos ventajas: muchos negocios ya lo conocen, y en una tabla es más rápido cambiar muchos precios de una vez. El panel, además, es código que alguien debe mantener. Para un catálogo muy pequeño que cambia poco, Notion sigue siendo una buena opción.
 
 ### Textos en inglés
 
-La versión en inglés está en `/en/` y sus textos también se editan en Notion:
-
-- **Productos:** *Nombre (inglés)* y *Descripción (inglés)*. Basta llenarlas en una fila de cada producto.
-- **Traducciones:** colores, tamaños, materiales y público. El español se escribe igual que en Productos.
-- **Categorías** y **Configuración:** tienen sus propias columnas en inglés.
+La versión en inglés está en `/en/` y sus textos también se editan en el panel, en la pestaña **Inglés** de cada producto, de cada categoría y de «Portada y WhatsApp». Los colores, tallas y materiales se traducen una sola vez, en su lista.
 
 Lo que falta traducir se ve en español y no detiene la publicación; el registro de Vercel dice qué falta. Los textos fijos de la web están en `js/idioma.js` y en `en/`.
 
@@ -89,10 +105,10 @@ Para configurarlo una vez:
 
 ## Cómo está hecho
 
-HTML, CSS y JavaScript, sin frameworks. El catálogo y las fotos se administran en Notion; un script los descarga, prepara las fotos para la web con [sharp](https://sharp.pixelplumbing.com) y genera el JSON que leen las páginas:
+HTML, CSS y JavaScript, sin frameworks. El catálogo y las fotos se administran en Sanity; un script los descarga, prepara las fotos para la web con [sharp](https://sharp.pixelplumbing.com) y genera el JSON que leen las páginas:
 
 ```
-Notion  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos/
+Sanity  →  scripts/generar-datos.mjs  →  data/productos.json + img/productos/
         →  scripts/generar-paginas.mjs  →  dist/ (páginas, sitemap.xml, robots.txt)  →  Vercel
 ```
 
@@ -102,8 +118,9 @@ La dirección pública de la web está en `scripts/generar-paginas.mjs` (`SITIO`
 
 | Carpeta | Contenido |
 |---|---|
-| `datos/` | CSV de la primera carga a Notion, con la estructura anterior; ya no se editan |
-| `scripts/` | Generar el catálogo y las páginas, preparar la publicación y carga inicial a Notion |
+| `panel/` | Panel de Sanity donde se edita el catálogo: qué campos tiene cada cosa y qué se valida |
+| `datos/` | CSV de la primera carga, con la estructura anterior; ya no se editan |
+| `scripts/` | Generar el catálogo y las páginas, preparar la publicación y migraciones de un solo uso |
 | `en/` | Páginas en inglés escritas a mano |
 | `plantilla-producto.html` | Molde de las páginas de producto; `catalogo.html` sirve de molde para las categorías |
 | `pruebas/` | Pruebas automáticas, con un catálogo de ejemplo |
@@ -114,7 +131,7 @@ La dirección pública de la web está en `scripts/generar-paginas.mjs` (`SITIO`
 
 ## Cómo verlo en tu computadora
 
-Primero arma la web en `dist/` (no necesita Notion) y luego ábrela con un servidor local; no funciona al abrir `index.html` con doble clic.
+Primero arma la web en `dist/` (no necesita conexión) y luego ábrela con un servidor local; no funciona al abrir `index.html` con doble clic.
 
 ```bash
 npm run paginas
@@ -131,30 +148,29 @@ Luego entra a `http://localhost:8000`.
 npm test
 ```
 
-Revisan los precios, la bolsa, el mensaje de WhatsApp y la versión en inglés, sin instalar nada más. Requieren Node.js 21 o superior. GitHub Actions las ejecuta en cada cambio que se sube y comprueba también que las páginas se generen. Vercel también las ejecuta antes de publicar: si una falla, la web queda como estaba. Usan un catálogo de ejemplo, así que cambiar precios en Notion no las afecta.
+Revisan los precios, la bolsa, el mensaje de WhatsApp, la versión en inglés y que un catálogo incompleto no se publique, sin instalar nada más. Requieren Node.js 21 o superior. GitHub Actions las ejecuta en cada cambio que se sube y comprueba también que las páginas se generen. Vercel también las ejecuta antes de publicar: si una falla, la web queda como estaba. Usan un catálogo de ejemplo, así que cambiar precios en el panel no las afecta.
 
 ## Cómo actualizar el catálogo en tu computadora
 
-Requiere Node.js 20.9 o superior, instalar la dependencia una vez con `npm install` y un archivo `.env` en la raíz, que nunca se sube al repositorio:
-
-```
-NOTION_TOKEN=clave de la integración
-NOTION_PAGINA=enlace de la página del catálogo
-```
-
-La web publicada se actualiza desde Notion. Para traer los cambios a tu computadora, vuelve a generar el catálogo y las páginas:
+Requiere Node.js 20.9 o superior e instalar la dependencia una vez con `npm install`. No necesita claves: el catálogo publicado se lee sin contraseña.
 
 ```bash
 npm run catalogo
 ```
 
-En la base Productos, cada fila es una talla y un color:
+Trae los productos de Sanity, descarga solo las fotos que cambiaron y vuelve a generar las páginas. Si falta un dato o una foto, muestra qué corregir y deja todo como estaba.
 
-- **Otra talla o color:** duplica una fila del producto y cambia *Talla*, *Color*, *Imagen* y *Precio*. El *Nombre* debe quedar igual.
-- **Producto nuevo:** crea una fila con un nombre nuevo, su categoría y *Estado* en Publicado.
-- **Cambiar una foto:** reemplázala en *Imagen*. Solo se descargan las que cambiaron.
+## Cómo abrir el panel en tu computadora
 
-Si falta un dato o una foto, el script muestra qué corregir y deja todo como estaba.
+Requiere Node.js 22.21 o superior y una cuenta con acceso al proyecto de Sanity.
+
+```bash
+cd panel
+npm install
+npm run dev
+```
+
+Luego entra a `http://localhost:3333`. Edita el catálogo real, no una copia.
 
 ## Cómo evolucionó
 
@@ -166,3 +182,4 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 | [v1.3](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.3.0) | Accesibilidad con teclado y contraste, y pruebas automáticas que frenan una publicación con errores |
 | [v1.4](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.4.0) | Tienda en inglés, con traducciones que se editan en Notion |
 | [v1.5](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.5.0) | Diseño nuevo: portada con fotos que pasan solas, animaciones al bajar y compra más a mano en el celular |
+| [v2.0](https://github.com/Diegoram17/peru-handmade/releases/tag/v2.0.0) | Panel propio en Sanity en lugar de Notion, con borradores, avisos de error y publicación automática |

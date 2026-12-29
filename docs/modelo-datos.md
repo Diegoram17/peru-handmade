@@ -13,7 +13,7 @@ erDiagram
         int orden
     }
     PRODUCTO {
-        string slug PK "sale del nombre"
+        string slug PK "es el enlace"
         string categoria_slug FK
         string nombre
         string descripcion
@@ -21,7 +21,6 @@ erDiagram
         string material "opcional"
         string origen "opcional"
         boolean destacado
-        string estado "Borrador, Publicado, Oculto"
     }
     VARIANTE {
         string sku PK
@@ -54,52 +53,42 @@ erDiagram
 - **Cada variante lleva su precio**, aunque se repita entre tallas y colores.
 - **Cada variante tiene su propia imagen.** Negro en S y negro en L son dos imágenes distintas. Al elegir color y tamaño, la página busca esa variante y muestra su imagen y su precio.
 - **Mismo encuadre en todas las imágenes de un producto:** entre ellas solo cambia el color o el tamaño de la pieza. La diferencia de tamaño es orientativa, no una medida exacta.
-- Solo se publica lo que tiene `estado = Publicado`.
+- Solo sale en la web lo que está publicado en Sanity; los borradores no.
 
-## Dónde está cada dato en Notion
+## Dónde está cada dato en Sanity
 
-| Entidad | Notion |
+| Entidad | Sanity |
 |---|---|
-| Categoría | Base de datos |
-| Producto | Filas de la base Productos con el mismo *Nombre* |
-| Variante | Una fila de la base Productos |
-| Imagen | Columna *Imagen* de cada fila |
-| Configuración | Base de datos con una sola fila |
+| Categoría | Documento |
+| Producto | Documento |
+| Variante | Lista *Presentaciones*, dentro del producto |
+| Imagen | Campo *Foto* de cada presentación |
+| Color, talla y material | Documentos que los productos eligen de una lista |
+| Configuración | Documento único, *Portada y WhatsApp* |
 
-Las páginas no leen Notion directamente, sino `data/productos.json`: solo `scripts/generar-datos.mjs` depende de él.
+Los campos y sus reglas están en `panel/esquemas/index.js`. Las páginas no leen Sanity directamente, sino `data/productos.json`: solo `scripts/generar-datos.mjs` y `scripts/armar-catalogo.mjs` dependen de él. El proyecto y el conjunto de datos están en `panel/proyecto.js`; no son claves.
+
+**Todo lo publicado en Sanity se puede leer sin contraseña**, como en la web. No guardes ahí datos de clientes, costos ni notas internas.
 
 ## Cómo llega a la web
 
-`npm run catalogo` lee las bases de Notion, revisa que los datos estén completos y que cada variante tenga su imagen, prepara las fotos que cambiaron y escribe `data/productos.json`, que es lo que lee la web. No edites ese JSON a mano.
+`npm run catalogo` lee Sanity, revisa que los datos estén completos y que cada variante tenga su imagen, prepara las fotos que cambiaron y escribe `data/productos.json`, que es lo que lee la web. No edites ese JSON a mano.
 
-El script busca las bases y las columnas por su nombre: si cambias uno en Notion, se detiene y avisa.
+| Dato | Cómo se obtiene |
+|---|---|
+| Slug | Campo *Enlace* del producto; se genera del nombre, y cambiar el nombre no lo cambia |
+| SKU y ruta de la foto | Del enlace, el color y la talla |
+| Texto alternativo | Del nombre, el color y la talla |
+| Portada | El primer color, en su talla más grande |
+| Orden de productos | Por categoría y luego por nombre |
+| Orden de colores y tallas | Campo *Orden* de cada color y talla |
 
 ### Inglés
 
 Los textos en inglés son opcionales. `data/productos.json` los guarda en `en`, dentro de cada producto, variante, categoría y configuración. Al publicar, `scripts/localizar.mjs` arma un catálogo por idioma: `productos.json` y `productos-en.json`. El slug y el SKU son los mismos en los dos, así que la bolsa se comparte.
 
-| Texto | Dónde se traduce en Notion |
-|---|---|
-| Nombre y descripción del producto | Columnas en inglés de Productos, en una sola fila |
-| Color, talla, material y público | Base Traducciones, una fila por valor |
-| Categorías y portada | Columnas en inglés de sus bases |
+El público (Mujer, Varón, Unisex) es una lista fija y se traduce en `scripts/armar-catalogo.mjs`.
 
-### La base Productos
+## De dónde viene
 
-Hay una sola tabla para administrar todo: cada fila es una talla y un color, con su foto y su precio. El script agrupa las filas por *Nombre* y calcula lo demás:
-
-| Dato | Cómo se obtiene |
-|---|---|
-| Slug | Del nombre: «Torito de Pucará» → `torito-de-pucara` |
-| SKU y ruta de la foto | Del nombre, el color y la talla |
-| Texto alternativo | Del nombre, el color y la talla |
-| Portada | El primer color, en su talla más grande |
-| Orden de productos | Por categoría y luego por nombre |
-| Orden de colores y tallas | El de las opciones de cada columna en Notion |
-
-- *Categoría*, *Descripción*, *Material*, *Origen* y *Público* son del producto: pueden quedar vacíos en algunas filas, pero no ser distintos.
-- Basta marcar *Destacado* en una fila para destacar el producto.
-- No puede haber dos filas con el mismo nombre, color y talla.
-- Cambiar el nombre de un producto cambia también su enlace.
-
-Los CSV de `datos/` y `scripts/cargar-notion.mjs` son de la primera carga, cuando productos y variantes estaban en bases separadas.
+El catálogo se administró en Notion hasta la versión 1.5. `scripts/migrar-notion.mjs` lo pasó a Sanity, y `scripts/cargar-notion.mjs` con los CSV de `datos/` hizo la primera carga a Notion.

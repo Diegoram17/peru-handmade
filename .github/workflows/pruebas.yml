@@ -1,5 +1,5 @@
 # Comprueba cada cambio que se sube: precios, bolsa, mensaje de WhatsApp y que las páginas se generen.
-# No usa Notion ni necesita claves.
+# No usa Sanity ni necesita claves.
 name: Pruebas
 
 on:
