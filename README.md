@@ -6,7 +6,7 @@ Tienda web de artesanía peruana: ropa, accesorios, textiles para el hogar, cer�
 
 **Ver la web: [en español](https://peru-handmade.vercel.app) · [in English](https://peru-handmade.vercel.app/en/)**
 
-![Portada de la tienda en español, con un poncho andino y el botón para verla en inglés](docs/capturas/web-inicio.webp)
+![Portada de la tienda en español, con la foto de un retablo ayacuchano, el título, las flechas para pasar de foto y el selector de idioma](docs/capturas/web-inicio.webp)
 
 ## Sobre el proyecto
 

@@ -1,7 +1,7 @@
 // Detalle: /productos/<slug>/?v=<sku> (en inglés, /en/products/<slug>/). Elegir color y tamaño busca esa variante
 // y muestra su propia foto y su precio.
 import './layout.js';
-import { catalogo, enEspanol, ficha, imagen, opciones, ruta, soles, t, unicos, varianteInicial } from './datos.js';
+import { catalogo, enEspanol, ficha, icono, imagen, opciones, ruta, soles, t, unicos, varianteInicial } from './datos.js';
 import { agregar, leer, MAXIMO } from './carrito.js';
 import { enlaceWhatsapp } from './whatsapp.js';
 import { medir } from './analitica.js';
@@ -25,6 +25,7 @@ function mostrar({ nombre, variantes }) {
 
   let elegida = varianteInicial(producto, parametros.get('v'));
   let cantidad = 1;
+  let confirmado = 0; // reloj del botón mientras dice que la pieza se agregó
 
   // La página publicada ya trae la ficha con la variante inicial: solo se vuelve a dibujar si piden otra.
   if (elegida !== varianteInicial(producto) || !main.querySelector('.detalle')) main.innerHTML = ficha(catalogo, producto, elegida);
@@ -32,6 +33,19 @@ function mostrar({ nombre, variantes }) {
   const $ = (selector) => main.querySelector(selector);
   const visor = $('.visor');
   const aviso = $('.aviso');
+
+  // En el celular, el precio y el botón siguen a mano cuando los de la ficha no están a la vista.
+  const barra = document.createElement('div');
+  barra.className = 'barra-compra';
+  barra.inert = true;
+  barra.innerHTML = `<p><strong data-barra-precio></strong><span data-barra-detalle></span></p>
+    <button class="boton" type="button" data-agregar>${t('agregar')}</button>`;
+  main.append(barra);
+  new IntersectionObserver((entradas) => {
+    const entera = entradas.at(-1).intersectionRatio > 0.98; // si asoma solo una parte, la barra sigue
+    barra.classList.toggle('visible', !entera);
+    barra.inert = entera;
+  }, { threshold: [0, 0.98, 1] }).observe($('.compra'));
 
   let turno = 0;
   async function cambiarFoto(variante) {
@@ -64,8 +78,14 @@ function mostrar({ nombre, variantes }) {
     $('output').textContent = cantidad;
     $('[data-paso="-1"]').disabled = cantidad <= 1;
     $('[data-paso="1"]').disabled = cantidad >= MAXIMO;
-    $('[data-agregar]').disabled = !elegida.disponible;
-    if (!elegida.disponible) $('[data-agregar]').textContent = t('no_disponible');
+    $('[data-barra-precio]').textContent = soles(elegida.precio);
+    $('[data-barra-detalle]').textContent = opciones(producto, elegida);
+    main.querySelectorAll('[data-agregar]').forEach((boton) => {
+      boton.disabled = !elegida.disponible;
+      boton.classList.toggle('boton--listo', confirmado > 0);
+      if (confirmado) boton.innerHTML = `${icono('listo')}${t('agregado')}`;
+      else boton.textContent = t(elegida.disponible ? 'agregar' : 'no_disponible');
+    });
     const conDetalle = (titulo, detalle) => `${titulo}${detalle ? ` (${detalle})` : ''}`;
     const original = enEspanol(producto);
     $('[data-consulta]').href = enlaceWhatsapp(t('consulta_pieza',
@@ -80,6 +100,8 @@ function mostrar({ nombre, variantes }) {
     const exacta = buscar(color, talla);
     elegida = exacta?.disponible ? exacta : variantes.find((v) => v.color === color && v.disponible);
     aviso.hidden = true;
+    clearTimeout(confirmado);
+    confirmado = 0;
     parametros.set('v', elegida.sku);
     history.replaceState(null, '', `?${parametros}`);
     pintar();
@@ -106,7 +128,11 @@ function mostrar({ nombre, variantes }) {
     aviso.classList.toggle('aviso--error', !guardado);
     aviso.hidden = false;
     cantidad = 1;
+    clearTimeout(confirmado);
+    confirmado = guardado && sumadas ? setTimeout(() => { confirmado = 0; pintar(); }, 2200) : 0;
     pintar();
+    // Si no se agregó, el motivo tiene que verse también al usar la barra del celular.
+    if (!confirmado) aviso.scrollIntoView({ block: 'center' });
   });
 
   pintar();

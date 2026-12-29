@@ -1,7 +1,7 @@
 // Bolsa y envío del pedido. Nada se guarda fuera del navegador: el pedido sale por WhatsApp.
 import './layout.js';
-import { catalogo, imagen, opciones, ruta, rutaProducto, soles, t, texto } from './datos.js';
-import { cambiar, leer, MAXIMO, vaciar } from './carrito.js';
+import { catalogo, icono, imagen, opciones, ruta, rutaProducto, soles, t, texto } from './datos.js';
+import { agregar, cambiar, leer, MAXIMO, vaciar } from './carrito.js';
 import { mensajePedido, enlaceWhatsapp } from './whatsapp.js';
 import { medir } from './analitica.js';
 
@@ -31,9 +31,9 @@ const fila = ({ sku, cantidad, producto, variante, detalle, subtotal }) => `
     <strong class="pieza__subtotal">${soles(subtotal)}</strong>
     <div class="pieza__acciones">
       <div class="cantidad" role="group" aria-label="${texto(t('cantidad_de', `${producto.nombre}${detalle ? `, ${detalle}` : ''}`))}">
-        <button type="button" data-sku="${sku}" data-cantidad="${cantidad - 1}" data-accion="menos" aria-label="${t('quitar_uno')}"${cantidad <= 1 ? ' disabled' : ''}>−</button>
+        <button type="button" data-sku="${sku}" data-cantidad="${cantidad - 1}" data-accion="menos" aria-label="${t('quitar_uno')}"${cantidad <= 1 ? ' disabled' : ''}>${icono('menos')}</button>
         <output>${cantidad}</output>
-        <button type="button" data-sku="${sku}" data-cantidad="${cantidad + 1}" data-accion="mas" aria-label="${t('sumar_uno')}"${cantidad >= MAXIMO ? ' disabled' : ''}>+</button>
+        <button type="button" data-sku="${sku}" data-cantidad="${cantidad + 1}" data-accion="mas" aria-label="${t('sumar_uno')}"${cantidad >= MAXIMO ? ' disabled' : ''}>${icono('mas')}</button>
       </div>
       <button class="quitar" type="button" data-sku="${sku}" data-cantidad="0" data-accion="quitar" aria-label="${t('eliminar')} ${texto(producto.nombre)}${detalle ? `, ${texto(detalle)}` : ''}">${t('eliminar')}</button>
     </div>
@@ -42,6 +42,7 @@ const fila = ({ sku, cantidad, producto, variante, detalle, subtotal }) => `
 main.innerHTML = `
   <div class="encabezado"><h1 tabindex="-1">${t('tu_bolsa')}</h1><p data-resumen role="status"></p></div>
   ${perdidas.length ? `<p class="aviso">${t('bolsa_perdidas')}</p>` : ''}
+  <div class="estado" role="status"><p class="aviso aviso--deshacer" data-quitada hidden></p></div>
   <div class="vacia" hidden>
     <p>${t('bolsa_vacia_detalle')}</p>
     <a class="boton" href="${ruta('catalogo')}">${t('ver_productos')}</a>
@@ -65,6 +66,7 @@ main.innerHTML = `
 const $ = (selector) => main.querySelector(selector);
 const formulario = $('.formulario');
 const enviado = $('.formulario .aviso');
+const quitada = $('[data-quitada]');
 
 function pintar() {
   const lista = piezas();
@@ -79,6 +81,23 @@ function pintar() {
 main.addEventListener('click', ({ target }) => {
   const { sku, accion } = target.dataset;
   if (!accion) return;
+  if (accion === 'deshacer') {
+    agregar(sku, Number(target.dataset.cantidad));
+    quitada.hidden = true;
+    main.querySelector(`[data-sku="${sku}"][data-accion="quitar"]`)?.focus();
+    return;
+  }
+  quitada.hidden = true;
+  if (accion === 'quitar') {
+    // Quitar es inmediato, pero se puede deshacer: el foco pasa a ese botón.
+    const pieza = piezas().find((p) => p.sku === sku);
+    if (!pieza || !cambiar(sku, 0)) return;
+    quitada.innerHTML = `<span>${texto(t('quitaste', pieza.producto.nombre))}</span>
+      <button class="quitar" type="button" data-sku="${sku}" data-cantidad="${pieza.cantidad}" data-accion="deshacer">${t('deshacer')}</button>`;
+    quitada.hidden = false;
+    quitada.querySelector('button').focus();
+    return;
+  }
   if (accion === 'vaciar') vaciar();
   else cambiar(sku, Number(target.dataset.cantidad));
   // La lista se vuelve a dibujar: devuelve el foco al mismo botón, o al título si ya no existe.

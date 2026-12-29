@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import {
-  cabecera, categoriasInicio, destacados, ficha, listado, pie, portada, precioDesde,
+  cabecera, categoriasInicio, destacados, fotoPortada, laminasPortada, ficha, listado, pie, portada, precioDesde,
   rutaCategoria, rutaProducto, soles, texto, unicos, varianteInicial,
 } from '../js/vistas.js';
 import { rutas, t, usarIdioma } from '../js/idioma.js';
@@ -45,7 +45,7 @@ mkdirSync(new URL('img/compartir/', dist), { recursive: true });
 // WhatsApp recorta un cuadrado del centro, así que la foto se ve entera también ahí.
 async function imagenCompartir(origen, nombre, alto = 630) {
   const foto = await sharp(fileURLToPath(new URL(origen, raiz))).resize({ height: alto }).toBuffer();
-  await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f7f3ea' } })
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#ffffff' } })
     .composite([{ input: foto, gravity: 'centre' }])
     .jpeg({ quality: 82, mozjpeg: true })
     .toFile(fileURLToPath(new URL(`img/compartir/${nombre}.jpg`, dist)));
@@ -159,6 +159,8 @@ for (lengua of ['es', 'en']) {
       opciones.partes = [
         [/<ul class="categorias"><\/ul>/, `<ul class="categorias">${categoriasInicio(catalogo)}</ul>`],
         [/<ul class="tarjetas"><\/ul>/, `<ul class="tarjetas">${destacados(catalogo)}</ul>`],
+        [/<div class="portada__foto"><\/div>/, fotoPortada(catalogo)],
+        [/<div class="portada__mas"><\/div>/, laminasPortada(catalogo)],
         ...(catalogo.config.titulo_portada ? [[/(?<=<div class="portada__texto">\s*<h1>)[^<]*/, texto(catalogo.config.titulo_portada)]] : []),
         ...(catalogo.config.texto_portada ? [[/(?<=<div class="portada__texto">\s*<h1>[^<]*<\/h1>\s*<p>)[^<]*/, texto(catalogo.config.texto_portada)]] : []),
       ];

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peru Handmade: artesanía peruana</title>
   <meta name="description" content="Ropa, textiles, cerámica y joyería artesanal del Perú. Elige tus piezas y haz tu pedido por WhatsApp.">
-  <meta name="theme-color" content="#f7f3ea">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/img/marca/favicon-48.png" type="image/png">
   <link rel="apple-touch-icon" href="/img/marca/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/alegreya-sans-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/alegreya-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script type="module" src="/js/inicio.js"></script>
 </head>
@@ -18,35 +18,28 @@
   <header class="cabecera"></header>
   <main id="contenido">
     <section class="portada">
-      <div class="portada__texto">
-        <h1>Piezas del Perú, hechas a mano</h1>
-        <p>Ropa, textiles, cerámica y joyería de Cusco, Puno, Ayacucho y otras regiones. Elige lo que te guste y haz tu pedido por WhatsApp.</p>
-        <a class="boton" href="/catalogo.html">Ver productos</a>
-      </div>
-      <div class="portada__foto">
-        <img sizes="(max-width: 52rem) 100vw, 50vw" srcset="/img/productos/poncho-andino/negro-432.webp 432w, /img/productos/poncho-andino/negro-864.webp 864w" src="/img/productos/poncho-andino/negro-864.webp" width="864" height="1152" alt="Poncho andino en color negro" fetchpriority="high">
-        <div class="ficha-portada">
-          <a href="/productos/poncho-andino/">Poncho andino</a>
-          <div role="group" aria-label="Ver el poncho en otro color">
-            <button class="muestra" type="button" style="--tono:#26211f" aria-label="Negro" aria-pressed="true" data-imagen="/img/productos/poncho-andino/negro"></button>
-            <button class="muestra" type="button" style="--tono:#1f6a4a" aria-label="Verde" aria-pressed="false" data-imagen="/img/productos/poncho-andino/verde"></button>
-          </div>
+      <div class="portada__lamina activa">
+        <div class="portada__foto"></div>
+        <div class="portada__texto">
+          <h1>Piezas del Perú, hechas a mano</h1>
+          <p>Ropa, textiles, cerámica y joyería de Cusco, Puno, Ayacucho y otras regiones. Elige lo que te guste y haz tu pedido por WhatsApp.</p>
+          <a class="boton" href="/catalogo.html">Ver productos</a>
         </div>
       </div>
+      <div class="portada__mas"></div>
     </section>
-    <div class="guarda"></div>
 
     <section class="contenedor seccion">
-      <div class="titulo-seccion"><h2>Elige por categoría</h2></div>
-      <ul class="categorias"></ul>
-    </section>
-
-    <section class="contenedor seccion--pegada">
       <div class="titulo-seccion">
         <h2>Productos destacados</h2>
         <a class="enlace" href="/catalogo.html">Ver todos los productos</a>
       </div>
       <ul class="tarjetas"></ul>
+    </section>
+
+    <section class="contenedor seccion--pegada">
+      <div class="titulo-seccion"><h2>Elige por categoría</h2></div>
+      <ul class="categorias"></ul>
     </section>
 
     <section class="comprar">
