@@ -165,3 +165,4 @@ Si falta un dato o una foto, el script muestra qué corregir y deja todo como es
 | [v1.2](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.2.0) | Estados de espera y error: si el catálogo falla, se puede reintentar sin perder la bolsa |
 | [v1.3](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.3.0) | Accesibilidad con teclado y contraste, y pruebas automáticas que frenan una publicación con errores |
 | [v1.4](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.4.0) | Tienda en inglés, con traducciones que se editan en Notion |
+| [v1.5](https://github.com/Diegoram17/peru-handmade/releases/tag/v1.5.0) | Diseño nuevo: portada con fotos que pasan solas, animaciones al bajar y compra más a mano en el celular |
